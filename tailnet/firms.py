@@ -17,7 +17,11 @@ import numpy as np
 import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-DEFAULT_XLSX = Path.home() / "Documents" / "GraphNeuralNetworks" / "sp500_prices 1.xlsx"
+_XLSX_NAME = "sp500_prices 1.xlsx"
+# Look in the repository root first (as in the GNN project), then the author's local copy.
+_CANDIDATES = [Path(__file__).resolve().parents[1] / _XLSX_NAME,
+               Path.home() / "Documents" / "GraphNeuralNetworks" / _XLSX_NAME]
+DEFAULT_XLSX = next((c for c in _CANDIDATES if c.exists()), _CANDIDATES[0])
 
 
 def _root(ticker: str) -> str:

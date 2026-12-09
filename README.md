@@ -80,11 +80,47 @@ uv run python scripts/make_figures.py
 Everything except `run_firm_level.py` and `run_firm_robustness.py`
 reruns from public data. The Fama–French files download on first use.
 
-## Data notice
+## Data Access
 
-The firm-level analysis uses licensed Bloomberg data (prices, top
-suppliers, customers and holders). The data are **not** included, so a
-grader cannot rerun `run_firm_level.py` or `run_firm_robustness.py`.
-Their outputs (`results/firm_level*/`)
-are committed. They contain per-pair statistics and contrast summaries
-only, with no supplier, customer or holder link data.
+The public parts of the project (simulations, industry networks, rolling
+and out-of-sample analyses) use Kenneth French's data library and download
+automatically.
+
+The firm-level analysis (`run_firm_level.py`, `run_firm_robustness.py`)
+requires a Bloomberg-sourced workbook (`sp500_prices 1.xlsx`) that is
+**not included in this repository** because it is proprietary licensed
+data through a Hedge Fund's license. Specifically:
+
+- The file is licensed market data sourced via Bloomberg Terminal and the
+  Bloomberg Data License program.
+- It contains daily price/volume time series for ~500 S&P 500 constituents
+  from 2015–2024, plus reference metadata (Top Suppliers, Top Customers,
+  Top 20 institutional Holders) per ticker.
+- Redistribution to third parties is prohibited under the Bloomberg
+  terms of use.
+
+You can potentially recreate an equivalent workbook if you have equivalent access
+with two sheets containing the following columns:
+
+| Column | Description |
+| --- | --- |
+| `date` | Trading day (datetime) |
+| `ticker` | Bloomberg ticker (e.g. `AAPL UW`) |
+| `px_last` | Daily close price |
+| `px_volume` | Daily volume |
+| `Ticker` | (metadata row only) Same Bloomberg ticker |
+| `Top Suppliers` | Comma-separated supplier tickers (e.g. `FLEX US Equity, ...`) |
+| `Top Customers` | Comma-separated customer tickers |
+| `Top 20 Holders` | Comma-separated institutional holder names |
+
+Place the file at the path expected by the scripts:
+
+```bash
+# default location (repository root)
+./sp500_prices\ 1.xlsx
+```
+
+The firm-level outputs (`results/firm_level*/`) are committed so the
+reported numbers can be checked without the workbook. They contain only
+per-pair statistics and contrast summaries, with no supplier, customer or
+holder link data.

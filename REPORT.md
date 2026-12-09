@@ -307,9 +307,12 @@ here. Its FDR control is again verified by simulation (FDR 1–3%, §4).
     2018–2019 Nasdaq delisting. Before that exclusion, its standardised
     returns reached about 10⁶ SD and inflated every firm-level null.
   - *Links:* 814 in-sample supplier → customer pairs.
-  - *Not redistributed:* the Bloomberg data are not in the repository, and
-    the firm-level scripts cannot be rerun without the workbook. Their
-    outputs are committed, with no link flags.
+  - *Not redistributed:* the workbook is proprietary licensed data, sourced
+    via Bloomberg Terminal and the Bloomberg Data License program through a
+    Hedge Fund's license, and redistribution to third parties is prohibited
+    under the Bloomberg terms of use. It is therefore not in the repository,
+    and the firm-level scripts cannot be rerun without it (README, "Data
+    Access"). Their outputs are committed, with no link flags.
 
 ## 4. Simulation study (12 industries)
 
