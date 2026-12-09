@@ -202,7 +202,7 @@ def oos_figure(rep: pd.DataFrame, var: pd.DataFrame):
     for yy, (_, row) in zip(y, v.iterrows()):
         if np.isfinite(row.get("dm_p", np.nan)):
             x = row.loss_reduction_pct
-            ax.text(x + (0.04 * span if x >= 0 else -0.04 * span), yy, f"DM p={row.dm_p:.3f}", va="center",
+            ax.text(x + (0.04 * span if x >= 0 else -0.04 * span), yy, f"DM p={row.dm_p:.2g}", va="center",
                     ha="left" if x >= 0 else "right", fontsize=7.5, color=INK2)
     ax.set_yticks(y)
     ax.set_yticklabels([])
@@ -226,7 +226,7 @@ def firm_power_figure(p: pd.DataFrame, emp_bound: float | None):
     ax.set_ylabel("power")
     ax.set_ylim(-0.03, 1.03)
     ax.legend(fontsize=7.5, loc="center right")
-    ax.set_title("Firm-scale power (436 firms, 2,455 days)")
+    ax.set_title("Firm-scale power (simulated: 436 firms, 820 linked pairs)")
     ax = axes[1]
     part = p[p.kappa == 2.5].sort_values("pi")
     ax.plot(part.pi, part.contrast_power, "-o", color=PALETTE[1], label="grouped contrast")
@@ -251,7 +251,7 @@ def firm_figure(tab: pd.DataFrame, summ: dict):
     ax.set_yticks(y)
     ax.set_yticklabels(t.contrast, fontsize=8)
     ax.set_xlabel("z vs. circular-shift null (linked minus co-movement-matched unlinked pairs)")
-    ax.set_title("Do tail shocks follow economic links? (436 S&P 500 firms)")
+    ax.set_title(f"Do tail shocks follow economic links? ({summ['firms']} S&P 500 firms)")
     ax = axes[1]
     labels, real_pool, real_norm, plac_pool, plac_norm = [], [], [], [], []
     for k in ("direct", "total"):
@@ -272,7 +272,7 @@ def firm_figure(tab: pd.DataFrame, summ: dict):
             ax.text(xx + (k - 1.5) * w, v, f"{v:.0f}", ha="center", va="bottom", fontsize=7.5, color=INK2)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{k} network" for k in labels])
-    ax.set_ylabel("BH-significant edges (of 189,660)")
+    ax.set_ylabel(f"BH-significant edges (of {summ['pairs']:,})")
     ax.set_title("Edge counts: real vs. placebo (shifted events)")
     ax.legend(fontsize=7.5)
     ax.grid(axis="x", visible=False)

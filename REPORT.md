@@ -1,6 +1,6 @@
 # Do Crashes Spread? Valid Inference for Tail-Spillover Networks Among U.S. Industries and Firms
 
-*ORF 570 course project.* Author: Srotriyo Sengupta (NetID: ______). December 2026.
+*ORF 570 course project.* Author: Srotriyo Sengupta (NetID: ss0352, ss0352@princeton.edu). December 2026.
 
 ## Abstract
 
@@ -36,17 +36,20 @@ Hong, Liu & Wang's (2009) Granger causality in risk performs the same.
 **Findings.**
 - *Industries, 1927–2026:* 12 broad industries have no direct tail
   spillovers. Among 36 finer industries, 8 direct edges survive, and
-  **none survives removing three latent factors**, so they look like
-  shared sector factors rather than transmission. No tail network learned
-  before 2000 helps forecast tail risk after it.
+  **none survives removing three latent factors**. That fits shared sector
+  factors rather than transmission, but factor removal also costs power,
+  so it cannot settle the question alone. No tail network learned before
+  2000 helps forecast tail risk after it.
 - *S&P 500 firms, 2015–2024* (435 firms with Bloomberg supplier and
   customer links): a firm-scale power simulation shows that edge-by-edge
   discovery is badly underpowered, so "no significant edges" is *not*
   evidence that contagion is absent. The grouped test is powerful, and it
   finds **upstream tail propagation**: a customer's idiosyncratic crash
-  worsens its suppliers' next-day ES by 0.033 SD (p = 0.005; robust to
-  removing 5 latent factors). There is no downstream effect (95% upper
-  bound 0.027 SD).
+  worsens its suppliers' next-day ES by 0.033 SD (p = 0.0045 with 1,999
+  shifts). It holds after removing 5 latent factors, at crash cutoffs of
+  2.5% and 10%, at ES levels of 10% and 30%, and when any of the 10 largest
+  customers is dropped (all p ≤ 0.046). There is no downstream effect (95%
+  upper bound 0.027 SD).
 
 ![The statistic](figures/fig0_statistic.png)
 
@@ -285,8 +288,18 @@ Each cell shows T = 4,000 / 12,000.
 | of which also found with 0 factors removed | 8 | 4 | 2 | 0 | 1 | 0 |
 
 After three latent factors are removed, none of the eight industry edges
-survives. The Steel ⇄ Mines pair, the most "economic-looking" edge, is
-consistent with a shared metals factor whose volatility clusters.
+survives. There are two readings, and the data cannot fully separate them:
+- **Shared sector factors.** The edges are same-day sector co-movement whose
+  volatility clusters, not transmission. The Steel ⇄ Mines pair, the most
+  "economic-looking" edge, would then reflect a common metals factor.
+- **Lost power.** Removing factors also removes signal. In the 12-industry
+  simulation, taking out two factors cut tail-edge power roughly in half
+  (0.75 → 0.30 with sector factors; §4), so some genuine edges could drop
+  below the BH threshold.
+
+The steady decline (8, 5, 3, 0) is consistent with either reading. What it
+does show is that none of these edges is robust enough to treat as
+established transmission.
 
 With only 12 industries, removing four factors *creates* 11 unrelated
 edges. Taking 4 of 12 dimensions out of a cross-section leaves strong
@@ -304,7 +317,7 @@ interpretable.
   - The pre-2000 direct network has only 2 edges, and neither replicates.
     The test period itself has no edges.
   - Adding the network to VaR forecasts raises 1% tick loss by 0.018%
-    (Diebold–Mariano p = 0.004). That is still inside the 95% range of
+    (Diebold–Mariano p = 0.0035). That is still inside the 95% range of
     500 same-size random networks (−0.026% to +0.010%), so it is
     indistinguishable from chance.
   - Replication rates carry Wilson intervals; with 1–11 edges they span
@@ -316,10 +329,12 @@ interpretable.
 
 ### 6.1 What can the firm-level test detect? (`scripts/run_firm_power.py`, Figure 7)
 
-The simulation mirrors the real panel: 436 GARCH-t series, 2,455 days,
-about 123 events per firm and common volatility. Tail spillovers of
-strength κ are planted on a share π of 820 "linked" pairs, with 6
-replications per cell.
+The simulation mirrors the real panel: about 435 GARCH-t series, 2,455
+days, about 123 events per firm and common volatility. Tail spillovers of
+strength κ are planted on a share π of the "linked" pairs. The power grid
+below uses 436 firms and 820 linked pairs, the sizes before the SMCI
+exclusion. The null-size check uses the final 435 firms and 814 pairs.
+There are 6 replications per cell.
 
 | κ (π = 1) | 1.0 | 1.25 | 1.5 | 2.0 | 2.5 |
 |---|---|---|---|---|---|
@@ -347,16 +362,21 @@ decile of same-day idiosyncratic co-movement, because linked firms
 co-move more. Inference uses 199 circular shifts. Results are shown
 without and with 5 latent factors removed (`results/firm_level_pca5/`).
 
-| contrast (direct network) | estimate (SD) | z | one-sided p | with 5 factors removed: z (p) |
+| contrast (direct network) | estimate (SD) | z | one-sided p (1,999 shifts) | with 5 factors removed: z (p) |
 |---|---|---|---|---|
-| **upstream: customer crash → supplier** | **+0.033** | **2.53** | **0.005** | **2.39 (0.005)** |
-| downstream: supplier crash → customer | +0.005 | 0.36 | 0.34 | 0.56 (0.30) |
-| common ownership (top vs bottom quintile) | +0.004 | 1.36 | 0.09 | −1.25 (0.89) |
+| **upstream: customer crash → supplier** | **+0.033** | **2.50** | **0.0045** | **2.66 (0.0035)** |
+| downstream: supplier crash → customer | +0.005 | 0.31 | 0.38 | 0.43 (0.33) |
+| common ownership (top vs bottom quintile) | +0.004 | 1.22 | 0.11 | −1.32 (0.91) |
+
+These come from `scripts/run_firm_robustness.py`, which evaluates the
+contrasts on the fly and can afford 1,999 shifts. The 199-shift main run
+gave p ≤ 0.005 for upstream, which is the smallest value 199 shifts can
+produce, hence the rerun.
 
 * **Upstream tail propagation.** A customer's idiosyncratic crash worsens
   its suppliers' next-day Expected Shortfall by about 3% of an SD. The
   effect survives a Bonferroni correction across the three contrasts
-  (0.015) and the removal of five latent factors. It is economically
+  (3 × 0.0045 = 0.014) and the removal of five latent factors (§6.3). It is economically
   small, which is why no individual pair is significant (§6.1). Its
   direction matches the mean-return evidence that customer news predicts
   supplier returns (Cohen & Frazzini, 2008). It also runs opposite to the
@@ -377,6 +397,42 @@ without and with 5 latent factors removed (`results/firm_level_pca5/`).
   exchangeable with the null pool by construction, so this checks
   internal consistency only. The independent validation is the
   simulation in §6.1.
+
+### 6.3 Robustness of the upstream result (`results/firm_level/robustness.csv`)
+
+An earlier version of this analysis, before the stale-price exclusion and
+the leave-one-out calibration, put the upstream contrast at z = −0.38. That
+run's null was dominated by one corrupted series (§3). Because the finding
+is the headline, it is checked along every dimension we could vary:
+
+| variant | upstream ΔES (SD) | z | one-sided p | drop-one-customer: z range (largest p) | downstream z |
+|---|---|---|---|---|---|
+| baseline (crash = bottom 5%, ES 20%) | 0.033 | 2.50 | 0.0045 | 2.27–2.78 (0.009) | 0.31 |
+| 5 latent factors removed | 0.031 | 2.66 | 0.0035 | 2.30–2.99 (0.014) | 0.43 |
+| crash cutoff 2.5% | 0.038 | 2.09 | 0.016 | 1.81–2.30 (0.034) | 0.07 |
+| crash cutoff 10% | 0.019 | 1.95 | 0.027 | 1.74–2.19 (0.046) | 0.34 |
+| ES level 10% | 0.056 | 2.66 | 0.004 | 2.47–2.98 (0.007) | −0.28 |
+| ES level 30% | 0.024 | 2.30 | 0.009 | 2.03–2.60 (0.021) | 0.54 |
+
+The baseline and factor-removed rows use 1,999 shifts; the others use 999.
+"Drop-one" removes, in turn, each of the 10 customers with the most
+supplier links (Amazon 34, Walmart 26, CDW 23, Apple 16, Microsoft 15,
+Costco 15, McKesson 14, Alphabet 13, Lowe's 13, Cencora 13).
+
+* **The upstream effect is positive and significant at 5% in all 66
+  specifications** (6 variants × 11 samples). It grows deeper in the tail
+  (ES 10%: 0.056 SD) and weaker with a looser crash definition (10%
+  cutoff: 0.019 SD), which is the pattern a genuine tail effect should
+  show.
+* **No single customer drives it.** Dropping Amazon, Walmart or any other
+  top customer moves z by at most about 0.3 in the baseline.
+* **Downstream stays null in every variant** (z between −0.28 and 0.54).
+* **Common ownership is not robust.** It is significant only at the 2.5%
+  cutoff (p = 0.025) and reverses sign after factor removal.
+
+**Size of the grouped test.** 120 pure-null panels at the real panel size
+give the false-positive rate reported in §6.1
+(`results/simulation/firm_power_null_contrast.csv`).
 
 ## 7. Discussion
 
@@ -399,17 +455,25 @@ filtering and calibration matter more than the choice of tail statistic.
   shocks), are out of scope.
 * **Look-ahead in links.** The Bloomberg links and constituent list are
   recent single snapshots applied to 2015–2024. This look-ahead and
-  survivorship could inflate link effects. The upstream result should be
-  re-checked with point-in-time links.
+  survivorship bias the test *toward* finding link effects, so the upstream
+  result should be re-checked with point-in-time links before it is taken
+  as established.
+* **Fragility history.** The upstream contrast changed sign between versions
+  of this analysis, because of one corrupted series (§3, §6.3). The
+  robustness table addresses this, but the result rests on a single decade
+  of data.
 * **Small industry networks.** With 2–8 edges, out-of-sample replication
   rates are uninformative; their intervals are reported for that reason.
 * **Choices.** Events are bottom-5% idiosyncratic days and spillovers use
   20% ES. Other choices are possible; the code exposes both parameters.
 * **Common-volatility scale.** The median assumes fewer than half of the
   targets are hit on any day, which holds in all designs here.
-* **Power-study replications.** The firm-scale study uses 6 replications
-  per cell, so its rejection rates are coarse. The qualitative contrast
-  between edge-level and grouped power is unambiguous.
+* **Power-study replications.** The power grid uses 6 replications per
+  cell, so its rejection rates are coarse, although the contrast between
+  edge-level and grouped power is unambiguous. That grid was run at 436
+  firms and 820 linked pairs, before the SMCI exclusion; the real panel has
+  435 and 814, and the difference is immaterial. The grouped test's size is
+  checked separately with 120 null panels at 435 / 814.
 
 ## 9. Related work
 

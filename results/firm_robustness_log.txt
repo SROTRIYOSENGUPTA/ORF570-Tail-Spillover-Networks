@@ -1,0 +1,85 @@
+[176s] baseline (q=5%, ES 20%) done
+[359s] 5 latent factors removed done
+[415s] crash cutoff q=2.5% done
+[582s] crash cutoff q=10% done
+[675s] ES level 10% done
+[770s] ES level 30% done
+                 variant                                  contrast  pairs  estimate  null_sd       z  p_one_sided
+ baseline (q=5%, ES 20%)             upstream (customer->supplier)    814    0.0333   0.0129  2.4990       0.0045
+ baseline (q=5%, ES 20%)           downstream (supplier->customer)    814    0.0047   0.0141  0.3053       0.3825
+ baseline (q=5%, ES 20%) common ownership (top vs bottom quintile)  57274    0.0042   0.0036  1.2164       0.1110
+ baseline (q=5%, ES 20%)          upstream without AMZN (34 pairs)    780    0.0343   0.0131  2.5466       0.0050
+ baseline (q=5%, ES 20%)           upstream without WMT (26 pairs)    788    0.0302   0.0129  2.2677       0.0090
+ baseline (q=5%, ES 20%)           upstream without CDW (23 pairs)    791    0.0332   0.0131  2.4573       0.0065
+ baseline (q=5%, ES 20%)          upstream without AAPL (16 pairs)    798    0.0337   0.0131  2.4892       0.0045
+ baseline (q=5%, ES 20%)          upstream without MSFT (15 pairs)    799    0.0371   0.0130  2.7831       0.0025
+ baseline (q=5%, ES 20%)          upstream without COST (15 pairs)    799    0.0360   0.0128  2.7266       0.0045
+ baseline (q=5%, ES 20%)           upstream without MCK (14 pairs)    800    0.0313   0.0128  2.3669       0.0065
+ baseline (q=5%, ES 20%)         upstream without GOOGL (13 pairs)    801    0.0348   0.0130  2.6006       0.0045
+ baseline (q=5%, ES 20%)           upstream without LOW (13 pairs)    801    0.0318   0.0129  2.3851       0.0085
+ baseline (q=5%, ES 20%)           upstream without COR (13 pairs)    801    0.0312   0.0127  2.3735       0.0085
+5 latent factors removed             upstream (customer->supplier)    814    0.0308   0.0115  2.6587       0.0035
+5 latent factors removed           downstream (supplier->customer)    814    0.0044   0.0126  0.4278       0.3260
+5 latent factors removed common ownership (top vs bottom quintile)  57274   -0.0028   0.0026 -1.3198       0.9110
+5 latent factors removed          upstream without AMZN (34 pairs)    780    0.0298   0.0118  2.4881       0.0085
+5 latent factors removed           upstream without WMT (26 pairs)    788    0.0269   0.0115  2.3050       0.0135
+5 latent factors removed           upstream without CDW (23 pairs)    791    0.0321   0.0116  2.7465       0.0035
+5 latent factors removed          upstream without AAPL (16 pairs)    798    0.0323   0.0116  2.7549       0.0015
+5 latent factors removed          upstream without MSFT (15 pairs)    799    0.0341   0.0114  2.9644       0.0015
+5 latent factors removed          upstream without COST (15 pairs)    799    0.0344   0.0114  2.9853       0.0015
+5 latent factors removed           upstream without MCK (14 pairs)    800    0.0294   0.0113  2.5618       0.0055
+5 latent factors removed         upstream without GOOGL (13 pairs)    801    0.0340   0.0116  2.9109       0.0015
+5 latent factors removed           upstream without LOW (13 pairs)    801    0.0280   0.0114  2.4206       0.0085
+5 latent factors removed           upstream without COR (13 pairs)    801    0.0299   0.0115  2.5769       0.0045
+     crash cutoff q=2.5%             upstream (customer->supplier)    814    0.0382   0.0175  2.0874       0.0160
+     crash cutoff q=2.5%           downstream (supplier->customer)    814    0.0015   0.0175  0.0734       0.4740
+     crash cutoff q=2.5% common ownership (top vs bottom quintile)  57274    0.0092   0.0046  1.9715       0.0250
+     crash cutoff q=2.5%          upstream without AMZN (34 pairs)    780    0.0410   0.0177  2.2366       0.0080
+     crash cutoff q=2.5%           upstream without WMT (26 pairs)    788    0.0335   0.0173  1.8088       0.0340
+     crash cutoff q=2.5%           upstream without CDW (23 pairs)    791    0.0398   0.0178  2.1494       0.0150
+     crash cutoff q=2.5%          upstream without AAPL (16 pairs)    798    0.0376   0.0177  2.0341       0.0190
+     crash cutoff q=2.5%          upstream without MSFT (15 pairs)    799    0.0421   0.0176  2.3037       0.0090
+     crash cutoff q=2.5%          upstream without COST (15 pairs)    799    0.0406   0.0172  2.2395       0.0090
+     crash cutoff q=2.5%           upstream without MCK (14 pairs)    800    0.0343   0.0173  1.8849       0.0330
+     crash cutoff q=2.5%         upstream without GOOGL (13 pairs)    801    0.0385   0.0176  2.0895       0.0220
+     crash cutoff q=2.5%           upstream without LOW (13 pairs)    801    0.0386   0.0175  2.1034       0.0170
+     crash cutoff q=2.5%           upstream without COR (13 pairs)    801    0.0360   0.0174  1.9736       0.0250
+      crash cutoff q=10%             upstream (customer->supplier)    814    0.0192   0.0094  1.9514       0.0270
+      crash cutoff q=10%           downstream (supplier->customer)    814    0.0038   0.0097  0.3403       0.3810
+      crash cutoff q=10% common ownership (top vs bottom quintile)  57274    0.0014   0.0027  0.4726       0.3110
+      crash cutoff q=10%          upstream without AMZN (34 pairs)    780    0.0181   0.0096  1.7921       0.0360
+      crash cutoff q=10%           upstream without WMT (26 pairs)    788    0.0170   0.0094  1.7393       0.0420
+      crash cutoff q=10%           upstream without CDW (23 pairs)    791    0.0177   0.0097  1.7435       0.0460
+      crash cutoff q=10%          upstream without AAPL (16 pairs)    798    0.0209   0.0095  2.1183       0.0190
+      crash cutoff q=10%          upstream without MSFT (15 pairs)    799    0.0214   0.0095  2.1898       0.0130
+      crash cutoff q=10%          upstream without COST (15 pairs)    799    0.0194   0.0093  2.0033       0.0250
+      crash cutoff q=10%           upstream without MCK (14 pairs)    800    0.0178   0.0093  1.8262       0.0360
+      crash cutoff q=10%         upstream without GOOGL (13 pairs)    801    0.0210   0.0095  2.1209       0.0200
+      crash cutoff q=10%           upstream without LOW (13 pairs)    801    0.0181   0.0094  1.8407       0.0320
+      crash cutoff q=10%           upstream without COR (13 pairs)    801    0.0177   0.0094  1.8152       0.0390
+            ES level 10%             upstream (customer->supplier)    814    0.0556   0.0204  2.6612       0.0040
+            ES level 10%           downstream (supplier->customer)    814   -0.0080   0.0219 -0.2767       0.6130
+            ES level 10% common ownership (top vs bottom quintile)  57274    0.0055   0.0050  0.8850       0.1850
+            ES level 10%          upstream without AMZN (34 pairs)    780    0.0568   0.0208  2.6731       0.0020
+            ES level 10%           upstream without WMT (26 pairs)    788    0.0515   0.0203  2.4708       0.0050
+            ES level 10%           upstream without CDW (23 pairs)    791    0.0561   0.0207  2.6664       0.0040
+            ES level 10%          upstream without AAPL (16 pairs)    798    0.0568   0.0206  2.6972       0.0020
+            ES level 10%          upstream without MSFT (15 pairs)    799    0.0612   0.0206  2.9052       0.0020
+            ES level 10%          upstream without COST (15 pairs)    799    0.0613   0.0201  2.9819       0.0020
+            ES level 10%           upstream without MCK (14 pairs)    800    0.0533   0.0202  2.5849       0.0060
+            ES level 10%         upstream without GOOGL (13 pairs)    801    0.0578   0.0205  2.7641       0.0040
+            ES level 10%           upstream without LOW (13 pairs)    801    0.0532   0.0204  2.5383       0.0070
+            ES level 10%           upstream without COR (13 pairs)    801    0.0538   0.0201  2.6078       0.0040
+            ES level 30%             upstream (customer->supplier)    814    0.0237   0.0100  2.2983       0.0090
+            ES level 30%           downstream (supplier->customer)    814    0.0063   0.0112  0.5380       0.2940
+            ES level 30% common ownership (top vs bottom quintile)  57274    0.0037   0.0028  1.4773       0.0740
+            ES level 30%          upstream without AMZN (34 pairs)    780    0.0248   0.0102  2.3810       0.0060
+            ES level 30%           upstream without WMT (26 pairs)    788    0.0209   0.0100  2.0256       0.0210
+            ES level 30%           upstream without CDW (23 pairs)    791    0.0234   0.0102  2.2240       0.0110
+            ES level 30%          upstream without AAPL (16 pairs)    798    0.0239   0.0102  2.2892       0.0070
+            ES level 30%          upstream without MSFT (15 pairs)    799    0.0267   0.0100  2.6012       0.0040
+            ES level 30%          upstream without COST (15 pairs)    799    0.0255   0.0100  2.4920       0.0060
+            ES level 30%           upstream without MCK (14 pairs)    800    0.0220   0.0099  2.1531       0.0130
+            ES level 30%         upstream without GOOGL (13 pairs)    801    0.0248   0.0101  2.3984       0.0040
+            ES level 30%           upstream without LOW (13 pairs)    801    0.0224   0.0100  2.1776       0.0110
+            ES level 30%           upstream without COR (13 pairs)    801    0.0218   0.0098  2.1411       0.0150

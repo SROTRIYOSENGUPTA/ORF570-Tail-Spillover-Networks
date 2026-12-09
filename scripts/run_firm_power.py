@@ -1,9 +1,13 @@
 """Firm-scale power study: could the firm-level test have found spillovers?
 
-Mirrors the S&P 500 design -- 436 firms, 2,455 days, ~123 events per firm,
+Mirrors the S&P 500 design -- 435 firms, 2,455 days, ~123 events per firm,
 common volatility -- and plants tail spillovers (B's next-day idiosyncratic
-shock scaled by kappa after A's crash) on a random share ``pi`` of 820
+shock scaled by kappa after A's crash) on a random share ``pi`` of 814
 "linked" pairs, the number of supplier->customer pairs in the real data.
+
+``--null-panels K`` instead runs K pure-null panels and only the grouped
+contrast (no edge-level step), to estimate the contrast's false-positive
+rate precisely.
 
 For each (kappa, pi) it reports, over replications:
 * the mean dES on planted pairs (to translate kappa into the units of the
@@ -35,14 +39,13 @@ from tailnet.multitest import bh_edges  # noqa: E402
 from tailnet.simulate import simulate_panel  # noqa: E402
 from tailnet.spillover import _reference, _stat_rows, calibrate  # noqa: E402
 
-N, T, N_LINKED = 436, 2455, 820
+N, T, N_LINKED = 435, 2455, 814  # the real panel: 435 firms, 814 supplier->customer pairs
 DESIGN = [(1.0, 1.0), (1.25, 1.0), (1.5, 1.0), (2.0, 1.0), (2.5, 1.0), (2.5, 0.25), (2.5, 0.1)]
-if os.environ.get("FIRM_POWER_NULL_ONLY"):
-    DESIGN = [(1.0, 1.0)]
 
 
 def one(args):
-    kappa, pi, rep, n_perm, seed = args
+    kappa, pi, rep, n_perm, seed = args[:5]
+    edge_level = args[5] if len(args) > 5 else True
     rng = np.random.default_rng([seed, rep, int(kappa * 100), int(pi * 100)])
     n_plant = int(round(pi * N_LINKED)) if kappa > 1 else 0
     sp = simulate_panel(T=T + 60, N=N, n_tail=n_plant, n_mean=0, n_market=0, kappa=kappa, rng=rng)
@@ -74,11 +77,14 @@ def one(args):
     c_obs = contrast(S)
     c_null = np.array([contrast(d) for d in draws])
     p_contrast = (1 + np.sum(c_null >= c_obs)) / (1 + n_perm)
+    if not edge_level:
+        return dict(kappa=kappa, pi=pi, rep=rep, contrast=float(c_obs), contrast_null_sd=float(c_null.std()),
+                    p_contrast=float(p_contrast), contrast_reject=bool(p_contrast <= 0.05))
     adj = bh_edges(calibrate(S, draws).p, 0.05)
     return dict(kappa=kappa, pi=pi, rep=rep,
                 dES_planted=float(np.nanmean(S[planted])) if planted.any() else np.nan,
                 contrast=float(c_obs), contrast_null_sd=float(c_null.std()),
-                contrast_reject=bool(p_contrast < 0.05),
+                contrast_reject=bool(p_contrast <= 0.05),
                 edges=int(adj.sum()), true_edges=int((adj & planted).sum()),
                 edge_power=float((adj & planted).sum() / planted.sum()) if planted.any() else np.nan,
                 events_per_firm=float(ev.sum(0).mean()))
@@ -90,10 +96,22 @@ def main():
     ap.add_argument("--perms", type=int, default=99)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--seed", type=int, default=436)
+    ap.add_argument("--null-panels", type=int, default=0)
     a = ap.parse_args()
     out = ROOT / "results" / "simulation"
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    if a.null_panels:
+        jobs = [(1.0, 1.0, r, a.perms, a.seed + 1, False) for r in range(a.null_panels)]
+        with ProcessPoolExecutor(a.workers) as ex:
+            df = pd.DataFrame(list(ex.map(one, jobs)))
+        df.to_csv(out / "firm_power_null_contrast.csv", index=False)
+        rate = df.contrast_reject.mean()
+        se = np.sqrt(rate * (1 - rate) / len(df))
+        print(f"grouped-contrast false-positive rate at 5%: {rate:.3f} (se {se:.3f}) over {len(df)} null panels; "
+              f"KS p-value of p-values vs uniform: {__import__('scipy').stats.kstest(df.p_contrast, 'uniform').pvalue:.3f}")
+        print(f"done in {time.time() - t0:.0f}s")
+        return
     jobs = [(k, p, r, a.perms, a.seed) for (k, p) in DESIGN for r in range(a.reps)]
     with ProcessPoolExecutor(a.workers) as ex:
         rows = list(ex.map(one, jobs))

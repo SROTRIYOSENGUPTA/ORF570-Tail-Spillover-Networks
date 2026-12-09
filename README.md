@@ -1,6 +1,6 @@
 # Do Crashes Spread? Valid Inference for Tail-Spillover Networks
 
-**ORF 570 course project.** Author: Srotriyo Sengupta (NetID: ______), December 2026.
+**ORF 570 course project.** Author: Srotriyo Sengupta (NetID: ss0352, ss0352@princeton.edu), December 2026.
 
 When one industry or firm suffers an idiosyncratic crash, do others'
 next-day loss tails get worse? Standard contagion tools say yes almost
@@ -34,7 +34,7 @@ performs alike.
 | 12 industries, 1927–2026 | 0 direct edges; 5 total edges, all from Business Equipment via the market |
 | 36 industries, 1927–2026 | 8 direct edges, **0 after removing 3 latent factors** |
 | Out of sample (1927–1999 → 2000–2026) | no replication; VaR effect inside the range of 500 random networks |
-| 435 S&P 500 firms, 2015–2024 | upstream ΔES +0.033 SD (z = 2.53, p = 0.005, robust to 5 factors); downstream ≤ 0.027 SD (95% bound); 0 significant edges out of 188,790, consistent with low edge-level power |
+| 435 S&P 500 firms, 2015–2024 | upstream ΔES +0.033 SD (z = 2.50, p = 0.0045 with 1,999 shifts); significant in all 66 robustness specifications (5 latent factors removed, crash cutoffs 2.5–10%, ES levels 10–30%, dropping each top-10 customer); downstream ≤ 0.027 SD (95% bound); 0 significant edges out of 188,790, consistent with low edge-level power |
 
 ## Layout
 
@@ -54,6 +54,7 @@ scripts/
   run_firm_power.py   firm-scale (436 x 2,455) power study
   run_empirical.py    industry networks, factor robustness, out of sample, rolling
   run_firm_level.py   supply-chain and ownership contrasts, edge discovery (--pca k)
+  run_firm_robustness.py  contrast-only inference with 1,999 shifts: cutoffs, ES levels, drop-one
   make_figures.py     all figures
 results/  figures/  tests/ (16 tests)
 ```
@@ -67,16 +68,19 @@ uv run python scripts/run_firm_power.py --reps 6 --perms 99
 uv run python scripts/run_empirical.py
 uv run python scripts/run_firm_level.py --perms 199            # Bloomberg workbook required
 uv run python scripts/run_firm_level.py --perms 199 --pca 5
+uv run python scripts/run_firm_robustness.py                  # Bloomberg workbook required
+uv run python scripts/run_firm_power.py --null-panels 120 --perms 99
 uv run python scripts/make_figures.py
 ```
 
-Everything except the two `run_firm_level.py` commands reruns from
-public data. The Fama–French files download on first use.
+Everything except `run_firm_level.py` and `run_firm_robustness.py`
+reruns from public data. The Fama–French files download on first use.
 
 ## Data notice
 
 The firm-level analysis uses licensed Bloomberg data (prices, top
 suppliers, customers and holders). The data are **not** included, so a
-grader cannot rerun `run_firm_level.py`. Its outputs (`results/firm_level*/`)
+grader cannot rerun `run_firm_level.py` or `run_firm_robustness.py`.
+Their outputs (`results/firm_level*/`)
 are committed. They contain per-pair statistics and contrast summaries
 only, with no supplier, customer or holder link data.
