@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import numpy as np
 
-__all__ = ["ewma_standardise", "market_residuals", "common_vol_scale", "two_way_standardise", "tail_events"]
+__all__ = ["ewma_standardise", "market_residuals", "remove_pc_factors", "common_vol_scale", "two_way_standardise", "tail_events"]
 
 
 def ewma_standardise(R: np.ndarray, lam: float = 0.94, burn: int = 60) -> tuple[np.ndarray, np.ndarray]:
@@ -41,6 +41,11 @@ def ewma_standardise(R: np.ndarray, lam: float = 0.94, burn: int = 60) -> tuple[
         var[t] = v
         v = lam * v + (1 - lam) * R[t] ** 2
     sig = np.sqrt(var)
+    # safeguard: a long run of identical (stale) prices drives the forecast to
+    # ~0 and the next real move to an absurd z; floor each series' forecast at
+    # 5% of its median forecast
+    floor = 0.05 * np.nanmedian(sig[burn:], axis=0)
+    sig = np.maximum(sig, floor)
     Z = R / sig
     Z[:burn] = np.nan
     sig[:burn] = np.nan
@@ -56,6 +61,26 @@ def market_residuals(Z: np.ndarray, zm: np.ndarray) -> tuple[np.ndarray, np.ndar
     X = np.column_stack([np.ones_like(zm), zm])
     coef = np.linalg.lstsq(X, Z, rcond=None)[0]
     return Z - X @ coef, coef[1]
+
+
+def remove_pc_factors(E: np.ndarray, k: int, loadings: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Project out the first ``k`` principal components of the residual panel.
+
+    A robustness step: shared sector factors beyond the market (e.g. a
+    metals or a financials factor) move several industries on the *same*
+    day. Removing them from both events and outcomes asks whether a
+    spillover survives once contemporaneous latent co-movement is gone.
+    Pass ``loadings`` from a training sample to apply them out of sample.
+    """
+    E = np.asarray(E, dtype=float)
+    if k <= 0:
+        return E, np.zeros((E.shape[1], 0))
+    if loadings is None:
+        Ec = E - E.mean(0)
+        _, _, Vt = np.linalg.svd(Ec, full_matrices=False)
+        loadings = Vt[:k].T  # (N, k) orthonormal
+    F = E @ loadings
+    return E - F @ loadings.T, loadings
 
 
 def common_vol_scale(E: np.ndarray) -> np.ndarray:

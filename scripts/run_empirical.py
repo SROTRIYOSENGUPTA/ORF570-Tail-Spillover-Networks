@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 from tailnet.baselines import diebold_yilmaz, granger_in_risk, linear_granger, total_connectedness  # noqa: E402
 from tailnet.data import industries, market_returns  # noqa: E402
-from tailnet.filtering import ewma_standardise, tail_events  # noqa: E402
+from tailnet.filtering import ewma_standardise, remove_pc_factors, tail_events  # noqa: E402
 from tailnet.multitest import bh_edges  # noqa: E402
 from tailnet.spillover import permutation_test  # noqa: E402
 
@@ -45,7 +45,7 @@ class Prepared:
     """Standardised returns, residuals and events for one sample, optionally
     reusing betas and thresholds estimated on a training sample."""
 
-    def __init__(self, R: pd.DataFrame, m: pd.Series, betas=None, thresholds=None):
+    def __init__(self, R: pd.DataFrame, m: pd.Series, betas=None, thresholds=None, pca_k: int = 0, loadings=None):
         Z, sig = ewma_standardise(R.to_numpy())
         zm, _ = ewma_standardise(m.to_numpy())
         ok = np.isfinite(zm) & np.isfinite(Z).all(1)
@@ -58,6 +58,7 @@ class Prepared:
             betas = np.linalg.lstsq(X, self.Z, rcond=None)[0]
         self.betas = betas
         E1 = self.Z - X @ betas
+        E1, self.loadings = remove_pc_factors(E1, pca_k, loadings)
         self.s = np.sqrt(np.median(E1**2, axis=1) / 0.4549)
         self.E = E1 / self.s[:, None]  # two-way standardised idiosyncratic residuals
         self.Zt = self.Z / self.s[:, None]  # two-way standardised total returns
@@ -83,10 +84,11 @@ def networks(prep: Prepared, n_perm: int, rng_seed: int = 0) -> dict:
     rng = np.random.default_rng(rng_seed)
     direct = permutation_test(prep.events, prep.E, n_perm=n_perm, rng=rng)
     total = permutation_test(prep.events, prep.Zt, n_perm=n_perm, rng=rng)
+    exceed = permutation_test(prep.events, prep.E, kind="exceed", n_perm=n_perm, rng=rng)
     gr_t, gr_p = linear_granger(prep.E, prep.E, prep.zm)
     hlw_q, hlw_p = granger_in_risk(prep.events, prep.events)
     theta = diebold_yilmaz(prep.E)
-    return dict(direct=direct, total=total, granger_p=gr_p, granger_t=gr_t, hlw_p=hlw_p, hlw_q=hlw_q, dy=theta)
+    return dict(direct=direct, total=total, exceed=exceed, granger_p=gr_p, granger_t=gr_t, hlw_p=hlw_p, hlw_q=hlw_q, dy=theta)
 
 
 def dy_topk(theta: np.ndarray, k: int) -> np.ndarray:
@@ -125,7 +127,9 @@ def full_sample():
         adj_t = bh_edges(net["total"].p, ALPHA)
         adj_g = bh_edges(net["granger_p"], ALPHA)
         adj_h = bh_edges(net["hlw_p"], ALPHA)
+        adj_x = bh_edges(net["exceed"].p, ALPHA)
         tab = edge_table(prep.names, net, adj_d, adj_t)
+        tab["edge_exceed_pooled"] = adj_x[~np.eye(len(prep.names), dtype=bool)].ravel()
         tab["edge_granger"] = adj_g[~np.eye(len(prep.names), dtype=bool)].ravel()
         tab["edge_hlw"] = adj_h[~np.eye(len(prep.names), dtype=bool)].ravel()
         tab.to_csv(OUT / f"edges_{n}ind.csv", index=False)
@@ -139,6 +143,8 @@ def full_sample():
             density_direct=float(adj_d.sum() / pairs), density_total=float(adj_t.sum() / pairs),
             tail_edges_missed_by_granger=int(tail_only.sum()),
             overlap_direct_hlw=int((adj_d & adj_h).sum()),
+            edges_exceed_same_inference=int(adj_x.sum()),
+            overlap_direct_exceed_same_inference=int((adj_d & adj_x).sum()),
             dy_total_connectedness=total_connectedness(net["dy"]),
             out_degree_direct=dict(zip(prep.names, adj_d.sum(1).tolist())),
             in_degree_direct=dict(zip(prep.names, adj_d.sum(0).tolist())),
@@ -146,6 +152,27 @@ def full_sample():
         print(n, "industries:", {k: v for k, v in summary[f"{n}ind"].items() if "degree" not in k})
     with open(OUT / "full_summary.json", "w") as fh:
         json.dump(summary, fh, indent=2)
+
+
+def factor_robustness(ks=(0, 1, 2, 3, 4, 5)):
+    """Direct-network edges after removing k principal-component factors (beyond the market)."""
+    rows = []
+    for n, n_perm in ((12, 499), (49, 299)):
+        R, m = load_panel(n)
+        base = None
+        for k in ks:
+            prep = Prepared(R, m, pca_k=k)
+            res = permutation_test(prep.events, prep.E, n_perm=n_perm, rng=np.random.default_rng(k))
+            adj = bh_edges(res.p, ALPHA)
+            if k == 0:
+                base = adj
+            names = prep.names
+            kept = [f"{names[i]}->{names[j]}" for i, j in zip(*np.nonzero(adj & base))]
+            rows.append(dict(industries=len(names), k_factors=k, direct_edges=int(adj.sum()),
+                             edges_shared_with_k0=int((adj & base).sum()), share_of_k0_kept=float((adj & base).sum() / max(base.sum(), 1)),
+                             edges=";".join(f"{names[i]}->{names[j]}" for i, j in zip(*np.nonzero(adj)))))
+            print(rows[-1]["industries"], k, rows[-1]["direct_edges"], rows[-1]["edges_shared_with_k0"])
+    pd.DataFrame(rows).to_csv(OUT / "factor_robustness.csv", index=False)
 
 
 # ---------------------------------------------------------------- out of sample
@@ -221,19 +248,15 @@ def oos(n: int = 49, split_end="1999-12-31", test_start="2000-01-01"):
     net_te = networks(test, 999, rng_seed=1)
     N = len(train.names)
     adj = {
-        "Tail-W1 direct (proposed)": bh_edges(net_tr["direct"].p, ALPHA),
-        "Tail-W1 total": bh_edges(net_tr["total"].p, ALPHA),
-        "Granger-in-risk (HLW)": bh_edges(net_tr["hlw_p"], ALPHA),
+        "dES direct (proposed)": bh_edges(net_tr["direct"].p, ALPHA),
+        "dES total": bh_edges(net_tr["total"].p, ALPHA),
+        "Granger-in-risk (HLW), asymptotic p": bh_edges(net_tr["hlw_p"], ALPHA),
+        "Exceedance (HLW stat), same inference": bh_edges(net_tr["exceed"].p, ALPHA),
         "Linear Granger": bh_edges(net_tr["granger_p"], ALPHA),
     }
-    k = int(adj["Tail-W1 direct (proposed)"].sum())
+    k = int(adj["dES direct (proposed)"].sum())
     adj["Diebold-Yilmaz top-k"] = dy_topk(net_tr["dy"], k)
     adj["All pairs (no selection)"] = ~np.eye(N, dtype=bool)
-    rng = np.random.default_rng(5)
-    rand = np.zeros((N, N), bool)
-    offdiag = np.flatnonzero(~np.eye(N, dtype=bool))
-    rand.flat[rng.choice(offdiag, k, replace=False)] = True
-    adj["Random network (same size)"] = rand
 
     # (a) edge replication in the test period (tail-W1 direct statistic, raw one-sided p < 0.05)
     rep_te = net_te["direct"].p < 0.05
@@ -247,6 +270,36 @@ def oos(n: int = 49, split_end="1999-12-31", test_start="2000-01-01"):
                              replicate_rate_nonedges=float(rep_te[off & ~A].mean()) if (off & ~A).any() else np.nan,
                              base_rate=base_rate))
     rep = pd.DataFrame(rows_rep)
+    # Wilson 95% interval for each replication rate (few edges -> wide intervals)
+    def wilson(x, n, zc=1.96):
+        if n == 0:
+            return (np.nan, np.nan)
+        ph = x / n
+        c = (ph + zc**2 / (2 * n)) / (1 + zc**2 / n)
+        h = zc * np.sqrt(ph * (1 - ph) / n + zc**2 / (4 * n**2)) / (1 + zc**2 / n)
+        return (c - h, c + h)
+    ci = [wilson(round(r * e), e) for r, e in zip(rep.replicate_rate_edges.fillna(0), rep.edges)]
+    rep["ci_lo"], rep["ci_hi"] = [c[0] for c in ci], [c[1] for c in ci]
+
+    # 500 random networks of the proposed network's size: replication and VaR distribution
+    rng = np.random.default_rng(5)
+    offdiag = np.flatnonzero(off)
+    rand_rows = []
+    for r in range(500):
+        rand = np.zeros((N, N), bool)
+        rand.flat[rng.choice(offdiag, k, replace=False)] = True
+        row = dict(draw=r, replicate_rate=float(rep_te[rand].mean()))
+        for a in (0.01, 0.05):
+            bl, al, *_ = var_forecasts(train, test, rand, a)
+            row[f"loss_reduction_pct_{a}"] = float(100 * (bl.mean() - al.mean()) / bl.mean())
+        rand_rows.append(row)
+    rnd = pd.DataFrame(rand_rows)
+    rnd.to_csv(OUT / "oos_random_networks.csv", index=False)
+    rep = pd.concat([rep, pd.DataFrame([dict(network="Random networks (mean of 500)", edges=k,
+                                             replicate_rate_edges=float(rnd.replicate_rate.mean()),
+                                             replicate_rate_nonedges=np.nan, base_rate=base_rate,
+                                             ci_lo=float(rnd.replicate_rate.quantile(0.025)),
+                                             ci_hi=float(rnd.replicate_rate.quantile(0.975)))])], ignore_index=True)
     rep.to_csv(OUT / "oos_edge_replication.csv", index=False)
 
     # (b) VaR forecasting
@@ -271,6 +324,12 @@ def oos(n: int = 49, split_end="1999-12-31", test_start="2000-01-01"):
                              hit_rate_base_all=float(hb.mean()), kupiec_p_base_all=kupiec(hb.ravel(), a),
                              adjusted_days_any=float(on.mean())))
     var_df = pd.DataFrame(rows)
+    for a in (0.01, 0.05):
+        col = rnd[f"loss_reduction_pct_{a}"]
+        var_df = pd.concat([var_df, pd.DataFrame([dict(alpha=a, network="Random networks (mean of 500)", edges=k,
+                                                       loss_reduction_pct=float(col.mean()),
+                                                       random_q025=float(col.quantile(0.025)),
+                                                       random_q975=float(col.quantile(0.975)))])], ignore_index=True)
     var_df.to_csv(OUT / "oos_var.csv", index=False)
     meta = dict(train=[str(train.index[0].date()), str(train.index[-1].date())],
                 test=[str(test.index[0].date()), str(test.index[-1].date())],
@@ -313,11 +372,13 @@ def rolling(years: int = 10, step: int = 1, n_perm: int = 299):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", choices=["full", "oos", "rolling"])
+    ap.add_argument("--only", choices=["full", "factors", "oos", "rolling"])
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.only in (None, "full"):
         full_sample()
+    if a.only in (None, "factors"):
+        factor_robustness()
     if a.only in (None, "oos"):
         oos()
     if a.only in (None, "rolling"):

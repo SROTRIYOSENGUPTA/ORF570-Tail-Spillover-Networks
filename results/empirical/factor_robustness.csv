@@ -1,0 +1,13 @@
+industries,k_factors,direct_edges,edges_shared_with_k0,share_of_k0_kept,edges
+12,0,0,0,0.0,
+12,1,0,0,0.0,
+12,2,2,0,0.0,Enrgy->Telcm;Telcm->Enrgy
+12,3,1,0,0.0,Telcm->Enrgy
+12,4,11,0,0.0,Durbl->Enrgy;Manuf->Telcm;Enrgy->Durbl;Enrgy->Telcm;Enrgy->Shops;Chems->Enrgy;Chems->Shops;Telcm->Durbl;Telcm->Manuf;Telcm->Enrgy;Telcm->Other
+12,5,2,0,0.0,BusEq->Telcm;Telcm->Manuf
+36,0,8,8,1.0,Beer->Food;Chems->Mach;Txtls->BusSv;Steel->Mines;Mines->Steel;BusSv->RlEst;Rtail->Telcm;Meals->Fin
+36,1,5,4,0.5,Steel->Mines;Mines->Steel;BusSv->RlEst;Rtail->Clths;Meals->Fin
+36,2,3,2,0.25,Food->Coal;BusSv->RlEst;Meals->Fin
+36,3,0,0,0.0,
+36,4,1,1,0.125,Meals->Fin
+36,5,0,0,0.0,

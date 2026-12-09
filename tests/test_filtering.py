@@ -1,6 +1,13 @@
 import numpy as np
 
-from tailnet.filtering import common_vol_scale, ewma_standardise, market_residuals, tail_events, two_way_standardise
+from tailnet.filtering import (
+    common_vol_scale,
+    ewma_standardise,
+    market_residuals,
+    remove_pc_factors,
+    tail_events,
+    two_way_standardise,
+)
 
 
 def test_ewma_uses_only_past_information():
@@ -36,3 +43,16 @@ def test_market_residuals_and_events():
     assert np.allclose(ev.mean(0), 0.05, atol=0.002)
     ev2, _ = tail_events(E, thresholds=thr)
     assert (ev2 == ev).all()
+
+
+def test_remove_pc_factors_kills_a_sector_factor():
+    rng = np.random.default_rng(7)
+    f = rng.standard_normal(3000)
+    E = rng.standard_normal((3000, 8))
+    E[:, :4] += 2.0 * f[:, None]
+    R, L = remove_pc_factors(E, 1)
+    assert L.shape == (8, 1)
+    for j in range(4):
+        assert abs(np.corrcoef(R[:, j], f)[0, 1]) < 0.05
+    R0, _ = remove_pc_factors(E, 0)
+    assert np.allclose(R0, E)

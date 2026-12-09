@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tailnet.baselines import diebold_yilmaz, granger_in_risk, linear_granger  # noqa: E402
-from tailnet.filtering import ewma_standardise, market_residuals, tail_events, two_way_standardise  # noqa: E402
+from tailnet.filtering import ewma_standardise, market_residuals, remove_pc_factors, tail_events, two_way_standardise  # noqa: E402
 from tailnet.multitest import bh_edges  # noqa: E402
 from tailnet.simulate import simulate_panel  # noqa: E402
 from tailnet.spillover import permutation_test  # noqa: E402
@@ -39,6 +39,8 @@ SCENARIOS = {
     "no common vol": dict(common_vol=False),
     "weak tail (kappa=1.8)": dict(kappa=1.8),
     "pure null": dict(n_tail=0, n_mean=0, n_market=0),
+    "sector vol factors": dict(n_sectors=2),
+    "sector factors, pure null": dict(n_tail=0, n_mean=0, n_market=0, n_sectors=2),
 }
 LENGTHS = (4000, 12000)  # ~16 and ~48 years of trading days
 
@@ -72,16 +74,24 @@ def one_rep(args):
     truth = sp.tail_edges | sp.mean_edges
     prng = np.random.default_rng([seed, rep, 7])
 
+    E1k, _ = remove_pc_factors(E1, 2)        # latent-factor robustness (2 PCs)
+    E3, _ = two_way_standardise(E1k)
+    ev3, _ = tail_events(E3)
+
     methods = {}
-    methods["Tail-W1, two-way, circular (proposed)"] = bh_edges(permutation_test(ev2, E2, n_perm=N_PERM, rng=prng).p, ALPHA)
-    methods["Tail-W1, two-way, iid permutation"] = bh_edges(
+    main = permutation_test(ev2, E2, n_perm=N_PERM, rng=prng)
+    methods["dES, two-way, pooled null (proposed)"] = bh_edges(main.p, ALPHA)
+    methods["dES, two-way, normal-approx p"] = bh_edges(main.p_normal, ALPHA)
+    methods["dES, two-way + 2 PC factors removed"] = bh_edges(permutation_test(ev3, E3, n_perm=N_PERM, rng=prng).p, ALPHA)
+    methods["dES, two-way, iid permutation"] = bh_edges(
         permutation_test(ev2, E2, n_perm=N_PERM, scheme="iid", rng=prng).p, ALPHA)
-    methods["Tail-W1, EWMA only (one-way)"] = bh_edges(permutation_test(ev1, E1, n_perm=N_PERM, rng=prng).p, ALPHA)
-    methods["Tail-W1, raw returns"] = bh_edges(permutation_test(evraw, Eraw, n_perm=N_PERM, rng=prng).p, ALPHA)
-    methods["Full-W1, two-way"] = bh_edges(permutation_test(ev2, E2, kind="full_w1", n_perm=N_PERM, rng=prng).p, ALPHA)
-    methods["Mean shift, two-way"] = bh_edges(permutation_test(ev2, E2, kind="mean_shift", n_perm=N_PERM, rng=prng).p, ALPHA)
+    methods["dES, EWMA only (one-way)"] = bh_edges(permutation_test(ev1, E1, n_perm=N_PERM, rng=prng).p, ALPHA)
+    methods["dES, raw returns"] = bh_edges(permutation_test(evraw, Eraw, n_perm=N_PERM, rng=prng).p, ALPHA)
+    methods["Exceedance (HLW statistic), same inference"] = bh_edges(
+        permutation_test(ev2, E2, kind="exceed", n_perm=N_PERM, rng=prng).p, ALPHA)
+    methods["Mean shift, same inference"] = bh_edges(permutation_test(ev2, E2, kind="mean_shift", n_perm=N_PERM, rng=prng).p, ALPHA)
+    methods["Granger in risk (HLW), asymptotic p"] = bh_edges(granger_in_risk(ev2, ev2)[1], ALPHA)
     methods["Linear Granger, two-way"] = bh_edges(linear_granger(E2, E2, zm)[1], ALPHA)
-    methods["Granger-in-risk (HLW), two-way"] = bh_edges(granger_in_risk(ev2, ev2)[1], ALPHA)
     # Diebold-Yilmaz: no p-values; take the top-k off-diagonal entries, k = number of true edges (oracle k)
     theta = diebold_yilmaz(E2)
     k = max(int(truth.sum()), 1)

@@ -17,6 +17,12 @@ has an idiosyncratic left-tail day (below its 5% quantile):
 * ``market`` -- tomorrow's *market* return shifts down. B is hit only
   through the market, so the edge belongs to the total network but not the
   direct one.
+
+Optionally, ``n_sectors`` latent sector factors (GARCH, with their own
+volatility clustering) load on disjoint groups of industries. They create
+only *same-day* co-movement, but because a sector's volatility persists, a
+crash in one member predicts bigger moves in the others tomorrow, which
+looks like spillover unless the sector factor is removed.
 """
 
 from __future__ import annotations
@@ -58,6 +64,9 @@ def simulate_panel(
     delta: float = 0.6,
     market_shift: float = 1.0,
     common_vol: bool = True,
+    n_sectors: int = 0,
+    sector_size: int = 4,
+    sector_load: float = 0.8,
     rng: np.random.Generator | None = None,
 ) -> SimPanel:
     rng = np.random.default_rng() if rng is None else rng
@@ -73,6 +82,12 @@ def simulate_panel(
         common = None
     m = _garch_path(rng, T)
     E = np.column_stack([_garch_path(rng, T, common=common) for _ in range(N)])
+    # latent sector factors with their own volatility clustering (same-day co-movement only)
+    perm = rng.permutation(N)
+    for k in range(n_sectors):
+        members = perm[k * sector_size:(k + 1) * sector_size]
+        f = _garch_path(rng, T, omega=0.02, alpha=0.10, beta=0.89)
+        E[:, members] += sector_load * f[:, None]
     beta = rng.uniform(0.6, 1.4, N)
 
     pairs = [(a, b) for a in range(N) for b in range(N) if a != b]

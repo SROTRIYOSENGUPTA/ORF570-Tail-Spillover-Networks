@@ -25,14 +25,14 @@ PALETTE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6
 INK, INK2, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 
 SIM_METHODS = {
-    "Tail-W1, two-way, circular (proposed)": PALETTE[1],
-    "Tail-W1, EWMA only (one-way)": PALETTE[3],
-    "Tail-W1, raw returns": PALETTE[7],
-    "Granger-in-risk (HLW), two-way": PALETTE[2],
+    "dES, two-way, pooled null (proposed)": PALETTE[1],
+    "dES, two-way + 2 PC factors removed": PALETTE[5],
+    "dES, two-way, normal-approx p": PALETTE[6],
+    "Exceedance (HLW statistic), same inference": PALETTE[2],
+    "Granger in risk (HLW), asymptotic p": PALETTE[4],
     "Linear Granger, two-way": PALETTE[0],
-    "Mean shift, two-way": PALETTE[4],
-    "Full-W1, two-way": PALETTE[5],
-    "Diebold-Yilmaz top-k (oracle k)": PALETTE[6],
+    "dES, EWMA only (one-way)": PALETTE[3],
+    "dES, raw returns": PALETTE[7],
 }
 
 
@@ -54,7 +54,7 @@ def save(fig, name):
 
 
 def sim_figure(s: pd.DataFrame):
-    scen = ["baseline", "weak tail (kappa=1.8)", "no common vol"]
+    scen = ["baseline", "weak tail (kappa=1.8)", "sector vol factors"]
     methods = [m for m in SIM_METHODS if m in set(s.method)]
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), sharey=True)
     y = np.arange(len(methods))[::-1]
@@ -79,14 +79,14 @@ def sim_figure(s: pd.DataFrame):
                             Line2D([], [], marker="D", ls="", mfc=INK2, mec=INK2, label="T = 12,000 days (filled)")],
                    loc="lower left", bbox_to_anchor=(0, -0.3), ncol=2)
     fig.suptitle("Simulation: recovering a known 12-industry spillover network (each method: 3 scenarios, top to bottom: "
-                 "no common vol, baseline, weak tail)", x=0.01, ha="left", fontweight="bold", fontsize=10)
+                 "sector factors, weak tail, baseline)", x=0.01, ha="left", fontweight="bold", fontsize=10)
     fig.tight_layout()
     save(fig, "fig1_simulation.png")
 
 
 def null_figure(s: pd.DataFrame):
     d = s[s.scenario == "pure null"]
-    methods = [m for m in SIM_METHODS if m in set(d.method) and "Diebold" not in m]
+    methods = [m for m in SIM_METHODS if m in set(d.method)]
     fig, ax = plt.subplots(figsize=(8, 3.6))
     y = np.arange(len(methods))[::-1]
     for T, mk, filled in ((4000, "o", False), (12000, "D", True)):
@@ -173,25 +173,37 @@ def rolling_figure(r: pd.DataFrame):
 
 
 def oos_figure(rep: pd.DataFrame, var: pd.DataFrame):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 3.8))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.2))
     order = list(rep.network)
     y = np.arange(len(order))[::-1]
     ax = axes[0]
-    ax.barh(y, rep.replicate_rate_edges, color=PALETTE[0], height=0.6)
+    ax.barh(y, rep.replicate_rate_edges.fillna(0), color=PALETTE[0], height=0.6)
+    err = np.vstack([rep.replicate_rate_edges - rep.ci_lo, rep.ci_hi - rep.replicate_rate_edges]).clip(min=0)
+    ax.errorbar(rep.replicate_rate_edges, y, xerr=np.nan_to_num(err), fmt="none", ecolor=INK2, elinewidth=1, capsize=2)
     ax.axvline(rep.base_rate.iloc[0], color=INK2, ls="--", lw=1)
-    ax.text(rep.base_rate.iloc[0], len(order) - 0.4, " base rate", color=INK2, fontsize=8)
+    ax.text(rep.base_rate.iloc[0], len(order) - 0.35, " base rate", color=INK2, fontsize=8)
     ax.set_yticks(y)
-    ax.set_yticklabels(order)
-    ax.set_xlabel("share of 1927-1999 edges significant again in 2000-2026")
+    ax.set_yticklabels(order, fontsize=8)
+    ax.set_xlabel("share of 1927-1999 edges significant again in 2000-2026 (95% interval)")
     ax.set_title("Edge replication")
     ax = axes[1]
     v = var[var.alpha == 0.01].set_index("network").reindex(order)
-    cols = [PALETTE[2] if x > 0 else PALETTE[7] for x in v.loss_reduction_pct]
-    ax.barh(y, v.loss_reduction_pct, color=cols, height=0.6)
+    vals = v.loss_reduction_pct.to_numpy()
+    cols = [PALETTE[2] if x > 0 else PALETTE[7] for x in np.nan_to_num(vals)]
+    ax.barh(y, np.nan_to_num(vals), color=cols, height=0.6)
+    rr = v.loc["Random networks (mean of 500)"] if "Random networks (mean of 500)" in v.index else None
+    if rr is not None and np.isfinite(rr.get("random_q025", np.nan)):
+        ax.axvspan(rr.random_q025, rr.random_q975, color=GRID, alpha=0.8, zorder=0,
+                   label="95% range of 500 random networks")
+        ax.legend(loc="lower left", fontsize=7.5)
     ax.axvline(0, color=INK2, lw=0.8)
-    for yy, (_, rr) in zip(y, v.iterrows()):
-        ax.text(rr.loss_reduction_pct, yy, f"  DM p={rr.dm_p:.3f}" if rr.loss_reduction_pct >= 0 else f"DM p={rr.dm_p:.3f}  ",
-                va="center", ha="left" if rr.loss_reduction_pct >= 0 else "right", fontsize=7.5, color=INK2)
+    span = np.nanmax(np.abs(vals)) if np.isfinite(vals).any() else 1
+    ax.set_xlim(-1.9 * span, 1.9 * span)
+    for yy, (_, row) in zip(y, v.iterrows()):
+        if np.isfinite(row.get("dm_p", np.nan)):
+            x = row.loss_reduction_pct
+            ax.text(x + (0.04 * span if x >= 0 else -0.04 * span), yy, f"DM p={row.dm_p:.3f}", va="center",
+                    ha="left" if x >= 0 else "right", fontsize=7.5, color=INK2)
     ax.set_yticks(y)
     ax.set_yticklabels([])
     ax.set_xlabel("1% VaR tick-loss reduction vs. filtered HS (%)")
@@ -199,6 +211,32 @@ def oos_figure(rep: pd.DataFrame, var: pd.DataFrame):
     fig.suptitle("Out-of-sample: networks learned on 1927-1999 (36 industries)", x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
     save(fig, "fig5_out_of_sample.png")
+
+
+def firm_power_figure(p: pd.DataFrame, emp_bound: float | None):
+    full = p[p.pi == 1.0].sort_values("kappa")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6))
+    ax = axes[0]
+    ax.plot(full.dES_planted.fillna(0), full.contrast_power, "-o", color=PALETTE[1], label="grouped contrast (all 820 linked pairs transmit)")
+    ax.plot(full.dES_planted.fillna(0), full.edge_power, "-D", color=PALETTE[0], label="edge-level BH power")
+    if emp_bound is not None:
+        ax.axvline(emp_bound, color=INK2, ls="--", lw=1)
+        ax.text(emp_bound, 0.05, " empirical 95% upper bound\n on the downstream effect", fontsize=7.5, color=INK2)
+    ax.set_xlabel("true dES on transmitting pairs (SD units)")
+    ax.set_ylabel("power")
+    ax.set_ylim(-0.03, 1.03)
+    ax.legend(fontsize=7.5, loc="center right")
+    ax.set_title("Firm-scale power (436 firms, 2,455 days)")
+    ax = axes[1]
+    part = p[p.kappa == 2.5].sort_values("pi")
+    ax.plot(part.pi, part.contrast_power, "-o", color=PALETTE[1], label="grouped contrast")
+    ax.plot(part.pi, part.edge_power, "-D", color=PALETTE[0], label="edge-level BH power")
+    ax.set_xlabel("share of the 820 linked pairs that transmit (kappa = 2.5)")
+    ax.set_ylim(-0.03, 1.03)
+    ax.legend(fontsize=7.5)
+    ax.set_title("Diluted effects")
+    fig.tight_layout()
+    save(fig, "fig7_firm_power.png")
 
 
 def firm_figure(tab: pd.DataFrame, summ: dict):
@@ -278,6 +316,15 @@ def main():
         rolling_figure(pd.read_csv(emp / "rolling.csv"))
     if (emp / "oos_var.csv").exists():
         oos_figure(pd.read_csv(emp / "oos_edge_replication.csv"), pd.read_csv(emp / "oos_var.csv"))
+    fp = RES / "simulation" / "firm_power_summary.csv"
+    if fp.exists():
+        bound = None
+        lc = RES / "firm_level" / "link_contrasts.csv"
+        if lc.exists():
+            t = pd.read_csv(lc)
+            r = t[t.contrast.str.startswith("direct: downstream")].iloc[0]
+            bound = float(r.estimate + 1.645 * r.null_sd)
+        firm_power_figure(pd.read_csv(fp), bound)
     fl = RES / "firm_level"
     if (fl / "link_contrasts.csv").exists():
         firm_figure(pd.read_csv(fl / "link_contrasts.csv"), json.loads((fl / "summary.json").read_text()))

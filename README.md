@@ -1,57 +1,61 @@
-# Do Crashes Spread? Tail-Wasserstein Spillover Networks
+# Do Crashes Spread? Valid Inference for Tail-Spillover Networks
 
 **ORF 570 course project.** Author: Srotriyo Sengupta (NetID: ______), December 2026.
 
-When one industry or firm crashes, does another's **next-day loss tail**
-get worse? This project builds a test for directed *tail* spillovers that
-standard contagion tools get wrong, then applies it to a century of U.S.
-industry returns and to S&P 500 firms linked by supply chains and common
-owners.
+When one industry or firm suffers an idiosyncratic crash, do others'
+next-day loss tails get worse? Standard contagion tools say yes almost
+everywhere. This project shows that two problems, neither of them about
+the test statistic, produce most of those links, fixes both, and then
+looks again at a century of U.S. industries and at S&P 500 firms linked
+by supply chains.
 
 The full write-up, with every number and figure, is in
 **[REPORT.md](REPORT.md)**.
 
-## What's new
+## Contributions
 
 | | |
 |---|---|
-| **Tail-Wasserstein spillover statistic** | The signed lower-tail 1-Wasserstein distance between B's next-day distribution after A's idiosyncratic crashes and its unconditional distribution. Exact from empirical quantiles, and it sees variance-type spillovers that mean and Granger tests miss. |
-| **Two-way standardisation** | An EWMA volatility filter plus a robust daily cross-sectional common-volatility scale. Without the second step, simulated panels with *no* spillovers produce 9–60 false edges out of 132 pairs. |
-| **Network-scale inference** | Circular-shift permutations with a pooled, edge-standardised null and Benjamini–Hochberg. The pure-null false-network rate is 3–6%, and real-data placebos give 0 edges. The usual normal approximation gives 167–336 placebo edges. |
-| **Out-of-sample validation** | Edge replication and VaR backtests: networks learned on 1927–1999, tested on 2000–2026. |
-| **Supply-chain and ownership tests** | Firm-level contrasts against co-movement-matched unlinked pairs. |
+| **Common-volatility confounder** | When market-wide volatility jumps, all standardised returns are too large together, and crashes look contagious. With no true spillovers, EWMA filtering alone yields 5–50 false edges out of 132, and raw returns 12–87. A robust daily **cross-sectional volatility scale** removes them. |
+| **Network-scale inference** | Circular-shift permutations with a **pooled, leave-one-out standardised null**: FDR 1–3% and P(any false edge) 2–6% in simulation, and 0 false edges at 435-firm scale. The usual normal approximation reports about 1,000 firm edges. |
+| **Power analysis** | At firm scale, edge-by-edge discovery is underpowered (it needs ΔES ≈ 1 SD), while grouped contrasts detect effects of a few hundredths of an SD. |
+| **Evidence** | Industry tail networks are sparse, vanish after removing three latent factors, and don't persist after 2000. Among firms there is small but robust **upstream** tail propagation (customer crash → supplier). |
+
+The spillover statistic is the event-conditional change in Expected
+Shortfall (ΔES), a CoES-type measure. It is *not* claimed as new: under
+the same filtering and inference, Hong–Liu–Wang's exceedance statistic
+performs alike.
 
 ## Headline results
 
 | | |
 |---|---|
-| Simulation | proposed FDR 1–2% with tail-edge power 0.78–1.00; linear Granger, mean-shift and full-distribution tests ≤ 0.06 tail power; Diebold–Yilmaz top edges 43–61% false |
-| 12 industries, 1927–2026 | **0** direct tail edges; all 8 total-network edges run through the market |
-| 36 industries, 1927–2026 | 16 direct edges, mostly along supply chains (Steel ⇄ Mines, Steel → Machinery, Textiles → Clothing, Beer → Food) and within finance |
-| Out of sample | 0 of 13 pre-2000 edges replicate after 2000; network-augmented 1% VaR is slightly *worse* (DM p = 0.016) |
-| 436 S&P 500 firms, 2015–2024 | no supply-chain tail transmission in either direction (z = −0.02 and −0.38); common ownership borderline (z = 1.52, p = 0.055); 1 significant edge of 189,660 |
-
-The takeaway: with common volatility and multiplicity handled correctly,
-directed next-day crash transmission is rare and unstable. This is
-"no contagion, only interdependence" for tails, at network scale.
+| Simulation (12 industries) | proposed FDR 1–3%, tail-edge power 0.69 / 0.99 (baseline, T = 4,000 / 12,000); linear Granger and mean-shift tests ≤ 0.05 tail power; Diebold–Yilmaz top edges 44–88% false |
+| 12 industries, 1927–2026 | 0 direct edges; 5 total edges, all from Business Equipment via the market |
+| 36 industries, 1927–2026 | 8 direct edges, **0 after removing 3 latent factors** |
+| Out of sample (1927–1999 → 2000–2026) | no replication; VaR effect inside the range of 500 random networks |
+| 435 S&P 500 firms, 2015–2024 | upstream ΔES +0.033 SD (z = 2.53, p = 0.005, robust to 5 factors); downstream ≤ 0.027 SD (95% bound); 0 significant edges out of 188,790, consistent with low edge-level power |
 
 ## Layout
 
 ```
 tailnet/
   data.py         Fama-French daily industry and market loader (cached in data/)
-  filtering.py    EWMA standardisation, market residuals, common-volatility scale, events
-  spillover.py    tail-W1 statistic, circular-shift permutations, pooled-null calibration
+  filtering.py    EWMA standardisation, market residuals, PC-factor removal,
+                  cross-sectional volatility scale, events
+  spillover.py    dES / exceedance / mean-shift statistics, circular-shift
+                  permutations, pooled leave-one-out null
   baselines.py    linear Granger, Granger causality in risk (HLW), Diebold-Yilmaz
   multitest.py    Benjamini-Hochberg edge selection
-  simulate.py     GARCH-t panels with common volatility and planted tail/mean/market edges
-  firms.py        Bloomberg S&P 500 workbook loader and link parsing (data not included)
+  simulate.py     GARCH-t panels with common volatility, sector factors, planted edges
+  firms.py        Bloomberg S&P 500 workbook loader, stale-price filter, link parsing
 scripts/
-  run_simulation.py   Monte Carlo study
-  run_empirical.py    industry networks, out-of-sample tests, rolling windows
-  run_firm_level.py   supply-chain and ownership tests, edge discovery, placebos
+  run_simulation.py   12-industry Monte Carlo study
+  run_firm_power.py   firm-scale (436 x 2,455) power study
+  run_empirical.py    industry networks, factor robustness, out of sample, rolling
+  run_firm_level.py   supply-chain and ownership contrasts, edge discovery (--pca k)
   make_figures.py     all figures
-results/  figures/  tests/ (13 tests)
+results/  figures/  tests/ (16 tests)
 ```
 
 ## Reproducing
@@ -59,17 +63,20 @@ results/  figures/  tests/ (13 tests)
 ```bash
 uv sync --dev && uv run pytest -q
 uv run python scripts/run_simulation.py --reps 100
+uv run python scripts/run_firm_power.py --reps 6 --perms 99
 uv run python scripts/run_empirical.py
-uv run python scripts/run_firm_level.py --perms 199
+uv run python scripts/run_firm_level.py --perms 199            # Bloomberg workbook required
+uv run python scripts/run_firm_level.py --perms 199 --pca 5
 uv run python scripts/make_figures.py
 ```
 
-The Fama–French data download automatically. The firm-level script needs
-the Bloomberg workbook at `~/Documents/GraphNeuralNetworks/sp500_prices 1.xlsx`
-(the path is set in `tailnet/firms.py`).
+Everything except the two `run_firm_level.py` commands reruns from
+public data. The Fama–French files download on first use.
 
 ## Data notice
 
-Bloomberg prices and supplier, customer and holder links are proprietary
-and are **not** included. Committed firm-level outputs contain only
-per-pair statistics and ticker-level edge lists, with no link flags.
+The firm-level analysis uses licensed Bloomberg data (prices, top
+suppliers, customers and holders). The data are **not** included, so a
+grader cannot rerun `run_firm_level.py`. Its outputs (`results/firm_level*/`)
+are committed. They contain per-pair statistics and contrast summaries
+only, with no supplier, customer or holder link data.

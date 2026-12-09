@@ -88,9 +88,26 @@ def holder_sets(L: pd.DataFrame, universe: list[str]) -> dict[str, frozenset]:
     return out
 
 
-def daily_returns(px: pd.DataFrame, trading_days: pd.DatetimeIndex, start="2015-01-01", end="2024-12-31") -> pd.DataFrame:
-    """Percent returns on actual trading days; keeps firms with complete data."""
+def _longest_zero_run(s: pd.Series) -> int:
+    z = (s == 0).astype(int)
+    groups = (z.diff() != 0).cumsum()
+    return int(z.groupby(groups).sum().max())
+
+
+def daily_returns(
+    px: pd.DataFrame, trading_days: pd.DatetimeIndex, start="2015-01-01", end="2024-12-31", max_stale_run: int = 10
+) -> pd.DataFrame:
+    """Percent returns on actual trading days.
+
+    Keeps firms with complete data and drops firms whose price is unchanged
+    for ``max_stale_run`` or more consecutive trading days: the workbook
+    forward-fills prices, so a long flat stretch (e.g. a delisting period)
+    is stale data, not zero returns. In this sample that removes one firm
+    (SMCI, 349 flat days during its 2018-2019 Nasdaq delisting).
+    """
     days = trading_days[(trading_days >= start) & (trading_days <= end)]
     P = px.reindex(days)
     R = 100 * P.pct_change().iloc[1:]
-    return R.loc[:, R.notna().all()]
+    R = R.loc[:, R.notna().all()]
+    stale = R.apply(_longest_zero_run) >= max_stale_run
+    return R.loc[:, ~stale]

@@ -35,33 +35,33 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tailnet.data import market_returns  # noqa: E402
-from tailnet.filtering import ewma_standardise, tail_events  # noqa: E402
+from tailnet.filtering import ewma_standardise, remove_pc_factors, tail_events  # noqa: E402
 from tailnet.firms import daily_returns, holder_sets, load_link_table, load_prices, supply_chain_edges  # noqa: E402
 from tailnet.multitest import bh_edges  # noqa: E402
-from tailnet.spillover import _reference, _stat_rows, calibrate, quantile_grid  # noqa: E402
+from tailnet.spillover import _reference, _stat_rows, calibrate  # noqa: E402
 
 OUT = ROOT / "results" / "firm_level"
-GRID = quantile_grid(0.2)
+KIND = "delta_es"
 
 _G = {}
 
 
 def _init(E, Y_direct, Y_total):
     _G["E"], _G["Yd"], _G["Yt"] = E, Y_direct, Y_total
-    _G["refd"] = _reference(Y_direct, GRID, "tail_w1")
-    _G["reft"] = _reference(Y_total, GRID, "tail_w1")
+    _G["refd"] = _reference(Y_direct, KIND)
+    _G["reft"] = _reference(Y_total, KIND)
 
 
 def _perm_batch(shifts):
     out = []
     for s in shifts:
         Ep = np.roll(_G["E"], s, axis=0) if s else _G["E"]
-        out.append((_stat_rows(Ep, _G["Yd"], _G["refd"], GRID, "tail_w1"),
-                    _stat_rows(Ep, _G["Yt"], _G["reft"], GRID, "tail_w1")))
+        out.append((_stat_rows(Ep, _G["Yd"], _G["refd"], KIND),
+                    _stat_rows(Ep, _G["Yt"], _G["reft"], KIND)))
     return out
 
 
-def prepare():
+def prepare(pca_k: int = 0):
     px = load_prices()
     mkt = market_returns()
     R = daily_returns(px, mkt.index)
@@ -72,6 +72,7 @@ def prepare():
     Z, zm = Z[ok], zm[ok]
     X = np.column_stack([np.ones_like(zm), zm])
     E1 = Z - X @ np.linalg.lstsq(X, Z, rcond=None)[0]
+    E1, _ = remove_pc_factors(E1, pca_k)
     s = np.sqrt(np.median(E1**2, axis=1) / 0.4549)
     E = E1 / s[:, None]
     Zt = Z / s[:, None]
@@ -92,10 +93,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--perms", type=int, default=199)
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--pca", type=int, default=0, help="remove this many principal-component factors first")
     a = ap.parse_args()
+    global OUT
+    if a.pca:
+        OUT = OUT.parent / f"firm_level_pca{a.pca}"
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    names, idx, E, Zt, events = prepare()
+    names, idx, E, Zt, events = prepare(a.pca)
     N = len(names)
     pos = {t: i for i, t in enumerate(names)}
     L = load_link_table()
@@ -199,6 +204,9 @@ def main():
         pd.DataFrame([dict(source=names[i // N], target=names[i % N], S=Sobs.flat[i], z=z.flat[i], p=p.flat[i],
                            edge=bool(adj.flat[i]))
                       for i in top]).to_csv(OUT / f"top_edges_{lab}.csv", index=False)
+        stale_file = OUT / f"edges_{lab}.csv"
+        if stale_file.exists():
+            stale_file.unlink()
         if adj.any():
             ii, jj = np.nonzero(adj)
             pd.DataFrame(dict(source=[names[i] for i in ii], target=[names[j] for j in jj], S=Sobs[ii, jj],

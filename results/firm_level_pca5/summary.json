@@ -1,0 +1,52 @@
+{
+  "firms": 435,
+  "days": 2455,
+  "start": "2015-04-01",
+  "end": "2024-12-31",
+  "downstream_pairs": 814,
+  "pairs": 188790,
+  "permutations": 199,
+  "edge_discovery": {
+    "direct": {
+      "edges": 0,
+      "density": 0.0,
+      "edges_on_supply_chain": 0,
+      "share_on_supply_chain": 0.0,
+      "base_share": 0.004311669050267493,
+      "enrichment_odds_ratio": NaN,
+      "fisher_p": NaN,
+      "edges_normal_approx": 997,
+      "placebo_edges": [
+        0,
+        0,
+        0
+      ],
+      "placebo_edges_normal_approx": [
+        558,
+        637,
+        347
+      ]
+    },
+    "total": {
+      "edges": 0,
+      "density": 0.0,
+      "edges_on_supply_chain": 0,
+      "share_on_supply_chain": 0.0,
+      "base_share": 0.004311669050267493,
+      "enrichment_odds_ratio": NaN,
+      "fisher_p": NaN,
+      "edges_normal_approx": 435,
+      "placebo_edges": [
+        0,
+        0,
+        0
+      ],
+      "placebo_edges_normal_approx": [
+        251,
+        284,
+        87
+      ]
+    }
+  },
+  "runtime_s": 77
+}

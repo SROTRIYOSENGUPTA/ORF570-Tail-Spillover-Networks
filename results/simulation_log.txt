@@ -1,74 +1,134 @@
-             scenario     T                                method   FDR  FDR_se  power_tail  power_mean  edges  reps
-             baseline  4000 Tail-W1, two-way, circular (proposed) 0.022   0.005       0.782       0.256   8.52   100
-             baseline  4000     Tail-W1, two-way, iid permutation 0.024   0.005       0.778       0.258   8.51   100
-             baseline  4000          Tail-W1, EWMA only (one-way) 0.338   0.014       1.000       0.910  24.31   100
-             baseline  4000                  Tail-W1, raw returns 0.693   0.012       1.000       0.960  58.50   100
-             baseline  4000                      Full-W1, two-way 0.030   0.006       0.039       0.874   7.56   100
-             baseline  4000                   Mean shift, two-way 0.036   0.007       0.039       0.806   7.05   100
-             baseline  4000               Linear Granger, two-way 0.042   0.008       0.000       0.539   4.54   100
-             baseline  4000        Granger-in-risk (HLW), two-way 0.044   0.007       0.770       0.325   9.22   100
-             baseline  4000       Diebold-Yilmaz top-k (oracle k) 0.581   0.011       0.169       0.669  16.00   100
-             baseline 12000 Tail-W1, two-way, circular (proposed) 0.018   0.003       0.995       0.849  15.04   100
-             baseline 12000     Tail-W1, two-way, iid permutation 0.019   0.003       0.996       0.839  14.99   100
-             baseline 12000          Tail-W1, EWMA only (one-way) 0.657   0.009       1.000       1.000  50.00   100
-             baseline 12000                  Tail-W1, raw returns 0.864   0.001       1.000       1.000 118.88   100
-             baseline 12000                      Full-W1, two-way 0.028   0.006       0.042       1.000   8.62   100
-             baseline 12000                   Mean shift, two-way 0.030   0.005       0.041       1.000   8.61   100
-             baseline 12000               Linear Granger, two-way 0.054   0.008       0.001       0.975   8.32   100
-             baseline 12000        Granger-in-risk (HLW), two-way 0.026   0.004       0.986       0.759  14.36   100
-             baseline 12000       Diebold-Yilmaz top-k (oracle k) 0.467   0.007       0.151       0.915  16.00   100
-        no common vol  4000 Tail-W1, two-way, circular (proposed) 0.019   0.004       0.878       0.368  10.16   100
-        no common vol  4000     Tail-W1, two-way, iid permutation 0.019   0.004       0.880       0.374  10.23   100
-        no common vol  4000          Tail-W1, EWMA only (one-way) 0.132   0.010       0.999       0.836  17.15   100
-        no common vol  4000                  Tail-W1, raw returns 0.103   0.008       0.996       0.640  14.75   100
-        no common vol  4000                      Full-W1, two-way 0.030   0.007       0.051       0.935   8.17   100
-        no common vol  4000                   Mean shift, two-way 0.029   0.006       0.048       0.896   7.80   100
-        no common vol  4000               Linear Granger, two-way 0.052   0.010       0.001       0.660   5.63   100
-        no common vol  4000        Granger-in-risk (HLW), two-way 0.043   0.006       0.854       0.381  10.35   100
-        no common vol  4000       Diebold-Yilmaz top-k (oracle k) 0.519   0.009       0.154       0.808  16.00   100
-        no common vol 12000 Tail-W1, two-way, circular (proposed) 0.010   0.003       0.999       0.862  15.06   100
-        no common vol 12000     Tail-W1, two-way, iid permutation 0.010   0.003       0.999       0.869  15.11   100
-        no common vol 12000          Tail-W1, EWMA only (one-way) 0.232   0.011       1.000       1.000  21.25   100
-        no common vol 12000                  Tail-W1, raw returns 0.099   0.007       1.000       0.996  17.85   100
-        no common vol 12000                      Full-W1, two-way 0.038   0.006       0.056       1.000   8.82   100
-        no common vol 12000                   Mean shift, two-way 0.035   0.006       0.054       1.000   8.77   100
-        no common vol 12000               Linear Granger, two-way 0.040   0.007       0.004       0.996   8.39   100
-        no common vol 12000        Granger-in-risk (HLW), two-way 0.018   0.003       0.998       0.792  14.60   100
-        no common vol 12000       Diebold-Yilmaz top-k (oracle k) 0.427   0.006       0.154       0.992  16.00   100
-weak tail (kappa=1.8)  4000 Tail-W1, two-way, circular (proposed) 0.018   0.006       0.229       0.260   4.01   100
-weak tail (kappa=1.8)  4000     Tail-W1, two-way, iid permutation 0.016   0.005       0.226       0.262   4.02   100
-weak tail (kappa=1.8)  4000          Tail-W1, EWMA only (one-way) 0.374   0.014       0.944       0.936  25.52   100
-weak tail (kappa=1.8)  4000                  Tail-W1, raw returns 0.655   0.016       0.995       0.969  55.42   100
-weak tail (kappa=1.8)  4000                      Full-W1, two-way 0.033   0.007       0.009       0.884   7.42   100
-weak tail (kappa=1.8)  4000                   Mean shift, two-way 0.030   0.007       0.010       0.836   7.00   100
-weak tail (kappa=1.8)  4000               Linear Granger, two-way 0.040   0.008       0.001       0.538   4.55   100
-weak tail (kappa=1.8)  4000        Granger-in-risk (HLW), two-way 0.050   0.014       0.230       0.338   4.78   100
-weak tail (kappa=1.8)  4000       Diebold-Yilmaz top-k (oracle k) 0.609   0.010       0.122       0.660  16.00   100
-weak tail (kappa=1.8) 12000 Tail-W1, two-way, circular (proposed) 0.013   0.003       0.871       0.891  14.29   100
-weak tail (kappa=1.8) 12000     Tail-W1, two-way, iid permutation 0.014   0.003       0.868       0.895  14.31   100
-weak tail (kappa=1.8) 12000          Tail-W1, EWMA only (one-way) 0.670   0.009       1.000       1.000  51.72   100
-weak tail (kappa=1.8) 12000                  Tail-W1, raw returns 0.861   0.002       1.000       1.000 115.91   100
-weak tail (kappa=1.8) 12000                      Full-W1, two-way 0.034   0.006       0.014       0.998   8.41   100
-weak tail (kappa=1.8) 12000                   Mean shift, two-way 0.041   0.007       0.012       0.998   8.47   100
-weak tail (kappa=1.8) 12000               Linear Granger, two-way 0.058   0.007       0.004       0.990   8.50   100
-weak tail (kappa=1.8) 12000        Granger-in-risk (HLW), two-way 0.021   0.004       0.818       0.800  13.23   100
-weak tail (kappa=1.8) 12000       Diebold-Yilmaz top-k (oracle k) 0.478   0.007       0.094       0.950  16.00   100
-            pure null  4000 Tail-W1, two-way, circular (proposed) 0.060   0.024         NaN         NaN   0.06   100
-            pure null  4000     Tail-W1, two-way, iid permutation 0.060   0.024         NaN         NaN   0.07   100
-            pure null  4000          Tail-W1, EWMA only (one-way) 0.870   0.034         NaN         NaN   9.25   100
-            pure null  4000                  Tail-W1, raw returns 0.830   0.038         NaN         NaN  19.07   100
-            pure null  4000                      Full-W1, two-way 0.040   0.020         NaN         NaN   0.05   100
-            pure null  4000                   Mean shift, two-way 0.040   0.020         NaN         NaN   0.04   100
-            pure null  4000               Linear Granger, two-way 0.050   0.022         NaN         NaN   0.05   100
-            pure null  4000        Granger-in-risk (HLW), two-way 0.180   0.039         NaN         NaN   0.23   100
-            pure null  4000       Diebold-Yilmaz top-k (oracle k) 1.000   0.000         NaN         NaN   1.00   100
-            pure null 12000 Tail-W1, two-way, circular (proposed) 0.030   0.017         NaN         NaN   0.03   100
-            pure null 12000     Tail-W1, two-way, iid permutation 0.030   0.017         NaN         NaN   0.03   100
-            pure null 12000          Tail-W1, EWMA only (one-way) 1.000   0.000         NaN         NaN  59.48   100
-            pure null 12000                  Tail-W1, raw returns 1.000   0.000         NaN         NaN 100.72   100
-            pure null 12000                      Full-W1, two-way 0.070   0.026         NaN         NaN   0.08   100
-            pure null 12000                   Mean shift, two-way 0.080   0.027         NaN         NaN   0.08   100
-            pure null 12000               Linear Granger, two-way 0.050   0.022         NaN         NaN   0.05   100
-            pure null 12000        Granger-in-risk (HLW), two-way 0.060   0.024         NaN         NaN   0.07   100
-            pure null 12000       Diebold-Yilmaz top-k (oracle k) 1.000   0.000         NaN         NaN   1.00   100
-done in 400s
+                 scenario     T                                     method   FDR  FDR_se  power_tail  power_mean  edges  reps
+                 baseline  4000       dES, two-way, pooled null (proposed) 0.017   0.005       0.694       0.131   6.76   100
+                 baseline  4000              dES, two-way, normal-approx p 0.059   0.008       0.815       0.270   9.29   100
+                 baseline  4000        dES, two-way + 2 PC factors removed 0.055   0.013       0.332       0.088   3.60   100
+                 baseline  4000              dES, two-way, iid permutation 0.014   0.005       0.691       0.134   6.72   100
+                 baseline  4000                   dES, EWMA only (one-way) 0.277   0.012       0.995       0.774  20.34   100
+                 baseline  4000                           dES, raw returns 0.653   0.013       0.998       0.895  50.28   100
+                 baseline  4000 Exceedance (HLW statistic), same inference 0.022   0.005       0.662       0.232   7.37   100
+                 baseline  4000                 Mean shift, same inference 0.027   0.006       0.024       0.794   6.75   100
+                 baseline  4000        Granger in risk (HLW), asymptotic p 0.046   0.008       0.765       0.332   9.27   100
+                 baseline  4000                    Linear Granger, two-way 0.043   0.009       0.001       0.511   4.32   100
+                 baseline  4000            Diebold-Yilmaz top-k (oracle k) 0.603   0.010       0.152       0.641  16.00   100
+                 baseline 12000       dES, two-way, pooled null (proposed) 0.011   0.003       0.989       0.670  13.42   100
+                 baseline 12000              dES, two-way, normal-approx p 0.021   0.004       0.995       0.745  14.23   100
+                 baseline 12000        dES, two-way + 2 PC factors removed 0.071   0.008       0.712       0.498  10.51   100
+                 baseline 12000              dES, two-way, iid permutation 0.011   0.003       0.989       0.665  13.39   100
+                 baseline 12000                   dES, EWMA only (one-way) 0.586   0.012       1.000       0.998  41.62   100
+                 baseline 12000                           dES, raw returns 0.855   0.002       1.000       1.000 111.95   100
+                 baseline 12000 Exceedance (HLW statistic), same inference 0.011   0.003       0.984       0.716  13.76   100
+                 baseline 12000                 Mean shift, same inference 0.031   0.006       0.038       1.000   8.61   100
+                 baseline 12000        Granger in risk (HLW), asymptotic p 0.022   0.004       0.989       0.762  14.36   100
+                 baseline 12000                    Linear Granger, two-way 0.042   0.007       0.001       0.971   8.18   100
+                 baseline 12000            Diebold-Yilmaz top-k (oracle k) 0.469   0.008       0.146       0.915  16.00   100
+            no common vol  4000       dES, two-way, pooled null (proposed) 0.015   0.004       0.828       0.195   8.33   100
+            no common vol  4000              dES, two-way, normal-approx p 0.045   0.006       0.912       0.340  10.55   100
+            no common vol  4000        dES, two-way + 2 PC factors removed 0.078   0.011       0.471       0.121   5.25   100
+            no common vol  4000              dES, two-way, iid permutation 0.018   0.004       0.842       0.194   8.46   100
+            no common vol  4000                   dES, EWMA only (one-way) 0.103   0.008       0.999       0.676  15.07   100
+            no common vol  4000                           dES, raw returns 0.077   0.008       0.999       0.410  12.29   100
+            no common vol  4000 Exceedance (HLW statistic), same inference 0.019   0.004       0.821       0.306   9.20   100
+            no common vol  4000                 Mean shift, same inference 0.022   0.005       0.038       0.901   7.70   100
+            no common vol  4000        Granger in risk (HLW), asymptotic p 0.038   0.005       0.894       0.404  10.82   100
+            no common vol  4000                    Linear Granger, two-way 0.048   0.009       0.001       0.678   5.78   100
+            no common vol  4000            Diebold-Yilmaz top-k (oracle k) 0.518   0.009       0.144       0.820  16.00   100
+            no common vol 12000       dES, two-way, pooled null (proposed) 0.013   0.003       0.998       0.741  14.11   100
+            no common vol 12000              dES, two-way, normal-approx p 0.023   0.004       1.000       0.812  14.86   100
+            no common vol 12000        dES, two-way + 2 PC factors removed 0.090   0.009       0.684       0.504  10.57   100
+            no common vol 12000              dES, two-way, iid permutation 0.011   0.003       0.996       0.738  14.04   100
+            no common vol 12000                   dES, EWMA only (one-way) 0.190   0.010       1.000       0.996  20.02   100
+            no common vol 12000                           dES, raw returns 0.094   0.007       1.000       0.950  17.31   100
+            no common vol 12000 Exceedance (HLW statistic), same inference 0.019   0.003       0.998       0.784  14.54   100
+            no common vol 12000                 Mean shift, same inference 0.019   0.005       0.035       1.000   8.46   100
+            no common vol 12000        Granger in risk (HLW), asymptotic p 0.029   0.004       0.999       0.824  15.05   100
+            no common vol 12000                    Linear Granger, two-way 0.044   0.007       0.002       0.999   8.43   100
+            no common vol 12000            Diebold-Yilmaz top-k (oracle k) 0.438   0.006       0.131       0.994  16.00   100
+    weak tail (kappa=1.8)  4000       dES, two-way, pooled null (proposed) 0.014   0.006       0.191       0.129   2.63   100
+    weak tail (kappa=1.8)  4000              dES, two-way, normal-approx p 0.063   0.009       0.381       0.269   5.61   100
+    weak tail (kappa=1.8)  4000        dES, two-way + 2 PC factors removed 0.038   0.012       0.094       0.075   1.50   100
+    weak tail (kappa=1.8)  4000              dES, two-way, iid permutation 0.007   0.004       0.194       0.132   2.65   100
+    weak tail (kappa=1.8)  4000                   dES, EWMA only (one-way) 0.318   0.014       0.935       0.841  21.81   100
+    weak tail (kappa=1.8)  4000                           dES, raw returns 0.614   0.015       0.990       0.889  46.89   100
+    weak tail (kappa=1.8)  4000 Exceedance (HLW statistic), same inference 0.006   0.003       0.206       0.232   3.56   100
+    weak tail (kappa=1.8)  4000                 Mean shift, same inference 0.025   0.005       0.009       0.801   6.67   100
+    weak tail (kappa=1.8)  4000        Granger in risk (HLW), asymptotic p 0.038   0.008       0.301       0.314   5.21   100
+    weak tail (kappa=1.8)  4000                    Linear Granger, two-way 0.045   0.009       0.002       0.544   4.62   100
+    weak tail (kappa=1.8)  4000            Diebold-Yilmaz top-k (oracle k) 0.601   0.009       0.115       0.684  16.00   100
+    weak tail (kappa=1.8) 12000       dES, two-way, pooled null (proposed) 0.014   0.004       0.791       0.770  12.68   100
+    weak tail (kappa=1.8) 12000              dES, two-way, normal-approx p 0.028   0.005       0.835       0.848  13.88   100
+    weak tail (kappa=1.8) 12000        dES, two-way + 2 PC factors removed 0.067   0.009       0.435       0.461   7.74   100
+    weak tail (kappa=1.8) 12000              dES, two-way, iid permutation 0.013   0.003       0.785       0.766  12.60   100
+    weak tail (kappa=1.8) 12000                   dES, EWMA only (one-way) 0.622   0.010       1.000       0.999  45.55   100
+    weak tail (kappa=1.8) 12000                           dES, raw returns 0.847   0.003       0.999       0.999 106.98   100
+    weak tail (kappa=1.8) 12000 Exceedance (HLW statistic), same inference 0.004   0.002       0.725       0.775  12.06   100
+    weak tail (kappa=1.8) 12000                 Mean shift, same inference 0.034   0.005       0.012       1.000   8.41   100
+    weak tail (kappa=1.8) 12000        Granger in risk (HLW), asymptotic p 0.016   0.004       0.776       0.829  13.08   100
+    weak tail (kappa=1.8) 12000                    Linear Granger, two-way 0.058   0.007       0.001       0.991   8.48   100
+    weak tail (kappa=1.8) 12000            Diebold-Yilmaz top-k (oracle k) 0.482   0.007       0.091       0.944  16.00   100
+                pure null  4000       dES, two-way, pooled null (proposed) 0.040   0.020         NaN         NaN   0.05   100
+                pure null  4000              dES, two-way, normal-approx p 0.270   0.045         NaN         NaN   0.37   100
+                pure null  4000        dES, two-way + 2 PC factors removed 0.040   0.020         NaN         NaN   0.05   100
+                pure null  4000              dES, two-way, iid permutation 0.030   0.017         NaN         NaN   0.04   100
+                pure null  4000                   dES, EWMA only (one-way) 0.760   0.043         NaN         NaN   5.38   100
+                pure null  4000                           dES, raw returns 0.750   0.044         NaN         NaN  11.99   100
+                pure null  4000 Exceedance (HLW statistic), same inference 0.040   0.020         NaN         NaN   0.05   100
+                pure null  4000                 Mean shift, same inference 0.060   0.024         NaN         NaN   0.06   100
+                pure null  4000        Granger in risk (HLW), asymptotic p 0.140   0.035         NaN         NaN   0.15   100
+                pure null  4000                    Linear Granger, two-way 0.050   0.022         NaN         NaN   0.05   100
+                pure null  4000            Diebold-Yilmaz top-k (oracle k) 1.000   0.000         NaN         NaN   1.00   100
+                pure null 12000       dES, two-way, pooled null (proposed) 0.020   0.014         NaN         NaN   0.02   100
+                pure null 12000              dES, two-way, normal-approx p 0.090   0.029         NaN         NaN   0.11   100
+                pure null 12000        dES, two-way + 2 PC factors removed 0.040   0.020         NaN         NaN   0.04   100
+                pure null 12000              dES, two-way, iid permutation 0.000   0.000         NaN         NaN   0.00   100
+                pure null 12000                   dES, EWMA only (one-way) 0.990   0.010         NaN         NaN  50.17   100
+                pure null 12000                           dES, raw returns 1.000   0.000         NaN         NaN  87.47   100
+                pure null 12000 Exceedance (HLW statistic), same inference 0.030   0.017         NaN         NaN   0.04   100
+                pure null 12000                 Mean shift, same inference 0.030   0.017         NaN         NaN   0.03   100
+                pure null 12000        Granger in risk (HLW), asymptotic p 0.070   0.026         NaN         NaN   0.10   100
+                pure null 12000                    Linear Granger, two-way 0.070   0.026         NaN         NaN   0.07   100
+                pure null 12000            Diebold-Yilmaz top-k (oracle k) 1.000   0.000         NaN         NaN   1.00   100
+       sector vol factors  4000       dES, two-way, pooled null (proposed) 0.028   0.006       0.754       0.199   7.87   100
+       sector vol factors  4000              dES, two-way, normal-approx p 0.071   0.009       0.852       0.338  10.37   100
+       sector vol factors  4000        dES, two-way + 2 PC factors removed 0.029   0.008       0.305       0.085   3.26   100
+       sector vol factors  4000              dES, two-way, iid permutation 0.031   0.007       0.742       0.186   7.70   100
+       sector vol factors  4000                   dES, EWMA only (one-way) 0.394   0.014       0.995       0.822  25.40   100
+       sector vol factors  4000                           dES, raw returns 0.656   0.010       0.999       0.868  48.07   100
+       sector vol factors  4000 Exceedance (HLW statistic), same inference 0.033   0.008       0.698       0.281   8.10   100
+       sector vol factors  4000                 Mean shift, same inference 0.039   0.007       0.051       0.804   7.18   100
+       sector vol factors  4000        Granger in risk (HLW), asymptotic p 0.058   0.007       0.801       0.376  10.08   100
+       sector vol factors  4000                    Linear Granger, two-way 0.069   0.011       0.008       0.524   4.71   100
+       sector vol factors  4000            Diebold-Yilmaz top-k (oracle k) 0.878   0.008       0.104       0.140  16.00   100
+       sector vol factors 12000       dES, two-way, pooled null (proposed) 0.029   0.005       0.990       0.718  14.11   100
+       sector vol factors 12000              dES, two-way, normal-approx p 0.051   0.006       0.994       0.796  15.17   100
+       sector vol factors 12000        dES, two-way + 2 PC factors removed 0.040   0.006       0.810       0.472  10.74   100
+       sector vol factors 12000              dES, two-way, iid permutation 0.030   0.005       0.992       0.724  14.21   100
+       sector vol factors 12000                   dES, EWMA only (one-way) 0.652   0.007       1.000       1.000  47.57   100
+       sector vol factors 12000                           dES, raw returns 0.834   0.003       1.000       0.999  98.72   100
+       sector vol factors 12000 Exceedance (HLW statistic), same inference 0.030   0.004       0.980       0.736  14.19   100
+       sector vol factors 12000                 Mean shift, same inference 0.075   0.009       0.041       0.998   9.09   100
+       sector vol factors 12000        Granger in risk (HLW), asymptotic p 0.043   0.005       0.988       0.785  14.88   100
+       sector vol factors 12000                    Linear Granger, two-way 0.140   0.014       0.004       0.979   9.46   100
+       sector vol factors 12000            Diebold-Yilmaz top-k (oracle k) 0.876   0.007       0.111       0.138  16.00   100
+sector factors, pure null  4000       dES, two-way, pooled null (proposed) 0.060   0.024         NaN         NaN   0.07   100
+sector factors, pure null  4000              dES, two-way, normal-approx p 0.240   0.043         NaN         NaN   0.33   100
+sector factors, pure null  4000        dES, two-way + 2 PC factors removed 0.070   0.026         NaN         NaN   0.07   100
+sector factors, pure null  4000              dES, two-way, iid permutation 0.030   0.017         NaN         NaN   0.03   100
+sector factors, pure null  4000                   dES, EWMA only (one-way) 0.510   0.050         NaN         NaN   1.73   100
+sector factors, pure null  4000                           dES, raw returns 0.830   0.038         NaN         NaN  14.12   100
+sector factors, pure null  4000 Exceedance (HLW statistic), same inference 0.010   0.010         NaN         NaN   0.01   100
+sector factors, pure null  4000                 Mean shift, same inference 0.070   0.026         NaN         NaN   0.08   100
+sector factors, pure null  4000        Granger in risk (HLW), asymptotic p 0.130   0.034         NaN         NaN   0.16   100
+sector factors, pure null  4000                    Linear Granger, two-way 0.010   0.010         NaN         NaN   0.01   100
+sector factors, pure null  4000            Diebold-Yilmaz top-k (oracle k) 1.000   0.000         NaN         NaN   1.00   100
+sector factors, pure null 12000       dES, two-way, pooled null (proposed) 0.060   0.024         NaN         NaN   0.06   100
+sector factors, pure null 12000              dES, two-way, normal-approx p 0.150   0.036         NaN         NaN   0.21   100
+sector factors, pure null 12000        dES, two-way + 2 PC factors removed 0.120   0.033         NaN         NaN   0.14   100
+sector factors, pure null 12000              dES, two-way, iid permutation 0.030   0.017         NaN         NaN   0.03   100
+sector factors, pure null 12000                   dES, EWMA only (one-way) 0.950   0.022         NaN         NaN  20.99   100
+sector factors, pure null 12000                           dES, raw returns 1.000   0.000         NaN         NaN  60.74   100
+sector factors, pure null 12000 Exceedance (HLW statistic), same inference 0.050   0.022         NaN         NaN   0.08   100
+sector factors, pure null 12000                 Mean shift, same inference 0.040   0.020         NaN         NaN   0.04   100
+sector factors, pure null 12000        Granger in risk (HLW), asymptotic p 0.080   0.027         NaN         NaN   0.11   100
+sector factors, pure null 12000                    Linear Granger, two-way 0.030   0.017         NaN         NaN   0.03   100
+sector factors, pure null 12000            Diebold-Yilmaz top-k (oracle k) 1.000   0.000         NaN         NaN   1.00   100
+done in 531s

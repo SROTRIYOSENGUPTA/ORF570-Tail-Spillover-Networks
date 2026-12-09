@@ -7,7 +7,7 @@
     "2000-03-29",
     "2026-10-30"
   ],
-  "edges_train_direct": 13,
+  "edges_train_direct": 2,
   "edges_test_direct": 0,
-  "base_replication_rate": 0.05714285714285714
+  "base_replication_rate": 0.05476190476190476
 }

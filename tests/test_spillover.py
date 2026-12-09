@@ -23,7 +23,7 @@ def test_statistic_near_zero_under_independence():
 
 def test_tail_statistic_sees_variance_spillover_that_mean_misses():
     ev, E = _panel(kappa=3.0)
-    S_tail = spillover_matrix(ev, E, kind="tail_w1")
+    S_tail = spillover_matrix(ev, E, kind="delta_es")
     S_mean = spillover_matrix(ev, E, kind="mean_shift")
     assert S_tail[0, 1] > 1.0
     assert abs(S_mean[0, 1]) < 0.25
@@ -46,3 +46,19 @@ def test_pooled_null_pvalues_roughly_uniform():
     p = calibrate(S, draws).p
     assert 0.4 < np.mean(p) < 0.6
     assert np.mean(p < 0.05) < 0.1
+
+
+def test_delta_es_equals_expected_shortfall_difference():
+    from tailnet.spillover import expected_shortfall
+
+    ev, E = _panel(kappa=3.0, seed=5)
+    S = spillover_matrix(ev, E)
+    Y1, E0 = E[1:], ev[:-1]
+    manual = expected_shortfall(Y1)[1] - expected_shortfall(Y1[E0[:, 0]])[1]
+    assert abs(S[0, 1] - manual) < 1e-12
+
+
+def test_exceedance_statistic_detects_tail_edge():
+    ev, E = _panel(kappa=3.0, seed=6)
+    S = spillover_matrix(ev, E, kind="exceed")
+    assert S[0, 1] > 0.05 and abs(S[2, 3]) < 0.03

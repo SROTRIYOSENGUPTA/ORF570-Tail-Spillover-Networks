@@ -1,0 +1,59 @@
+{
+ "firms": 435,
+ "days": 2455,
+ "start": "2015-04-01",
+ "end": "2024-12-31",
+ "downstream_pairs": 814,
+ "pairs": 188790,
+ "permutations": 199,
+ "edge_discovery": {
+  "direct": {
+   "edges": 0,
+   "density": 0.0,
+   "edges_on_supply_chain": 0,
+   "share_on_supply_chain": 0.0,
+   "base_share": 0.004311669050267493,
+   "enrichment_odds_ratio": NaN,
+   "fisher_p": NaN,
+   "edges_normal_approx": 997,
+   "placebo_edges": [
+    0,
+    0,
+    0
+   ],
+   "placebo_edges_normal_approx": [
+    558,
+    637,
+    347
+   ]
+  },
+  "total": {
+   "edges": 0,
+   "density": 0.0,
+   "edges_on_supply_chain": 0,
+   "share_on_supply_chain": 0.0,
+   "base_share": 0.004311669050267493,
+   "enrichment_odds_ratio": NaN,
+   "fisher_p": NaN,
+   "edges_normal_approx": 435,
+   "placebo_edges": [
+    0,
+    0,
+    0
+   ],
+   "placebo_edges_normal_approx": [
+    251,
+    284,
+    87
+   ]
+  }
+ },
+ "runtime_s": 77
+}
+                                         contrast  estimate  null_mean  null_sd       z  p_one_sided
+          direct: downstream (supplier->customer)    0.0044    -0.0024   0.0122  0.5642        0.295
+            direct: upstream (customer->supplier)    0.0308     0.0004   0.0127  2.3876        0.005
+direct: common ownership (top vs bottom quintile)   -0.0028     0.0008   0.0029 -1.2518        0.890
+           total: downstream (supplier->customer)    0.0140    -0.0017   0.0179  0.8759        0.200
+             total: upstream (customer->supplier)    0.0301     0.0006   0.0180  1.6400        0.040
+ total: common ownership (top vs bottom quintile)   -0.0002     0.0006   0.0085 -0.0941        0.525

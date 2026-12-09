@@ -1,117 +1,132 @@
-12 industries: {'N': 12, 'T': 26150, 'start': '1927-03-16', 'end': '2026-10-30', 'edges_direct': 0, 'edges_total': 8, 'edges_granger': 42, 'edges_hlw': 1, 'pairs': 132, 'density_direct': 0.0, 'density_total': 0.06060606060606061, 'tail_edges_missed_by_granger': 0, 'overlap_direct_hlw': 0, 'dy_total_connectedness': np.float64(5.372700614883686)}
-49 industries: {'N': 36, 'T': 26150, 'start': '1927-03-16', 'end': '2026-10-30', 'edges_direct': 16, 'edges_total': 2, 'edges_granger': 268, 'edges_hlw': 52, 'pairs': 1260, 'density_direct': 0.012698412698412698, 'density_total': 0.0015873015873015873, 'tail_edges_missed_by_granger': 4, 'overlap_direct_hlw': 14, 'dy_total_connectedness': np.float64(10.583305078578675)}
-{'train': ['1927-03-16', '1999-12-31'], 'test': ['2000-03-29', '2026-10-30'], 'edges_train_direct': 13, 'edges_test_direct': 0, 'base_replication_rate': 0.05714285714285714}
-                   network  edges  replicate_rate_edges  replicate_rate_nonedges  base_rate
- Tail-W1 direct (proposed)     13                 0.000                    0.058      0.057
-             Tail-W1 total     22                 0.136                    0.056      0.057
-     Granger-in-risk (HLW)     48                 0.146                    0.054      0.057
-            Linear Granger    270                 0.070                    0.054      0.057
-      Diebold-Yilmaz top-k     13                 0.077                    0.057      0.057
-  All pairs (no selection)   1260                 0.057                      NaN      0.057
-Random network (same size)     13                 0.231                    0.055      0.057
- alpha                    network  edges  share_days_adjusted  loss_reduction_pct  dm_stat   dm_p  hit_rate_base_on_adjusted  hit_rate_aug_on_adjusted  kupiec_p_aug_on_adjusted
-  0.01  Tail-W1 direct (proposed)     13               0.0191             -0.0397  -2.4216 0.0155                     0.0150                    0.0148                    0.0022
-  0.01              Tail-W1 total     22               0.0208             -0.1039  -3.7042 0.0002                     0.0086                    0.0052                    0.0002
-  0.01      Granger-in-risk (HLW)     48               0.0611             -0.0479  -1.3837 0.1664                     0.0114                    0.0118                    0.0366
-  0.01             Linear Granger    270               0.3291             -0.1935  -3.6922 0.0002                     0.0102                    0.0099                    0.8793
-  0.01       Diebold-Yilmaz top-k     13               0.0185             -0.0256  -1.4151 0.1570                     0.0119                    0.0148                    0.0025
-  0.01   All pairs (no selection)   1260               0.7655             -0.0625  -1.8223 0.0684                     0.0102                    0.0099                    0.7631
-  0.01 Random network (same size)     13               0.0172              0.0012   0.0796 0.9366                     0.0109                    0.0106                    0.6842
-  0.05  Tail-W1 direct (proposed)     13               0.0191              0.0100   0.9998 0.3174                     0.0617                    0.0521                    0.5182
-  0.05              Tail-W1 total     22               0.0208             -0.0428  -2.2513 0.0244                     0.0514                    0.0360                    0.0000
-  0.05      Granger-in-risk (HLW)     48               0.0611             -0.0138  -0.9727 0.3307                     0.0602                    0.0547                    0.0094
-  0.05             Linear Granger    270               0.3291             -0.0298  -1.0898 0.2758                     0.0556                    0.0523                    0.0036
-  0.05       Diebold-Yilmaz top-k     13               0.0185              0.0039   0.4843 0.6282                     0.0627                    0.0594                    0.0054
-  0.05   All pairs (no selection)   1260               0.7655              0.0063   0.4003 0.6889                     0.0549                    0.0541                    0.0000
-  0.05 Random network (same size)     13               0.0172              0.0075   1.0993 0.2716                     0.0614                    0.0549                    0.1567
-{'start': 1927, 'end': 1936, 'T': 2915, 'density_direct': 0.0, 'density_total': 0.05303030303030303, 'mean_S_direct': -0.027269008305922868, 'mean_S_total': 0.24909358382179378, 'dy_connectedness': np.float64(86.18589127678847)}
-{'start': 1928, 'end': 1937, 'T': 2913, 'density_direct': 0.0, 'density_total': 0.007575757575757576, 'mean_S_direct': -0.04663197800457702, 'mean_S_total': 0.10813408725048201, 'dy_connectedness': np.float64(86.54785491676778)}
-{'start': 1929, 'end': 1938, 'T': 2919, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05691965856110378, 'mean_S_total': 0.11454152266764193, 'dy_connectedness': np.float64(86.91798749941027)}
-{'start': 1930, 'end': 1939, 'T': 2928, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04891829095580585, 'mean_S_total': -0.02768104119995202, 'dy_connectedness': np.float64(86.97348906058824)}
-{'start': 1931, 'end': 1940, 'T': 2932, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03980341113765793, 'mean_S_total': -0.011245880485069982, 'dy_connectedness': np.float64(86.31166699861755)}
-{'start': 1932, 'end': 1941, 'T': 2933, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.046112352565402207, 'mean_S_total': -0.07762046057011854, 'dy_connectedness': np.float64(85.42749815272525)}
-{'start': 1933, 'end': 1942, 'T': 2932, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03795540894642609, 'mean_S_total': -0.03113281175964405, 'dy_connectedness': np.float64(84.63189247407233)}
-{'start': 1934, 'end': 1943, 'T': 2948, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.028364165789233276, 'mean_S_total': -0.03028214356118352, 'dy_connectedness': np.float64(83.89002146943416)}
-{'start': 1935, 'end': 1944, 'T': 2945, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03251785732441372, 'mean_S_total': -0.021070743608243347, 'dy_connectedness': np.float64(83.09808085111554)}
-{'start': 1936, 'end': 1945, 'T': 2930, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.017741075145998857, 'mean_S_total': 0.028234422820116366, 'dy_connectedness': np.float64(83.22986692796957)}
-{'start': 1937, 'end': 1946, 'T': 2910, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.019287949496087545, 'mean_S_total': -0.03926251815613587, 'dy_connectedness': np.float64(84.13572933980318)}
-{'start': 1938, 'end': 1947, 'T': 2894, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.011035716834250977, 'mean_S_total': -0.03136007386614786, 'dy_connectedness': np.float64(83.854443444465)}
-{'start': 1939, 'end': 1948, 'T': 2876, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.014774226402511399, 'mean_S_total': -0.05476723079929663, 'dy_connectedness': np.float64(83.65447059135697)}
-{'start': 1940, 'end': 1949, 'T': 2858, 'density_direct': 0.0, 'density_total': 0.022727272727272728, 'mean_S_direct': -0.0039233449069868125, 'mean_S_total': -0.0029588308585618795, 'dy_connectedness': np.float64(83.68153157479303)}
-{'start': 1941, 'end': 1950, 'T': 2837, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.008019213234328016, 'mean_S_total': -0.02031812047595272, 'dy_connectedness': np.float64(83.6739708294094)}
-{'start': 1942, 'end': 1951, 'T': 2819, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0033160973656548077, 'mean_S_total': -0.02356735275542393, 'dy_connectedness': np.float64(84.21462273664446)}
-{'start': 1943, 'end': 1952, 'T': 2789, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.006372986459927562, 'mean_S_total': -0.046652644557765834, 'dy_connectedness': np.float64(84.25983269465591)}
-{'start': 1944, 'end': 1953, 'T': 2739, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0051324785483575636, 'mean_S_total': -0.015987058725491946, 'dy_connectedness': np.float64(84.44688587545637)}
-{'start': 1945, 'end': 1954, 'T': 2693, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.00743898333583576, 'mean_S_total': -0.010002137451109812, 'dy_connectedness': np.float64(84.65412801622729)}
-{'start': 1946, 'end': 1955, 'T': 2659, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.004013299084292948, 'mean_S_total': 0.0700049362614028, 'dy_connectedness': np.float64(84.38266081248395)}
-{'start': 1947, 'end': 1956, 'T': 2629, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.03174397610089581, 'mean_S_total': 0.03818614043401793, 'dy_connectedness': np.float64(83.8137879946229)}
-{'start': 1948, 'end': 1957, 'T': 2598, 'density_direct': 0.0, 'density_total': 0.007575757575757576, 'mean_S_direct': -0.044800094838420186, 'mean_S_total': -0.009374990414657041, 'dy_connectedness': np.float64(83.57439708849593)}
-{'start': 1949, 'end': 1958, 'T': 2567, 'density_direct': 0.007575757575757576, 'density_total': 0.007575757575757576, 'mean_S_direct': -0.045740730080634895, 'mean_S_total': 0.015365846160205277, 'dy_connectedness': np.float64(83.16986716663045)}
-{'start': 1950, 'end': 1959, 'T': 2538, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04205574360869596, 'mean_S_total': -0.12676359456547173, 'dy_connectedness': np.float64(83.03394812838437)}
-{'start': 1951, 'end': 1960, 'T': 2509, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04724734572200515, 'mean_S_total': -0.09910336857436211, 'dy_connectedness': np.float64(82.61318916234846)}
-{'start': 1952, 'end': 1961, 'T': 2476, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06087590328189429, 'mean_S_total': -0.0826540444629556, 'dy_connectedness': np.float64(81.98317326503808)}
-{'start': 1953, 'end': 1962, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06541891350014815, 'mean_S_total': -0.09265966856390427, 'dy_connectedness': np.float64(82.8992832517103)}
-{'start': 1954, 'end': 1963, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06278728643079196, 'mean_S_total': -0.12728888975970448, 'dy_connectedness': np.float64(82.67862295343524)}
-{'start': 1955, 'end': 1964, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04616262161118297, 'mean_S_total': -0.051176388493705684, 'dy_connectedness': np.float64(82.00526941832992)}
-{'start': 1956, 'end': 1965, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04587683086246241, 'mean_S_total': -0.084705992428019, 'dy_connectedness': np.float64(81.30086126932662)}
-{'start': 1957, 'end': 1966, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04574633279164576, 'mean_S_total': -0.029844771566782842, 'dy_connectedness': np.float64(81.8280763090371)}
-{'start': 1958, 'end': 1967, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03978516438925213, 'mean_S_total': 0.01687225548151148, 'dy_connectedness': np.float64(81.29729647299895)}
-{'start': 1959, 'end': 1968, 'T': 2432, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.031507101469112245, 'mean_S_total': -0.008432812671783927, 'dy_connectedness': np.float64(81.16309755487002)}
-{'start': 1960, 'end': 1969, 'T': 2429, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.027927815160569566, 'mean_S_total': 0.0016181467669010633, 'dy_connectedness': np.float64(81.97353646313088)}
-{'start': 1961, 'end': 1970, 'T': 2431, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.019399573250216996, 'mean_S_total': 0.07295539166771842, 'dy_connectedness': np.float64(82.69282529660421)}
-{'start': 1962, 'end': 1971, 'T': 2434, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.026759925397000863, 'mean_S_total': -0.017342643222264725, 'dy_connectedness': np.float64(83.15587728293771)}
-{'start': 1963, 'end': 1972, 'T': 2433, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.027221727313576183, 'mean_S_total': 0.005071487543270382, 'dy_connectedness': np.float64(82.36337400413389)}
-{'start': 1964, 'end': 1973, 'T': 2434, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.031716769472269514, 'mean_S_total': 0.0911739330084976, 'dy_connectedness': np.float64(83.53645106545655)}
-{'start': 1965, 'end': 1974, 'T': 2434, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.041069470337557146, 'mean_S_total': 0.09439702717464239, 'dy_connectedness': np.float64(84.73315999334125)}
-{'start': 1966, 'end': 1975, 'T': 2435, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.061059227567909845, 'mean_S_total': 0.001561556404035964, 'dy_connectedness': np.float64(85.49566783083533)}
-{'start': 1967, 'end': 1976, 'T': 2436, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.05908547898775611, 'mean_S_total': 0.0049653066603636215, 'dy_connectedness': np.float64(85.52411809140257)}
-{'start': 1968, 'end': 1977, 'T': 2437, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07094337599763484, 'mean_S_total': -0.04221485015914216, 'dy_connectedness': np.float64(85.89592419923645)}
-{'start': 1969, 'end': 1978, 'T': 2463, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07478673997783523, 'mean_S_total': -0.06311531221893243, 'dy_connectedness': np.float64(86.40259430095962)}
-{'start': 1970, 'end': 1979, 'T': 2466, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07420770829710928, 'mean_S_total': -0.03898079838335178, 'dy_connectedness': np.float64(86.4448135546757)}
-{'start': 1971, 'end': 1980, 'T': 2465, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07134861797137733, 'mean_S_total': -0.14977082315625911, 'dy_connectedness': np.float64(86.6083301914547)}
-{'start': 1972, 'end': 1981, 'T': 2465, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06339248717297626, 'mean_S_total': -0.047832360953237, 'dy_connectedness': np.float64(86.80485699139025)}
-{'start': 1973, 'end': 1982, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0705324641122741, 'mean_S_total': -0.1042520653456018, 'dy_connectedness': np.float64(87.28176481300437)}
-{'start': 1974, 'end': 1983, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06506834167451443, 'mean_S_total': -0.16248064823988495, 'dy_connectedness': np.float64(87.20045215330987)}
-{'start': 1975, 'end': 1984, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06617328301985112, 'mean_S_total': -0.17003624159657402, 'dy_connectedness': np.float64(87.0519572537478)}
-{'start': 1976, 'end': 1985, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06641292094421346, 'mean_S_total': -0.14909740867088758, 'dy_connectedness': np.float64(86.78116227827532)}
-{'start': 1977, 'end': 1986, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06311062263740652, 'mean_S_total': -0.0716964141978055, 'dy_connectedness': np.float64(86.87048732152759)}
-{'start': 1978, 'end': 1987, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06562765645295957, 'mean_S_total': -0.08927682408204404, 'dy_connectedness': np.float64(87.20760856265547)}
-{'start': 1979, 'end': 1988, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07835734212486188, 'mean_S_total': -0.15244016920824702, 'dy_connectedness': np.float64(87.39071236632623)}
-{'start': 1980, 'end': 1989, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.08568995752573622, 'mean_S_total': -0.32399469486373245, 'dy_connectedness': np.float64(87.46864112606478)}
-{'start': 1981, 'end': 1990, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.08857520782684762, 'mean_S_total': -0.20574904045941686, 'dy_connectedness': np.float64(87.42269215932697)}
-{'start': 1982, 'end': 1991, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.09470795905406125, 'mean_S_total': -0.2204281265613186, 'dy_connectedness': np.float64(87.24847606990302)}
-{'start': 1983, 'end': 1992, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.09621497260067877, 'mean_S_total': -0.2028667521360335, 'dy_connectedness': np.float64(86.85232218280821)}
-{'start': 1984, 'end': 1993, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07997727241586515, 'mean_S_total': -0.14313148351501867, 'dy_connectedness': np.float64(86.5053719111661)}
-{'start': 1985, 'end': 1994, 'T': 2468, 'density_direct': 0.015151515151515152, 'density_total': 0.0, 'mean_S_direct': -0.09082515989565439, 'mean_S_total': -0.20680243028164436, 'dy_connectedness': np.float64(86.13232147467977)}
-{'start': 1986, 'end': 1995, 'T': 2468, 'density_direct': 0.015151515151515152, 'density_total': 0.0, 'mean_S_direct': -0.07566912923841008, 'mean_S_total': -0.16647014852812886, 'dy_connectedness': np.float64(85.70432856015299)}
-{'start': 1987, 'end': 1996, 'T': 2469, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.07231572289210697, 'mean_S_total': -0.13424421755961322, 'dy_connectedness': np.float64(84.99573453497165)}
-{'start': 1988, 'end': 1997, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07029313249248462, 'mean_S_total': -0.14194226585510594, 'dy_connectedness': np.float64(84.0105275994231)}
-{'start': 1989, 'end': 1998, 'T': 2468, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.05814831114972385, 'mean_S_total': -0.14738445143952805, 'dy_connectedness': np.float64(82.51999878063755)}
-{'start': 1990, 'end': 1999, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05946681243028952, 'mean_S_total': -0.1161868013644201, 'dy_connectedness': np.float64(81.23882685528248)}
-{'start': 1991, 'end': 2000, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.057838671653466484, 'mean_S_total': -0.072455136097021, 'dy_connectedness': np.float64(78.77713092872938)}
-{'start': 1992, 'end': 2001, 'T': 2462, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.055448064626738305, 'mean_S_total': -0.05132758288429527, 'dy_connectedness': np.float64(77.4679279553698)}
-{'start': 1993, 'end': 2002, 'T': 2460, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.048966376990789894, 'mean_S_total': -0.08294063358842188, 'dy_connectedness': np.float64(78.72116298274265)}
-{'start': 1994, 'end': 2003, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04937381055652282, 'mean_S_total': -0.08255197594905245, 'dy_connectedness': np.float64(80.53424216278897)}
-{'start': 1995, 'end': 2004, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0435656874474403, 'mean_S_total': -0.06472218697886012, 'dy_connectedness': np.float64(81.06739647424814)}
-{'start': 1996, 'end': 2005, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04709154361259379, 'mean_S_total': -0.054972059750099306, 'dy_connectedness': np.float64(81.95041402830968)}
-{'start': 1997, 'end': 2006, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05004629071698967, 'mean_S_total': -0.08079871797485372, 'dy_connectedness': np.float64(82.27849771535668)}
-{'start': 1998, 'end': 2007, 'T': 2454, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06549548206939515, 'mean_S_total': -0.07828551864213928, 'dy_connectedness': np.float64(82.67776955753816)}
-{'start': 1999, 'end': 2008, 'T': 2455, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06881833637958071, 'mean_S_total': -0.08344024787634238, 'dy_connectedness': np.float64(83.68721525778176)}
-{'start': 2000, 'end': 2009, 'T': 2455, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.054803280018383076, 'mean_S_total': -0.0700255694533174, 'dy_connectedness': np.float64(85.06198065733524)}
-{'start': 2001, 'end': 2010, 'T': 2455, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05359129315313052, 'mean_S_total': -0.1596400010555848, 'dy_connectedness': np.float64(86.72539533622627)}
-{'start': 2002, 'end': 2011, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05189838923998055, 'mean_S_total': -0.14319322005000312, 'dy_connectedness': np.float64(87.38097290769575)}
-{'start': 2003, 'end': 2012, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06678896641105608, 'mean_S_total': -0.138167463748406, 'dy_connectedness': np.float64(87.39957816880333)}
-{'start': 2004, 'end': 2013, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06606695079795581, 'mean_S_total': -0.18409385811619988, 'dy_connectedness': np.float64(87.5335572506544)}
-{'start': 2005, 'end': 2014, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06928950568811461, 'mean_S_total': -0.14983545909069093, 'dy_connectedness': np.float64(87.6024521789373)}
-{'start': 2006, 'end': 2015, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07024806799228656, 'mean_S_total': -0.0978033503593301, 'dy_connectedness': np.float64(87.79125228263526)}
-{'start': 2007, 'end': 2016, 'T': 2458, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.0680877266355758, 'mean_S_total': -0.08817715138326175, 'dy_connectedness': np.float64(87.85518857743898)}
-{'start': 2008, 'end': 2017, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07529346764429658, 'mean_S_total': -0.19164934713398418, 'dy_connectedness': np.float64(87.03629645536314)}
-{'start': 2009, 'end': 2018, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06413560364415424, 'mean_S_total': -0.2538369222584926, 'dy_connectedness': np.float64(86.34928768722938)}
-{'start': 2010, 'end': 2019, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0734371729883665, 'mean_S_total': -0.26046135665281017, 'dy_connectedness': np.float64(85.7682016043246)}
-{'start': 2011, 'end': 2020, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.055211446330039854, 'mean_S_total': -0.12137300084942872, 'dy_connectedness': np.float64(85.1465242352157)}
-{'start': 2012, 'end': 2021, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03975863803516536, 'mean_S_total': -0.08062060643309113, 'dy_connectedness': np.float64(83.72566833946988)}
-{'start': 2013, 'end': 2022, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03970829611107851, 'mean_S_total': 0.046524091415642954, 'dy_connectedness': np.float64(83.1606674464061)}
-{'start': 2014, 'end': 2023, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.021547578199559145, 'mean_S_total': 0.07402600647969886, 'dy_connectedness': np.float64(82.61474589190604)}
-{'start': 2015, 'end': 2024, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.012572284709350897, 'mean_S_total': 0.07379291784207932, 'dy_connectedness': np.float64(81.10399556877067)}
-{'start': 2016, 'end': 2025, 'T': 2454, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.022612730185203846, 'mean_S_total': -0.014769552646197491, 'dy_connectedness': np.float64(79.21461675755545)}
-{'start': 2017, 'end': 2026, 'T': 2411, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.01681291629991053, 'mean_S_total': -0.0033902114178148593, 'dy_connectedness': np.float64(77.39646361127583)}
+12 industries: {'N': 12, 'T': 26150, 'start': '1927-03-16', 'end': '2026-10-30', 'edges_direct': 0, 'edges_total': 5, 'edges_granger': 42, 'edges_hlw': 1, 'pairs': 132, 'density_direct': 0.0, 'density_total': 0.03787878787878788, 'tail_edges_missed_by_granger': 0, 'overlap_direct_hlw': 0, 'edges_exceed_same_inference': 1, 'overlap_direct_exceed_same_inference': 0, 'dy_total_connectedness': np.float64(5.372700614883686)}
+49 industries: {'N': 36, 'T': 26150, 'start': '1927-03-16', 'end': '2026-10-30', 'edges_direct': 8, 'edges_total': 0, 'edges_granger': 268, 'edges_hlw': 52, 'pairs': 1260, 'density_direct': 0.006349206349206349, 'density_total': 0.0, 'tail_edges_missed_by_granger': 2, 'overlap_direct_hlw': 6, 'edges_exceed_same_inference': 11, 'overlap_direct_exceed_same_inference': 3, 'dy_total_connectedness': np.float64(10.583305078578675)}
+12 0 0 0
+12 1 0 0
+12 2 2 0
+12 3 1 0
+12 4 11 0
+12 5 2 0
+36 0 8 8
+36 1 5 4
+36 2 3 2
+36 3 0 0
+36 4 1 1
+36 5 0 0
+{'train': ['1927-03-16', '1999-12-31'], 'test': ['2000-03-29', '2026-10-30'], 'edges_train_direct': 2, 'edges_test_direct': 0, 'base_replication_rate': 0.05476190476190476}
+                              network  edges  replicate_rate_edges  replicate_rate_nonedges  base_rate  ci_lo  ci_hi
+            Tail-W1 direct (proposed)      2                 0.000                    0.055      0.055  0.000  0.658
+                        Tail-W1 total     11                 0.091                    0.054      0.055  0.016  0.377
+  Granger-in-risk (HLW), asymptotic p     48                 0.167                    0.050      0.055  0.087  0.296
+Exceedance (HLW stat), same inference      1                 0.000                    0.055      0.055  0.000  0.793
+                       Linear Granger    270                 0.070                    0.051      0.055  0.046  0.107
+                 Diebold-Yilmaz top-k      2                 0.000                    0.055      0.055  0.000  0.658
+             All pairs (no selection)   1260                 0.055                      NaN      0.055  0.043  0.069
+        Random networks (mean of 500)      2                 0.055                      NaN      0.055  0.000  0.500
+ alpha                               network  edges  share_days_adjusted  loss_reduction_pct  dm_stat   dm_p  hit_rate_base_on_adjusted  hit_rate_aug_on_adjusted  kupiec_p_aug_on_adjusted
+  0.01             Tail-W1 direct (proposed)      2               0.0036             -0.0179  -2.9206 0.0035                     0.0186                    0.0175                    0.0468
+  0.01                         Tail-W1 total     11               0.0093             -0.0577  -2.7169 0.0066                     0.0093                    0.0040                    0.0011
+  0.01   Granger-in-risk (HLW), asymptotic p     48               0.0611             -0.0479  -1.3837 0.1664                     0.0114                    0.0118                    0.0366
+  0.01 Exceedance (HLW stat), same inference      1               0.0012             -0.0066  -2.6729 0.0075                     0.0102                    0.0000                    0.0151
+  0.01                        Linear Granger    270               0.3291             -0.1935  -3.6922 0.0002                     0.0102                    0.0099                    0.8793
+  0.01                  Diebold-Yilmaz top-k      2               0.0034             -0.0160  -1.4966 0.1345                     0.0207                    0.0243                    0.0005
+  0.01              All pairs (no selection)   1260               0.7655             -0.0625  -1.8223 0.0684                     0.0102                    0.0099                    0.7631
+  0.05             Tail-W1 direct (proposed)      2               0.0036              0.0002   0.0693 0.9448                     0.0640                    0.0605                    0.1696
+  0.05                         Tail-W1 total     11               0.0093             -0.0286  -2.5151 0.0119                     0.0551                    0.0391                    0.0139
+  0.05   Granger-in-risk (HLW), asymptotic p     48               0.0611             -0.0138  -0.9727 0.3307                     0.0602                    0.0547                    0.0094
+  0.05 Exceedance (HLW stat), same inference      1               0.0012             -0.0026  -1.3946 0.1631                     0.0442                    0.0340                    0.1830
+  0.05                        Linear Granger    270               0.3291             -0.0298  -1.0898 0.2758                     0.0556                    0.0523                    0.0036
+  0.05                  Diebold-Yilmaz top-k      2               0.0034              0.0053   1.3596 0.1740                     0.0742                    0.0620                    0.1261
+  0.05              All pairs (no selection)   1260               0.7655              0.0063   0.4003 0.6889                     0.0549                    0.0541                    0.0000
+  0.01         Random networks (mean of 500)      2                  NaN             -0.0026      NaN    NaN                        NaN                       NaN                       NaN
+  0.05         Random networks (mean of 500)      2                  NaN             -0.0010      NaN    NaN                        NaN                       NaN                       NaN
+{'start': 1927, 'end': 1936, 'T': 2915, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03423673121556369, 'mean_S_total': 0.25339176802715657, 'dy_connectedness': np.float64(86.18589127678847)}
+{'start': 1928, 'end': 1937, 'T': 2913, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04860855219809119, 'mean_S_total': 0.11833294937673647, 'dy_connectedness': np.float64(86.54785491676778)}
+{'start': 1929, 'end': 1938, 'T': 2919, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06057441332512854, 'mean_S_total': 0.13108131633226572, 'dy_connectedness': np.float64(86.91798749941027)}
+{'start': 1930, 'end': 1939, 'T': 2928, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04955832748696055, 'mean_S_total': -0.0035216499109139137, 'dy_connectedness': np.float64(86.97348906058824)}
+{'start': 1931, 'end': 1940, 'T': 2932, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0405205551652696, 'mean_S_total': -0.004834698505381238, 'dy_connectedness': np.float64(86.31166699861755)}
+{'start': 1932, 'end': 1941, 'T': 2933, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04447313240024595, 'mean_S_total': -0.07020090029719012, 'dy_connectedness': np.float64(85.42749815272525)}
+{'start': 1933, 'end': 1942, 'T': 2932, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03092469985823932, 'mean_S_total': -0.019040779474047708, 'dy_connectedness': np.float64(84.63189247407233)}
+{'start': 1934, 'end': 1943, 'T': 2948, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.01991821259816852, 'mean_S_total': -0.0071225964245280535, 'dy_connectedness': np.float64(83.89002146943416)}
+{'start': 1935, 'end': 1944, 'T': 2945, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.025052543979961695, 'mean_S_total': 0.002309762632654814, 'dy_connectedness': np.float64(83.09808085111554)}
+{'start': 1936, 'end': 1945, 'T': 2930, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.014758516662403413, 'mean_S_total': 0.04346644661013441, 'dy_connectedness': np.float64(83.22986692796957)}
+{'start': 1937, 'end': 1946, 'T': 2910, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.021597332822109426, 'mean_S_total': -0.04726702400393064, 'dy_connectedness': np.float64(84.13572933980318)}
+{'start': 1938, 'end': 1947, 'T': 2894, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': 0.002347557218995236, 'mean_S_total': 0.006915578539406483, 'dy_connectedness': np.float64(83.854443444465)}
+{'start': 1939, 'end': 1948, 'T': 2876, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.008623978532974249, 'mean_S_total': -0.034122124040161024, 'dy_connectedness': np.float64(83.65447059135697)}
+{'start': 1940, 'end': 1949, 'T': 2858, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': 0.005254915341225323, 'mean_S_total': 0.013104831981913943, 'dy_connectedness': np.float64(83.68153157479303)}
+{'start': 1941, 'end': 1950, 'T': 2837, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.004420979537850254, 'mean_S_total': -0.014533557210580462, 'dy_connectedness': np.float64(83.6739708294094)}
+{'start': 1942, 'end': 1951, 'T': 2819, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0035612575376112007, 'mean_S_total': -0.03351829492507475, 'dy_connectedness': np.float64(84.21462273664446)}
+{'start': 1943, 'end': 1952, 'T': 2789, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': 0.010094622239098969, 'mean_S_total': -0.016142778201652996, 'dy_connectedness': np.float64(84.25983269465591)}
+{'start': 1944, 'end': 1953, 'T': 2739, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.001759041784426352, 'mean_S_total': -0.0255251694474866, 'dy_connectedness': np.float64(84.44688587545637)}
+{'start': 1945, 'end': 1954, 'T': 2693, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': 0.020796011511864353, 'mean_S_total': 0.02886006569375252, 'dy_connectedness': np.float64(84.65412801622729)}
+{'start': 1946, 'end': 1955, 'T': 2659, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': 0.014582958379423855, 'mean_S_total': 0.10372885633751903, 'dy_connectedness': np.float64(84.38266081248395)}
+{'start': 1947, 'end': 1956, 'T': 2629, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.02401687108171895, 'mean_S_total': 0.05309655668139906, 'dy_connectedness': np.float64(83.8137879946229)}
+{'start': 1948, 'end': 1957, 'T': 2598, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.022000059878028964, 'mean_S_total': 0.05350371027800734, 'dy_connectedness': np.float64(83.57439708849593)}
+{'start': 1949, 'end': 1958, 'T': 2567, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.029538604721731285, 'mean_S_total': 0.04982619355699625, 'dy_connectedness': np.float64(83.16986716663045)}
+{'start': 1950, 'end': 1959, 'T': 2538, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03366070421015638, 'mean_S_total': -0.11630767853771783, 'dy_connectedness': np.float64(83.03394812838437)}
+{'start': 1951, 'end': 1960, 'T': 2509, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.041552741427762295, 'mean_S_total': -0.0911661825891511, 'dy_connectedness': np.float64(82.61318916234846)}
+{'start': 1952, 'end': 1961, 'T': 2476, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04124574242677767, 'mean_S_total': -0.057435559337644417, 'dy_connectedness': np.float64(81.98317326503808)}
+{'start': 1953, 'end': 1962, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05036860331768577, 'mean_S_total': -0.05014430772694512, 'dy_connectedness': np.float64(82.8992832517103)}
+{'start': 1954, 'end': 1963, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04939759534760231, 'mean_S_total': -0.10007617884386663, 'dy_connectedness': np.float64(82.67862295343524)}
+{'start': 1955, 'end': 1964, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03224861179887175, 'mean_S_total': -0.021693229502571222, 'dy_connectedness': np.float64(82.00526941832992)}
+{'start': 1956, 'end': 1965, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.02886250749293341, 'mean_S_total': -0.04828911056995015, 'dy_connectedness': np.float64(81.30086126932662)}
+{'start': 1957, 'end': 1966, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.031332172260105665, 'mean_S_total': 0.000689445947521868, 'dy_connectedness': np.float64(81.8280763090371)}
+{'start': 1958, 'end': 1967, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.024466208469909535, 'mean_S_total': 0.046774523570307217, 'dy_connectedness': np.float64(81.29729647299895)}
+{'start': 1959, 'end': 1968, 'T': 2432, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.022503095256210724, 'mean_S_total': 0.009557673803847689, 'dy_connectedness': np.float64(81.16309755487002)}
+{'start': 1960, 'end': 1969, 'T': 2429, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.017228046204260362, 'mean_S_total': -0.0037105883402162873, 'dy_connectedness': np.float64(81.97353646313088)}
+{'start': 1961, 'end': 1970, 'T': 2431, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.013701050823049926, 'mean_S_total': 0.06645577108613676, 'dy_connectedness': np.float64(82.69282529660421)}
+{'start': 1962, 'end': 1971, 'T': 2434, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.020644775121075435, 'mean_S_total': -0.022281402322557348, 'dy_connectedness': np.float64(83.15587728293771)}
+{'start': 1963, 'end': 1972, 'T': 2433, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.021815326828055166, 'mean_S_total': -0.003936639784949806, 'dy_connectedness': np.float64(82.36337400413389)}
+{'start': 1964, 'end': 1973, 'T': 2434, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0289392684955019, 'mean_S_total': 0.09927346867441626, 'dy_connectedness': np.float64(83.53645106545655)}
+{'start': 1965, 'end': 1974, 'T': 2434, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.03827882570186617, 'mean_S_total': 0.1035300531513926, 'dy_connectedness': np.float64(84.73315999334125)}
+{'start': 1966, 'end': 1975, 'T': 2435, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.057181775036777495, 'mean_S_total': 0.014452275075949117, 'dy_connectedness': np.float64(85.49566783083533)}
+{'start': 1967, 'end': 1976, 'T': 2436, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.04643273924710345, 'mean_S_total': 0.013524586319438332, 'dy_connectedness': np.float64(85.52411809140257)}
+{'start': 1968, 'end': 1977, 'T': 2437, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06373446343688292, 'mean_S_total': -0.032620786208715245, 'dy_connectedness': np.float64(85.89592419923645)}
+{'start': 1969, 'end': 1978, 'T': 2463, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06066792815731072, 'mean_S_total': -0.030662629393239098, 'dy_connectedness': np.float64(86.40259430095962)}
+{'start': 1970, 'end': 1979, 'T': 2466, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06274118583545844, 'mean_S_total': -0.00817322471197704, 'dy_connectedness': np.float64(86.4448135546757)}
+{'start': 1971, 'end': 1980, 'T': 2465, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06120917534150857, 'mean_S_total': -0.12233734552856267, 'dy_connectedness': np.float64(86.6083301914547)}
+{'start': 1972, 'end': 1981, 'T': 2465, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04825580786314513, 'mean_S_total': -0.016541202012683612, 'dy_connectedness': np.float64(86.80485699139025)}
+{'start': 1973, 'end': 1982, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05399999938701636, 'mean_S_total': -0.06641463266689861, 'dy_connectedness': np.float64(87.28176481300437)}
+{'start': 1974, 'end': 1983, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.048729388913560295, 'mean_S_total': -0.12171341492009352, 'dy_connectedness': np.float64(87.20045215330987)}
+{'start': 1975, 'end': 1984, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0578704431281875, 'mean_S_total': -0.13137291805592394, 'dy_connectedness': np.float64(87.0519572537478)}
+{'start': 1976, 'end': 1985, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05726270844139055, 'mean_S_total': -0.10224554441806381, 'dy_connectedness': np.float64(86.78116227827532)}
+{'start': 1977, 'end': 1986, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.051967068058346645, 'mean_S_total': -0.014123027321331931, 'dy_connectedness': np.float64(86.87048732152759)}
+{'start': 1978, 'end': 1987, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05245036531527729, 'mean_S_total': -0.004861985480464119, 'dy_connectedness': np.float64(87.20760856265547)}
+{'start': 1979, 'end': 1988, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06559085341538762, 'mean_S_total': -0.04630807263713447, 'dy_connectedness': np.float64(87.39071236632623)}
+{'start': 1980, 'end': 1989, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07235990392593483, 'mean_S_total': -0.2387162629824054, 'dy_connectedness': np.float64(87.46864112606478)}
+{'start': 1981, 'end': 1990, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07337950911508692, 'mean_S_total': -0.13196515126972616, 'dy_connectedness': np.float64(87.42269215932697)}
+{'start': 1982, 'end': 1991, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07946842237182782, 'mean_S_total': -0.11460832254588046, 'dy_connectedness': np.float64(87.24847606990302)}
+{'start': 1983, 'end': 1992, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07915121114335606, 'mean_S_total': -0.11236000332071064, 'dy_connectedness': np.float64(86.85232218280821)}
+{'start': 1984, 'end': 1993, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06702830373461803, 'mean_S_total': -0.08022068319077734, 'dy_connectedness': np.float64(86.5053719111661)}
+{'start': 1985, 'end': 1994, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.07834445798569686, 'mean_S_total': -0.15404078236174934, 'dy_connectedness': np.float64(86.13232147467977)}
+{'start': 1986, 'end': 1995, 'T': 2468, 'density_direct': 0.015151515151515152, 'density_total': 0.0, 'mean_S_direct': -0.06374927109178581, 'mean_S_total': -0.121314440722043, 'dy_connectedness': np.float64(85.70432856015299)}
+{'start': 1987, 'end': 1996, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06269908357667878, 'mean_S_total': -0.09547295593320929, 'dy_connectedness': np.float64(84.99573453497165)}
+{'start': 1988, 'end': 1997, 'T': 2469, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.06443312986581033, 'mean_S_total': -0.11306064599512892, 'dy_connectedness': np.float64(84.0105275994231)}
+{'start': 1989, 'end': 1998, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.050095060259875424, 'mean_S_total': -0.11532087630804772, 'dy_connectedness': np.float64(82.51999878063755)}
+{'start': 1990, 'end': 1999, 'T': 2468, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04833902344645195, 'mean_S_total': -0.0819408072979481, 'dy_connectedness': np.float64(81.23882685528248)}
+{'start': 1991, 'end': 2000, 'T': 2467, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04762788309290179, 'mean_S_total': -0.042393870307562, 'dy_connectedness': np.float64(78.77713092872938)}
+{'start': 1992, 'end': 2001, 'T': 2462, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.039916304572434134, 'mean_S_total': -0.014461899188840626, 'dy_connectedness': np.float64(77.4679279553698)}
+{'start': 1993, 'end': 2002, 'T': 2460, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.039199901186280806, 'mean_S_total': -0.057555637351671234, 'dy_connectedness': np.float64(78.72116298274265)}
+{'start': 1994, 'end': 2003, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04240648435015631, 'mean_S_total': -0.05498652977391803, 'dy_connectedness': np.float64(80.53424216278897)}
+{'start': 1995, 'end': 2004, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03379268822561981, 'mean_S_total': -0.028500620446171503, 'dy_connectedness': np.float64(81.06739647424814)}
+{'start': 1996, 'end': 2005, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03408144965068693, 'mean_S_total': -0.027757556622654028, 'dy_connectedness': np.float64(81.95041402830968)}
+{'start': 1997, 'end': 2006, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.03672487427019939, 'mean_S_total': -0.04340375640845673, 'dy_connectedness': np.float64(82.27849771535668)}
+{'start': 1998, 'end': 2007, 'T': 2454, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05372446394611196, 'mean_S_total': -0.03451349221367545, 'dy_connectedness': np.float64(82.67776955753816)}
+{'start': 1999, 'end': 2008, 'T': 2455, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05375006600640316, 'mean_S_total': -0.03484592774848673, 'dy_connectedness': np.float64(83.68721525778176)}
+{'start': 2000, 'end': 2009, 'T': 2455, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04269171078286647, 'mean_S_total': -0.03271215687500525, 'dy_connectedness': np.float64(85.06198065733524)}
+{'start': 2001, 'end': 2010, 'T': 2455, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.045601390471865656, 'mean_S_total': -0.11231477614284018, 'dy_connectedness': np.float64(86.72539533622627)}
+{'start': 2002, 'end': 2011, 'T': 2459, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04170890479334369, 'mean_S_total': -0.10457028969843984, 'dy_connectedness': np.float64(87.38097290769575)}
+{'start': 2003, 'end': 2012, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05875756777706531, 'mean_S_total': -0.07020894595099, 'dy_connectedness': np.float64(87.39957816880333)}
+{'start': 2004, 'end': 2013, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.05363762022017629, 'mean_S_total': -0.13674485513898457, 'dy_connectedness': np.float64(87.5335572506544)}
+{'start': 2005, 'end': 2014, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.058962974969871886, 'mean_S_total': -0.12307538506728849, 'dy_connectedness': np.float64(87.6024521789373)}
+{'start': 2006, 'end': 2015, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0651487338891937, 'mean_S_total': -0.06001400307977174, 'dy_connectedness': np.float64(87.79125228263526)}
+{'start': 2007, 'end': 2016, 'T': 2458, 'density_direct': 0.007575757575757576, 'density_total': 0.0, 'mean_S_direct': -0.05664098883757793, 'mean_S_total': -0.005439275958374763, 'dy_connectedness': np.float64(87.85518857743898)}
+{'start': 2008, 'end': 2017, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0568174678470208, 'mean_S_total': -0.15998738747281846, 'dy_connectedness': np.float64(87.03629645536314)}
+{'start': 2009, 'end': 2018, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.048988728097252014, 'mean_S_total': -0.23875085102639923, 'dy_connectedness': np.float64(86.34928768722938)}
+{'start': 2010, 'end': 2019, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.0639176939484142, 'mean_S_total': -0.25253448240586474, 'dy_connectedness': np.float64(85.7682016043246)}
+{'start': 2011, 'end': 2020, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.04244413248195112, 'mean_S_total': -0.10577274370300087, 'dy_connectedness': np.float64(85.1465242352157)}
+{'start': 2012, 'end': 2021, 'T': 2457, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.02997101313991914, 'mean_S_total': -0.0515763396499821, 'dy_connectedness': np.float64(83.72566833946988)}
+{'start': 2013, 'end': 2022, 'T': 2458, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.02562818024221198, 'mean_S_total': 0.08530930120829254, 'dy_connectedness': np.float64(83.1606674464061)}
+{'start': 2014, 'end': 2023, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.006100274501674314, 'mean_S_total': 0.1061424860307157, 'dy_connectedness': np.float64(82.61474589190604)}
+{'start': 2015, 'end': 2024, 'T': 2456, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': 0.0012772016488985759, 'mean_S_total': 0.1046272137752751, 'dy_connectedness': np.float64(81.10399556877067)}
+{'start': 2016, 'end': 2025, 'T': 2454, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.009802419651804962, 'mean_S_total': -0.002193515675087472, 'dy_connectedness': np.float64(79.21461675755545)}
+{'start': 2017, 'end': 2026, 'T': 2411, 'density_direct': 0.0, 'density_total': 0.0, 'mean_S_direct': -0.006342425924221566, 'mean_S_total': 0.007304216687935221, 'dy_connectedness': np.float64(77.39646361127583)}
