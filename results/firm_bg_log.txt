@@ -1,0 +1,85 @@
+[10s] raw returns, exceedance (Berger-Gencay style) done
+[65s] raw returns, dES done
+[75s] two-way filtered, exceedance done
+[85s] raw returns, exceedance, unmatched controls done
+[97s] two-way filtered, exceedance, unmatched controls done
+[158s] two-way filtered, dES, unmatched controls done
+                                         variant                                  contrast  pairs  estimate  null_sd       z  p_one_sided
+   raw returns, exceedance (Berger-Gencay style)             upstream (customer->supplier)    814   -0.0067   0.0017 -4.1019        1.000
+   raw returns, exceedance (Berger-Gencay style)           downstream (supplier->customer)    814   -0.0055   0.0017 -3.5205        1.000
+   raw returns, exceedance (Berger-Gencay style) common ownership (top vs bottom quintile)  57274   -0.0006   0.0012 -0.5812        0.704
+   raw returns, exceedance (Berger-Gencay style)          upstream without AMZN (34 pairs)    780   -0.0072   0.0017 -4.3338        1.000
+   raw returns, exceedance (Berger-Gencay style)           upstream without WMT (26 pairs)    788   -0.0069   0.0017 -4.2083        1.000
+   raw returns, exceedance (Berger-Gencay style)           upstream without CDW (23 pairs)    791   -0.0068   0.0017 -4.0682        1.000
+   raw returns, exceedance (Berger-Gencay style)          upstream without AAPL (16 pairs)    798   -0.0060   0.0017 -3.7793        1.000
+   raw returns, exceedance (Berger-Gencay style)          upstream without MSFT (15 pairs)    799   -0.0067   0.0017 -4.1750        1.000
+   raw returns, exceedance (Berger-Gencay style)          upstream without COST (15 pairs)    799   -0.0064   0.0017 -3.9152        1.000
+   raw returns, exceedance (Berger-Gencay style)           upstream without MCK (14 pairs)    800   -0.0064   0.0017 -3.9461        1.000
+   raw returns, exceedance (Berger-Gencay style)         upstream without GOOGL (13 pairs)    801   -0.0067   0.0017 -4.0920        1.000
+   raw returns, exceedance (Berger-Gencay style)           upstream without LOW (13 pairs)    801   -0.0066   0.0017 -3.9974        1.000
+   raw returns, exceedance (Berger-Gencay style)           upstream without COR (13 pairs)    801   -0.0067   0.0017 -4.0975        1.000
+                                raw returns, dES             upstream (customer->supplier)    814   -0.2088   0.0388 -5.6565        1.000
+                                raw returns, dES           downstream (supplier->customer)    814   -0.1896   0.0394 -5.1375        1.000
+                                raw returns, dES common ownership (top vs bottom quintile)  57274   -0.0343   0.0280 -1.3531        0.914
+                                raw returns, dES          upstream without AMZN (34 pairs)    780   -0.2149   0.0390 -5.7826        1.000
+                                raw returns, dES           upstream without WMT (26 pairs)    788   -0.2124   0.0393 -5.6537        1.000
+                                raw returns, dES           upstream without CDW (23 pairs)    791   -0.2033   0.0386 -5.5461        1.000
+                                raw returns, dES          upstream without AAPL (16 pairs)    798   -0.1956   0.0378 -5.4536        1.000
+                                raw returns, dES          upstream without MSFT (15 pairs)    799   -0.2099   0.0380 -5.8030        1.000
+                                raw returns, dES          upstream without COST (15 pairs)    799   -0.2030   0.0388 -5.5023        1.000
+                                raw returns, dES           upstream without MCK (14 pairs)    800   -0.2018   0.0385 -5.5156        1.000
+                                raw returns, dES         upstream without GOOGL (13 pairs)    801   -0.2059   0.0383 -5.6477        1.000
+                                raw returns, dES           upstream without LOW (13 pairs)    801   -0.2040   0.0387 -5.5474        1.000
+                                raw returns, dES           upstream without COR (13 pairs)    801   -0.2049   0.0387 -5.5666        1.000
+                    two-way filtered, exceedance             upstream (customer->supplier)    814    0.0025   0.0009  2.6057        0.005
+                    two-way filtered, exceedance           downstream (supplier->customer)    814    0.0005   0.0009  0.5361        0.301
+                    two-way filtered, exceedance common ownership (top vs bottom quintile)  57274    0.0004   0.0003  1.9049        0.027
+                    two-way filtered, exceedance          upstream without AMZN (34 pairs)    780    0.0026   0.0010  2.7298        0.005
+                    two-way filtered, exceedance           upstream without WMT (26 pairs)    788    0.0023   0.0009  2.4241        0.005
+                    two-way filtered, exceedance           upstream without CDW (23 pairs)    791    0.0025   0.0010  2.5907        0.005
+                    two-way filtered, exceedance          upstream without AAPL (16 pairs)    798    0.0023   0.0009  2.4423        0.005
+                    two-way filtered, exceedance          upstream without MSFT (15 pairs)    799    0.0028   0.0009  2.9150        0.003
+                    two-way filtered, exceedance          upstream without COST (15 pairs)    799    0.0026   0.0009  2.7370        0.005
+                    two-way filtered, exceedance           upstream without MCK (14 pairs)    800    0.0024   0.0009  2.5796        0.004
+                    two-way filtered, exceedance         upstream without GOOGL (13 pairs)    801    0.0025   0.0009  2.6096        0.005
+                    two-way filtered, exceedance           upstream without LOW (13 pairs)    801    0.0023   0.0009  2.4007        0.008
+                    two-way filtered, exceedance           upstream without COR (13 pairs)    801    0.0024   0.0009  2.5673        0.005
+     raw returns, exceedance, unmatched controls             upstream (customer->supplier)    814   -0.0025   0.0016 -1.6591        0.955
+     raw returns, exceedance, unmatched controls           downstream (supplier->customer)    814   -0.0013   0.0016 -0.9450        0.803
+     raw returns, exceedance, unmatched controls common ownership (top vs bottom quintile)  57274    0.0021   0.0012  1.8389        0.032
+     raw returns, exceedance, unmatched controls          upstream without AMZN (34 pairs)    780   -0.0025   0.0016 -1.7577        0.955
+     raw returns, exceedance, unmatched controls           upstream without WMT (26 pairs)    788   -0.0023   0.0016 -1.5223        0.943
+     raw returns, exceedance, unmatched controls           upstream without CDW (23 pairs)    791   -0.0028   0.0016 -1.8617        0.967
+     raw returns, exceedance, unmatched controls          upstream without AAPL (16 pairs)    798   -0.0020   0.0016 -1.3725        0.927
+     raw returns, exceedance, unmatched controls          upstream without MSFT (15 pairs)    799   -0.0026   0.0016 -1.7689        0.958
+     raw returns, exceedance, unmatched controls          upstream without COST (15 pairs)    799   -0.0020   0.0016 -1.3538        0.928
+     raw returns, exceedance, unmatched controls           upstream without MCK (14 pairs)    800   -0.0020   0.0016 -1.3738        0.928
+     raw returns, exceedance, unmatched controls         upstream without GOOGL (13 pairs)    801   -0.0024   0.0016 -1.6486        0.953
+     raw returns, exceedance, unmatched controls           upstream without LOW (13 pairs)    801   -0.0026   0.0016 -1.6997        0.957
+     raw returns, exceedance, unmatched controls           upstream without COR (13 pairs)    801   -0.0024   0.0016 -1.5841        0.946
+two-way filtered, exceedance, unmatched controls             upstream (customer->supplier)    814    0.0037   0.0009  4.0196        0.001
+two-way filtered, exceedance, unmatched controls           downstream (supplier->customer)    814    0.0018   0.0009  1.9985        0.014
+two-way filtered, exceedance, unmatched controls common ownership (top vs bottom quintile)  57274    0.0007   0.0003  2.7426        0.006
+two-way filtered, exceedance, unmatched controls          upstream without AMZN (34 pairs)    780    0.0040   0.0009  4.2318        0.001
+two-way filtered, exceedance, unmatched controls           upstream without WMT (26 pairs)    788    0.0035   0.0009  3.7604        0.001
+two-way filtered, exceedance, unmatched controls           upstream without CDW (23 pairs)    791    0.0038   0.0009  4.0743        0.001
+two-way filtered, exceedance, unmatched controls          upstream without AAPL (16 pairs)    798    0.0036   0.0009  3.8189        0.001
+two-way filtered, exceedance, unmatched controls          upstream without MSFT (15 pairs)    799    0.0040   0.0009  4.3333        0.001
+two-way filtered, exceedance, unmatched controls          upstream without COST (15 pairs)    799    0.0038   0.0009  4.1260        0.001
+two-way filtered, exceedance, unmatched controls           upstream without MCK (14 pairs)    800    0.0036   0.0009  3.9762        0.001
+two-way filtered, exceedance, unmatched controls         upstream without GOOGL (13 pairs)    801    0.0038   0.0009  4.0675        0.001
+two-way filtered, exceedance, unmatched controls           upstream without LOW (13 pairs)    801    0.0035   0.0009  3.7758        0.001
+two-way filtered, exceedance, unmatched controls           upstream without COR (13 pairs)    801    0.0036   0.0009  3.9410        0.001
+       two-way filtered, dES, unmatched controls             upstream (customer->supplier)    814    0.0477   0.0128  3.6756        0.001
+       two-way filtered, dES, unmatched controls           downstream (supplier->customer)    814    0.0191   0.0141  1.3567        0.100
+       two-way filtered, dES, unmatched controls common ownership (top vs bottom quintile)  57274    0.0065   0.0034  2.0238        0.031
+       two-way filtered, dES, unmatched controls          upstream without AMZN (34 pairs)    780    0.0502   0.0130  3.8206        0.001
+       two-way filtered, dES, unmatched controls           upstream without WMT (26 pairs)    788    0.0442   0.0128  3.4087        0.001
+       two-way filtered, dES, unmatched controls           upstream without CDW (23 pairs)    791    0.0481   0.0131  3.6230        0.001
+       two-way filtered, dES, unmatched controls          upstream without AAPL (16 pairs)    798    0.0484   0.0130  3.6949        0.001
+       two-way filtered, dES, unmatched controls          upstream without MSFT (15 pairs)    799    0.0518   0.0128  3.9961        0.001
+       two-way filtered, dES, unmatched controls          upstream without COST (15 pairs)    799    0.0501   0.0127  3.8804        0.001
+       two-way filtered, dES, unmatched controls           upstream without MCK (14 pairs)    800    0.0453   0.0127  3.5085        0.001
+       two-way filtered, dES, unmatched controls         upstream without GOOGL (13 pairs)    801    0.0497   0.0129  3.8075        0.001
+       two-way filtered, dES, unmatched controls           upstream without LOW (13 pairs)    801    0.0457   0.0128  3.5144        0.001
+       two-way filtered, dES, unmatched controls           upstream without COR (13 pairs)    801    0.0451   0.0127  3.5024        0.001

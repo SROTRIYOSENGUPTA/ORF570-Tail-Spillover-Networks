@@ -301,6 +301,45 @@ def statistic_illustration():
     save(fig, "fig0_statistic.png")
 
 
+def berger_gencay_figure(path="results/firm_level/berger_gencay_comparison.csv"):
+    """Supplier hit rate after a customer's extreme loss: linked vs controls, raw vs filtered."""
+    f = RES / "firm_level" / "berger_gencay_comparison.csv"
+    if not f.exists():
+        return
+    d = pd.read_csv(f)
+    up = d[d.contrast.str.startswith("upstream") & ~d.contrast.str.contains("without")]
+    order = [
+        ("raw returns, exceedance (Berger-Gencay style)", "raw, matched controls"),
+        ("raw returns, exceedance, unmatched controls", "raw, unmatched controls"),
+        ("two-way filtered, exceedance", "filtered, matched controls"),
+        ("two-way filtered, exceedance, unmatched controls", "filtered, unmatched controls"),
+    ]
+    rows = [(lab, up[up.variant == v].iloc[0]) for v, lab in order if (up.variant == v).any()]
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    x = np.arange(len(rows))
+    w = 0.36
+    link = [100 * (0.05 + r.linked_mean) for _, r in rows]
+    ctrl = [100 * (0.05 + r.control_mean) for _, r in rows]
+    ax.bar(x - w / 2, link, w, color=PALETTE[1], label="supplier after customer extreme loss: linked pairs")
+    ax.bar(x + w / 2, ctrl, w, color=GRID, edgecolor=INK2, lw=0.6, label="control: unlinked pairs")
+    ax.axhline(5, color=INK2, ls="--", lw=1, label="5% base rate (unconditional)")
+    for xi, (lab, r), lv, cv in zip(x, rows, link, ctrl):
+        ax.text(xi - w / 2, lv + 0.15, f"{lv:.1f}%", ha="center", fontsize=8, color=INK)
+        ax.text(xi + w / 2, cv + 0.15, f"{cv:.1f}%", ha="center", fontsize=8, color=INK2)
+        pv = "p > 0.99" if r.p_one_sided > 0.99 else f"p = {r.p_one_sided:.3f}"
+        ax.text(xi, max(lv, cv) + 1.1, f"linked excess z = {r.z:.2f}, {pv}", ha="center", fontsize=8, color=INK)
+    ax.set_xticks(x)
+    ax.set_xticklabels([lab for lab, _ in rows], fontsize=8.5)
+    ax.set_ylabel("probability of a supplier's extreme loss next day (%)")
+    ax.set_ylim(0, max(max(link), max(ctrl)) + 3)
+    ax.grid(axis="x", visible=False)
+    ax.legend(fontsize=8, loc="upper right", ncol=1)
+    ax.set_title("The doubling is generic in raw returns; the link-specific excess appears only after filtering and matching",
+                 fontsize=9.5, loc="left")
+    fig.tight_layout()
+    save(fig, "fig8_berger_gencay.png")
+
+
 def main():
     style()
     statistic_illustration()
@@ -325,6 +364,7 @@ def main():
             r = t[t.contrast.str.startswith("direct: downstream")].iloc[0]
             bound = float(r.estimate + 1.645 * r.null_sd)
         firm_power_figure(pd.read_csv(fp), bound)
+    berger_gencay_figure()
     fl = RES / "firm_level"
     if (fl / "link_contrasts.csv").exists():
         firm_figure(pd.read_csv(fl / "link_contrasts.csv"), json.loads((fl / "summary.json").read_text()))

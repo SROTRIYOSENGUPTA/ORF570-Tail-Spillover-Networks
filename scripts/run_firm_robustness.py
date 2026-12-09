@@ -43,12 +43,29 @@ VARIANTS = [
     dict(variant="ES level 10%", pca=0, q=0.05, u0=0.1, perms=999),
     dict(variant="ES level 30%", pca=0, q=0.05, u0=0.3, perms=999),
 ]
+# Comparison with Berger & Gencay (2020): their measure is the change in the
+# probability of a supplier's extreme loss the day after a customer's
+# extreme loss -- the "exceed" statistic -- computed on raw returns.
+BG_VARIANTS = [
+    dict(variant="raw returns, exceedance (Berger-Gencay style)", pca=0, q=0.05, u0=0.2, kind="exceed",
+         filter="raw", perms=999),
+    dict(variant="raw returns, dES", pca=0, q=0.05, u0=0.2, kind="delta_es", filter="raw", perms=999),
+    dict(variant="two-way filtered, exceedance", pca=0, q=0.05, u0=0.2, kind="exceed", filter="two_way",
+         perms=999),
+    dict(variant="raw returns, exceedance, unmatched controls", pca=0, q=0.05, u0=0.2, kind="exceed",
+         filter="raw", perms=999, match=False),
+    dict(variant="two-way filtered, exceedance, unmatched controls", pca=0, q=0.05, u0=0.2, kind="exceed",
+         filter="two_way", perms=999, match=False),
+    dict(variant="two-way filtered, dES, unmatched controls", pca=0, q=0.05, u0=0.2, kind="delta_es",
+         filter="two_way", perms=999, match=False),
+]
+VARIANT_SETS = {"main": VARIANTS, "bg": BG_VARIANTS}
 N_DROP = 10
 
 _G: dict = {}
 
 
-def prepare(pca_k: int, q: float):
+def prepare(pca_k: int, q: float, filt: str = "two_way"):
     px = load_prices()
     mkt = market_returns()
     R = daily_returns(px, mkt.index)
@@ -57,6 +74,11 @@ def prepare(pca_k: int, q: float):
     zm, _ = ewma_standardise(m.to_numpy())
     ok = np.isfinite(zm) & np.isfinite(Z).all(1)
     Z, zm = Z[ok], zm[ok]
+    if filt == "raw":
+        # no volatility, market or cross-sectional filtering: daily percent returns
+        Rr = R.to_numpy()[ok]
+        events, _ = tail_events(Rr, q)
+        return list(R.columns), Rr, events
     X = np.column_stack([np.ones_like(zm), zm])
     E1 = Z - X @ np.linalg.lstsq(X, Z, rcond=None)[0]
     E1, _ = remove_pc_factors(E1, pca_k)
@@ -66,7 +88,7 @@ def prepare(pca_k: int, q: float):
     return list(R.columns), E, events
 
 
-def contrast_specs(names, E):
+def contrast_specs(names, E, match: bool = True):
     """Flat-index specs: (name, linked_idx, [(control_idx_in_decile, weight), ...])."""
     N = len(names)
     pos = {t: i for i, t in enumerate(names)}
@@ -90,6 +112,8 @@ def contrast_specs(names, E):
     hi_own, lo_own = unlinked & (J >= jq[1]), unlinked & (J <= jq[0])
 
     def spec(name, linked, pool):
+        if not match:  # unmatched: compare with the whole pool of unlinked pairs
+            return (name, np.flatnonzero(linked), [(np.flatnonzero(pool), 1.0)])
         d = dec[linked]
         parts = []
         for k in range(10):
@@ -111,8 +135,8 @@ def contrast_specs(names, E):
     return specs, int(up.sum())
 
 
-def _init(E1, Y1, ref, u0, specs):
-    _G.update(E1=E1, Y1=Y1, ref=ref, u0=u0, specs=specs)
+def _init(E1, Y1, ref, u0, specs, kind="delta_es"):
+    _G.update(E1=E1, Y1=Y1, ref=ref, u0=u0, specs=specs, kind=kind)
 
 
 def _evaluate(S):
@@ -128,21 +152,28 @@ def _batch(shifts):
     res = []
     for s in shifts:
         Ep = np.roll(_G["E1"], s, axis=0) if s else _G["E1"]
-        res.append(_evaluate(_stat_rows(Ep, _G["Y1"], _G["ref"], "delta_es", _G["u0"])))
+        res.append(_evaluate(_stat_rows(Ep, _G["Y1"], _G["ref"], _G["kind"], _G["u0"])))
     return res
 
 
 def run_variant(v, perms, workers, seed):
     perms = v.get("perms", perms) if perms is None else perms
-    names, E, events = prepare(v["pca"], v["q"])
-    specs, n_up = contrast_specs(names, E)
+    kind = v.get("kind", "delta_es")
+    names, E, events = prepare(v["pca"], v["q"], v.get("filter", "two_way"))
+    specs, n_up = contrast_specs(names, E, match=v.get("match", True))
     E1, Y1 = events[:-1], E[1:]
-    ref = _reference(Y1, "delta_es", v["u0"])
+    ref = _reference(Y1, kind, v["u0"])
+    # observed linked and matched-control means (for probability ratios)
+    S_obs = _stat_rows(E1, Y1, ref, kind, v["u0"]).ravel()
+    parts_means = []
+    for _, linked, parts in specs:
+        parts_means.append((float(np.nanmean(S_obs[linked])),
+                            float(sum(w * np.nanmean(S_obs[idx]) for idx, w in parts))))
     T = E1.shape[0]
     rng = np.random.default_rng(seed)
     shifts = [0] + [int(rng.integers(250, T - 250)) for _ in range(perms)]
     batches = [shifts[i::workers] for i in range(workers)]
-    with ProcessPoolExecutor(workers, initializer=_init, initargs=(E1, Y1, ref, v["u0"], specs)) as ex:
+    with ProcessPoolExecutor(workers, initializer=_init, initargs=(E1, Y1, ref, v["u0"], specs, kind)) as ex:
         chunks = list(ex.map(_batch, batches))
     vals = np.full((len(shifts), len(specs)), np.nan)
     for i, chunk in enumerate(chunks):
@@ -152,7 +183,12 @@ def run_variant(v, perms, workers, seed):
     rows = []
     for k, (name, linked, _) in enumerate(specs):
         nv = null[:, k]
-        rows.append(dict(variant=v["variant"], contrast=name, pairs=int(linked.size), estimate=float(obs[k]),
+        lm, cm = parts_means[k]
+        extra = {}
+        if kind == "exceed":  # base exceedance probability is 5% by construction
+            extra = dict(prob_ratio_linked=1 + lm / 0.05, prob_ratio_matched_unlinked=1 + cm / 0.05)
+        rows.append(dict(variant=v["variant"], statistic=kind, contrast=name, pairs=int(linked.size),
+                         linked_mean=lm, control_mean=cm, **extra, estimate=float(obs[k]),
                          null_mean=float(nv.mean()), null_sd=float(nv.std()),
                          z=float((obs[k] - nv.mean()) / nv.std()),
                          p_one_sided=float((1 + np.sum(nv >= obs[k])) / (1 + perms)),
@@ -165,16 +201,19 @@ def main():
     ap.add_argument("--perms", type=int, default=None, help="override every variant's permutation count")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--only", type=int, help="run only variant number k (0-based)")
+    ap.add_argument("--set", choices=list(VARIANT_SETS), default="main",
+                    help="main robustness variants, or the Berger-Gencay comparison")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    variants = VARIANTS if a.only is None else [VARIANTS[a.only]]
+    pool = VARIANT_SETS[a.set]
+    variants = pool if a.only is None else [pool[a.only]]
     rows = []
     for k, v in enumerate(variants):
         rows += run_variant(v, a.perms, a.workers, seed=570 + k)
         print(f"[{time.time() - t0:.0f}s] {v['variant']} done", flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "robustness.csv", index=False)
+    df.to_csv(OUT / ("robustness.csv" if a.set == "main" else "berger_gencay_comparison.csv"), index=False)
     with pd.option_context("display.width", 220, "display.max_rows", 200):
         print(df[["variant", "contrast", "pairs", "estimate", "null_sd", "z", "p_one_sided"]].round(4).to_string(index=False))
 

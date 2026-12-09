@@ -46,10 +46,14 @@ Hong, Liu & Wang's (2009) Granger causality in risk performs the same.
   discovery is badly underpowered, so "no significant edges" is *not*
   evidence that contagion is absent. The grouped test is powerful, and it
   **confirms, under stricter tests, the upstream propagation documented in
-  earlier event studies** (customer distress hurting suppliers; Hertzel et
-  al., 2008; Jorion & Zhang, 2009): a customer's idiosyncratic crash
-  worsens its suppliers' next-day ES by 0.033 SD (p = 0.0045 with 1,999
-  shifts). It holds after removing 5 latent factors, at crash cutoffs of
+  earlier studies**: a customer's idiosyncratic crash worsens its suppliers'
+  next-day ES by 0.033 SD (p = 0.0045 with 1,999 shifts). The closest prior
+  work, Berger & Gençay (2020), reports that suppliers' extreme-loss
+  probability roughly doubles the day after a customer's extreme loss. We
+  reproduce that doubling in raw returns, but it appears equally for
+  supply-chain-linked and unlinked pairs. The link-specific excess appears
+  only after filtering, and it is smaller against co-movement-matched
+  controls (§6.4). It holds after removing 5 latent factors, at crash cutoffs of
   2.5% and 10%, at ES levels of 10% and 30%, and when any of the 10 largest
   customers is dropped (all p ≤ 0.046). There is no downstream effect (95%
   upper bound 0.027 SD).
@@ -83,9 +87,10 @@ loss tail is worse after A's idiosyncratic crash than on other days.
    "contagion is rare", while grouped contrasts detect effects of a few
    hundredths of an SD (§6.1).
 4. **Evidence:** sparse, non-persistent industry tail networks (§5), and a
-   confirmation, under stricter tests than the original studies used, of
-   the known upstream (customer → supplier) propagation of distress, here
-   in daily loss tails (§6.2–6.3).
+   decomposition of the Berger & Gençay (2020) supplier-doubling result: it
+   is generic co-movement in raw returns, and a smaller, real
+   customer-to-supplier excess appears only under filtering and matched
+   controls (§6.4).
 
 What is *not* new: the ΔES statistic, which is a conditional Expected
 Shortfall difference in the CoES family, and the exceedance statistic of
@@ -167,10 +172,15 @@ pair `(E_A, Y_B)` is jointly stationary and, under the null, the two series
 are *independent of each other*. Then rolling `E_A` by any lag gives a pair
 with exactly the same joint distribution as the original, apart from the
 single seam where the series wraps around. The observed statistic and its
-`P` shifted copies are therefore exchangeable, and the permutation p-value
-is valid at any sample size, up to that seam. This is the logic of
-permutation inference for time series under stationarity (Chernozhukov,
-Wüthrich & Zhu, 2021).
+`P` shifted copies are then approximately exchangeable. The permutation
+p-value is therefore approximately valid, not exactly valid: shifts are
+random and at least 250 days, and the filtered series are only roughly
+stationary. The approximation is what the simulations in §4 check. The
+logic is the standard permutation argument for time series under
+stationarity (cf. Chernozhukov, Wüthrich & Zhu, 2021, who develop
+permutation inference for a different problem, synthetic controls; the
+circular-shift test is an adaptation of that general logic, not a theorem
+taken from that paper).
 
 **What the shift preserves and what it breaks.**
 - *Preserved:* the entire time-series structure of each side. That means
@@ -224,6 +234,40 @@ assumed:
 - pure-null false-network rates of 0.02–0.06 at 12 industries (§4);
 - 0 false edges at 435 firms (§6.1);
 - uniform grouped-contrast p-values over 120 null panels (§6.3).
+
+**Two propositions, stated with their conditions.** The proofs are
+sketches, which is why the claims are "approximate".
+
+*Proposition 1 (approximate validity of the circular-shift test).* Let
+`(E_t, Y_t)` be jointly strictly stationary and β-mixing with rate `β(k)`.
+Under the null that `E_t` and `Y_{t+1}` are independent at every lag, the
+statistic `S(s)` computed on the shift-by-`s` series, for a shift `s`
+drawn uniformly from `[m, T−m]`, has a law that differs from the law of
+`S(0)` by an amount of order `m⁻¹ + β(m)` (in total variation), plus a seam
+term of order `1/T`. Hence `P(p̂ ≤ α) = α + O(1/P) + O(m⁻¹ + β(m) + T⁻¹)`. (These are orders of
+magnitude from the sketch, not sharp constants.)
+
+*Sketch.* Under independence the joint law of `(E_t, Y_{t+1})` is the
+product of marginals, which a rolled pair preserves. Dependence can only
+survive where both sides are dependent at lag at least `m`, which mixing
+bounds by `β(m)`. The seam joins sample end to sample start, touching one
+pair in `T`. The first term is the chance that a uniform shift falls in a
+region where the marginals are not yet independent.
+
+*Proposition 2 (approximate validity of the pooled null).* Suppose the
+standardised null of each edge `e` is `G_e(x) = G(x) + δ_e(x)`, where `G`
+is common and `sup_x |δ_e(x)| ≤ η` for all edges. Let `μ̂_e, σ̂_e` be the
+leave-one-out moments of `e`'s draws, with error `O_p(P^{−1/2})`. Then the
+pooled p-value `p̃_e` satisfies `|P(p̃_e ≤ α) − α| ≤ 2η + O(P^{−1/2})`, and
+BH applied to `p̃` controls the FDR up to the same error, provided the
+edges are positively dependent in the sense of Benjamini & Yekutieli
+(2001), which we do not prove.
+
+*What the propositions say in practice.* The 2η term is the case for
+caution: pooling fails if edges have very different null shapes, for
+instance firms with few events. The `O(P^{−1/2})` term is why the
+leave-one-out draws matter, and why more shifts (1,999 rather than 199)
+were used for the headline result.
 
 **Multiplicity.** Edge p-values are dependent, since edges share sources
 and targets. Benjamini–Hochberg is guaranteed under positive regression
@@ -468,20 +512,27 @@ produce, hence the rerun.
   - Customer returns predict supplier returns (Cohen & Frazzini, 2008),
     and the same holds across supply-chain-linked industries (Menzly &
     Ozbas, 2010).
+  - Daily extreme losses of customers raise suppliers' extreme-loss
+    probability on the following day (Berger & Gençay, 2020), and
+    stock-price crashes spread from customers to suppliers, with effects
+    lasting up to two weeks (Qiu, Xu, Yeung & Zeng, 2024).
 
-  What this project adds is confirmation under *stricter* conditions than
-  those studies used. The events are ordinary daily idiosyncratic crashes
-  rather than bankruptcies or announcements, and the outcome is next-day
-  loss-tail depth rather than mean returns. Common volatility and the
-  market are filtered out, linked pairs are compared with
-  co-movement-matched unlinked pairs, up to five latent factors are
-  removed, and inference uses calibrated circular-shift permutations. The
-  effect is about 3% of an SD of ES. It survives a Bonferroni correction
+  What this project adds is a test under four conditions that the closest
+  prior work did not impose together. Berger & Gençay (2020) already use
+  daily tail events, so the difference is not the event type. The
+  differences are (i) a common-volatility filter, (ii) comparison with
+  unlinked pairs matched on same-day co-movement, (iii) removal of up to
+  five latent factors, and (iv) calibrated circular-shift permutation
+  inference. §6.4 shows that these conditions change the answer: the raw
+  supplier-doubling that Berger & Gençay report appears for unlinked pairs
+  as well. The effect that survives is about 3% of an SD of ES. It survives a Bonferroni correction
   across the three contrasts (3 × 0.0045 = 0.014) and every robustness
   variant (§6.3), and it is small enough that no individual pair is
   significant (§6.1). Its direction is opposite to the real-side
   propagation of production disruptions, which runs downstream from
   suppliers to customers (Barrot & Sauvagnat, 2016; Carvalho et al., 2021).
+  Qiu et al. (2024) document customer-to-supplier crash spread, which agrees
+  in direction with our upstream result.
   Financial markets, in contrast, appear to price a customer's distress
   into its suppliers' tails.
 * **No downstream effect.** The 95% upper bound is 0.005 + 1.645 × 0.014
@@ -535,6 +586,56 @@ size, the test rejects at 5% in 6.7% of panels (SE 2.3%), and its p-values
 are uniform (KS p = 0.52; `results/simulation/firm_power_null_contrast.csv`).
 The upstream z of 2.5 is therefore not explained by an over-sized test.
 
+### 6.4 Comparison with Berger & Gençay (2020): what the doubling is made of
+
+Berger & Gençay (2020) report that when a customer suffers an extreme
+daily loss, the probability that a supplier suffers an extreme loss the
+next day roughly doubles. We reproduce the measure they use: the change
+in the probability of a supplier's extreme loss (the 5% tail) on the day
+after a customer's extreme loss, the *exceedance* statistic of Hong, Liu
+& Wang (2009). The hit rate is compared with a 5% base, so a ratio of 2
+means the doubling. The table below crosses the filter with the control group
+(`results/firm_level/berger_gencay_comparison.csv`, 999 shifts each).
+
+| specification | supplier hit rate after customer extreme loss: linked | controls | linked excess (z, one-sided p) |
+|---|---|---|---|
+| raw returns, linked vs unlinked (no matching) | 9.8% (×1.97) | 10.1% (×2.02) | −0.0025 (z = −1.66, p = 0.96) |
+| raw returns, linked vs co-movement-matched unlinked | 9.8% (×1.97) | 10.5% (×2.10) | −0.0067 (z = −4.10, p = 1.00) |
+| filtered, linked vs unlinked (no matching) | 5.49% (×1.10) | 5.12% (×1.02) | +0.0037 (z = 4.02, p = 0.001) |
+| **filtered, linked vs co-movement-matched unlinked** | **5.49% (×1.10)** | **5.24% (×1.05)** | **+0.0025 (z = 2.61, p = 0.005)** |
+
+Reading the table:
+1. **The doubling replicates, and it is generic.** In raw returns the
+   supplier hit rate after a customer's extreme loss is about 10% for
+   linked pairs and about 10% for unlinked pairs (10.1–10.5%). Whatever doubles the
+   probability is common to all pairs. It is most plausibly volatility
+   clustering and market-wide stress, not transmission along the supply
+   chain.
+2. **Raw comparisons show no link-specific effect.** In both raw rows the
+   linked excess is zero or negative. The raw dES contrast, in the same
+   file (`berger_gencay_comparison.csv`), is also strongly negative
+   (z ≈ −5.7): linked suppliers' tails deteriorate less than those of
+   unlinked pairs.
+3. **Filtering reveals a small link-specific excess.** After the
+   volatility and market filter, supplier extreme-loss probability is
+   0.25–0.37 percentage points higher than for unlinked pairs. The excess
+   is significant against both controls, and it is largest against the
+   unmatched pool (z = 4.0).
+4. **Matching shrinks the excess, and we keep the stricter number.** When
+   controls are matched on co-movement, the excess falls from z = 4.0 to
+   z = 2.6. Part of the unmatched excess is therefore common co-movement,
+   which is what the matching is designed to remove. The matched
+   z = 2.6 (p = 0.005) is the number we report.
+5. **The HLW exceedance statistic confirms the dES result.** The filtered
+   exceedance contrast is significant, as the dES contrast is (§6.2–6.3),
+   so the upstream conclusion does not depend on the choice of statistic.
+
+*Caveat on comparability.* Berger & Gençay condition on customers' losses
+beyond their own VaR. Our raw events are customers' 5% tail days, and our
+filtered events are idiosyncratic 5% tail days. The two are close but not
+identical, so the table compares the same measure under different filters,
+not the same data as their paper.
+
 ## 7. Discussion
 
 Over a century of industry returns and a decade of firm returns, the
@@ -545,8 +646,10 @@ pattern is consistent:
   like **shared sector factors**, and it does not persist.
 - Among firms, the one channel that survives is **upstream** (customer to
   supplier), the channel earlier event studies of customer distress had
-  already found. Here it is confirmed in daily tails under much stricter
-  filtering and inference. It is small, and only a pooled test can see it.
+  already found. Its daily-tail size depends on the filter: the raw
+  supplier-doubling that Berger & Gençay report is generic, and the
+  link-specific part is about 0.25 percentage points after filtering and
+  matching (§6.4). It is small, and only a pooled test can see it.
 
 The methodological lesson is that for network-scale tail inference,
 filtering and calibration matter more than the choice of tail statistic.
@@ -598,14 +701,18 @@ Lustig & Van Nieuwerburgh (2016).
 **Supply chains.**
 - Distress propagation from customers to suppliers: Hertzel et al.
   (2008); Jorion & Zhang (2009).
+- Daily tail-event spillovers along customer–supplier links: Berger &
+  Gençay (2020).
+- Crash spillovers along the supply chain: Qiu, Xu, Yeung & Zeng (2024).
 - Information transfer along supply chains: Pandit, Wasley & Zach (2011).
 - Return predictability along economic links: Cohen & Frazzini (2008);
   Menzly & Ozbas (2010).
 - Real-side propagation through production networks: Barrot & Sauvagnat
   (2016); Carvalho, Nirei, Saito & Tahbaz-Salehi (2021).
 
-**Inference.** Permutation inference for time series under stationarity
-is Chernozhukov, Wüthrich & Zhu (2021). Pooled permutation and empirical
+**Inference.** The general permutation logic for time series under
+stationarity follows Chernozhukov, Wüthrich & Zhu (2021), who develop it
+for synthetic controls; the circular-shift adaptation is ours. Pooled permutation and empirical
 nulls are Tusher, Tibshirani & Chu (2001) and Efron (2004). BH under
 dependence is Benjamini & Yekutieli (2001).
 
@@ -616,8 +723,9 @@ The contributions here are:
    conditions (§2.4) and its validation at firm scale;
 3. the power analysis showing why edge-level discovery cannot settle the
    firm-level question;
-4. a stricter-test confirmation of upstream supply-chain propagation in
-   daily loss tails.
+4. a decomposition of the Berger & Gençay (2020) supplier-doubling result
+   into a generic component and a smaller link-specific component under
+   filtering and matched controls.
 
 The literature search behind these claims was targeted, not exhaustive.
 
@@ -628,7 +736,7 @@ The literature search behind these claims was targeted, not exhaustive.
 | ![](figures/fig1_simulation.png) **Fig. 1** Simulation: FDR and power | ![](figures/fig2_pure_null.png) **Fig. 2** False edges under the pure null |
 | ![](figures/fig3_industry_networks.png) **Fig. 3** Industry tail networks | ![](figures/fig4_rolling.png) **Fig. 4** Rolling density vs DY connectedness |
 | ![](figures/fig5_out_of_sample.png) **Fig. 5** Out-of-sample replication and VaR | ![](figures/fig6_firm_level.png) **Fig. 6** Firm-level contrasts and edge counts |
-| ![](figures/fig7_firm_power.png) **Fig. 7** Firm-scale power | |
+| ![](figures/fig7_firm_power.png) **Fig. 7** Firm-scale power | ![](figures/fig8_berger_gencay.png) **Fig. 8** Supplier doubling: generic vs link-specific |
 
 ## Reproducing
 
@@ -644,6 +752,8 @@ uv run python scripts/make_figures.py
 
 ## References
 
+- Berger, T., & Gençay, R. (2020). Volatility spillover along the supply chains: A network analysis on economic links. *Journal of Risk*, 22(5). (Page numbers not verified.)
+- Qiu, B., Xu, F., Yeung, A. C. L., & Zeng, C. (2024). Contagious stock price crashes along the supply chain. *Production and Operations Management*, 33(8), 1679–1699. doi:10.1177/10591478241254854.
 - Adrian, T., & Brunnermeier, M. K. (2016). CoVaR. *American Economic Review*, 106(7), 1705–1741.
 - Barrot, J.-N., & Sauvagnat, J. (2016). Input specificity and the propagation of idiosyncratic shocks in production networks. *Quarterly Journal of Economics*, 131(3), 1543–1592.
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *JRSS-B*, 57(1), 289–300.
@@ -651,7 +761,7 @@ uv run python scripts/make_figures.py
 - Billio, M., Getmansky, M., Lo, A. W., & Pelizzon, L. (2012). Econometric measures of connectedness and systemic risk in the finance and insurance sectors. *Journal of Financial Economics*, 104(3), 535–559.
 - Candelon, B., & Tokpavi, S. (2016). A nonparametric test for Granger causality in distribution with application to financial contagion. *Journal of Business & Economic Statistics*, 34(2), 240–253.
 - Carvalho, V. M., Nirei, M., Saito, Y. U., & Tahbaz-Salehi, A. (2021). Supply chain disruptions: Evidence from the Great East Japan Earthquake. *Quarterly Journal of Economics*, 136(2), 1255–1321.
-- Chernozhukov, V., Wüthrich, K., & Zhu, Y. (2021). An exact and robust conformal inference method for counterfactual and synthetic controls. *JASA*, 116(536), 1849–1864.
+- Chernozhukov, V., Wüthrich, K., & Zhu, Y. (2021). An exact and robust conformal inference method for counterfactual and synthetic controls. *JASA*, 116(536), 1849–1864. (Cited for the general permutation logic only; the circular-shift test is not a result of this paper.)
 - Cohen, L., & Frazzini, A. (2008). Economic links and predictable returns. *Journal of Finance*, 63(4), 1977–2011.
 - Connor, G., Korajczyk, R. A., & Linton, O. (2006). The common and specific components of dynamic volatility. *Journal of Econometrics*, 132(1), 231–255.
 - Diebold, F. X., & Mariano, R. S. (1995). Comparing predictive accuracy. *Journal of Business & Economic Statistics*, 13(3), 253–263.

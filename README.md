@@ -19,7 +19,8 @@ The full write-up, with every number and figure, is in
 | **Common-volatility confounder** | When market-wide volatility jumps, all standardised returns are too large together, and crashes look contagious. With no true spillovers, EWMA filtering alone yields 5–50 false edges out of 132, and raw returns 12–87. A robust daily **cross-sectional volatility scale** removes them. |
 | **Network-scale inference** | Circular-shift permutations with a **pooled, leave-one-out standardised null**: FDR 1–3% and P(any false edge) 2–6% in simulation, and 0 false edges at 435-firm scale. The usual normal approximation reports about 1,000 firm edges. |
 | **Power analysis** | At firm scale, edge-by-edge discovery is underpowered (it needs ΔES ≈ 1 SD), while grouped contrasts detect effects of a few hundredths of an SD. |
-| **Validity conditions** | A stated argument for when the test is exact: the circular shift preserves each series' dynamics and breaks only event–outcome alignment, so it tests independence of filtered events and outcomes under stationarity. Pooling standardised draws is justified when edges share a common standardised null shape. Both are checked by simulation. |
+| **Validity conditions** | Two stated propositions, with conditions and proof sketches. The circular shift preserves each series' dynamics and breaks only event–outcome alignment, so the test is approximately valid for independence of filtered events and outcomes under stationarity. Pooling standardised draws is approximately valid when edges share a common null shape. Both are checked by simulation, not assumed. |
+| **Berger & Gençay (2020) decomposed** | Their supplier-doubling result (extreme losses roughly double suppliers' next-day extreme-loss probability) replicates in raw returns, but it is generic: linked and unlinked pairs double alike (≈10% each). The link-specific excess appears only after the volatility filter and co-movement-matched controls: +0.25 percentage points, z = 2.6 (p = 0.005). |
 | **Evidence** | Industry tail networks are sparse, vanish after removing three latent factors, and don't persist after 2000. Among firms, the known **upstream** propagation of customer distress to suppliers (Hertzel et al., 2008; Jorion & Zhang, 2009) is confirmed in daily loss tails under much stricter filtering and inference. |
 
 The spillover statistic is the event-conditional change in Expected
@@ -55,7 +56,8 @@ scripts/
   run_firm_power.py   firm-scale (436 x 2,455) power study
   run_empirical.py    industry networks, factor robustness, out of sample, rolling
   run_firm_level.py   supply-chain and ownership contrasts, edge discovery (--pca k)
-  run_firm_robustness.py  contrast-only inference with 1,999 shifts: cutoffs, ES levels, drop-one
+  run_firm_robustness.py  contrast-only inference with 1,999 shifts: cutoffs, ES levels, drop-one;
+                      --set bg: Berger & Gençay comparison (raw vs filtered, matched vs unmatched)
   make_figures.py     all figures
 results/  figures/  tests/ (16 tests)
 ```
@@ -70,6 +72,7 @@ uv run python scripts/run_empirical.py
 uv run python scripts/run_firm_level.py --perms 199            # Bloomberg workbook required
 uv run python scripts/run_firm_level.py --perms 199 --pca 5
 uv run python scripts/run_firm_robustness.py                  # Bloomberg workbook required
+uv run python scripts/run_firm_robustness.py --set bg         # Berger & Gençay comparison
 uv run python scripts/run_firm_power.py --null-panels 120 --perms 99
 uv run python scripts/make_figures.py
 ```
