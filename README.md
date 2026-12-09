@@ -19,7 +19,8 @@ The full write-up, with every number and figure, is in
 | **Common-volatility confounder** | When market-wide volatility jumps, all standardised returns are too large together, and crashes look contagious. With no true spillovers, EWMA filtering alone yields 5–50 false edges out of 132, and raw returns 12–87. A robust daily **cross-sectional volatility scale** removes them. |
 | **Network-scale inference** | Circular-shift permutations with a **pooled, leave-one-out standardised null**: FDR 1–3% and P(any false edge) 2–6% in simulation, and 0 false edges at 435-firm scale. The usual normal approximation reports about 1,000 firm edges. |
 | **Power analysis** | At firm scale, edge-by-edge discovery is underpowered (it needs ΔES ≈ 1 SD), while grouped contrasts detect effects of a few hundredths of an SD. |
-| **Evidence** | Industry tail networks are sparse, vanish after removing three latent factors, and don't persist after 2000. Among firms there is small but robust **upstream** tail propagation (customer crash → supplier). |
+| **Validity conditions** | A stated argument for when the test is exact: the circular shift preserves each series' dynamics and breaks only event–outcome alignment, so it tests independence of filtered events and outcomes under stationarity. Pooling standardised draws is justified when edges share a common standardised null shape. Both are checked by simulation. |
+| **Evidence** | Industry tail networks are sparse, vanish after removing three latent factors, and don't persist after 2000. Among firms, the known **upstream** propagation of customer distress to suppliers (Hertzel et al., 2008; Jorion & Zhang, 2009) is confirmed in daily loss tails under much stricter filtering and inference. |
 
 The spillover statistic is the event-conditional change in Expected
 Shortfall (ΔES), a CoES-type measure. It is *not* claimed as new: under

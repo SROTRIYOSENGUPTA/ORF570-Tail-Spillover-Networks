@@ -12,7 +12,8 @@ links, and we fix both.
 
 1. **The common-volatility confounder.** When market-wide volatility jumps,
    every volatility forecast lags, and all assets' standardised returns are
-   too large together for several days. A crash in A then coincides with a
+   too large together for several days. (Idiosyncratic volatilities share a
+   common factor; Herskovic et al., 2016.) A crash in A then coincides with a
    bad next day in B with no transmission at all. In simulated panels with
    *no* spillovers, this yields 5–50 false edges out of 132 pairs after the
    usual EWMA filtering, and 12–87 on raw returns. Dividing each day's
@@ -44,7 +45,9 @@ Hong, Liu & Wang's (2009) Granger causality in risk performs the same.
   customer links): a firm-scale power simulation shows that edge-by-edge
   discovery is badly underpowered, so "no significant edges" is *not*
   evidence that contagion is absent. The grouped test is powerful, and it
-  finds **upstream tail propagation**: a customer's idiosyncratic crash
+  **confirms, under stricter tests, the upstream propagation documented in
+  earlier event studies** (customer distress hurting suppliers; Hertzel et
+  al., 2008; Jorion & Zhang, 2009): a customer's idiosyncratic crash
   worsens its suppliers' next-day ES by 0.033 SD (p = 0.0045 with 1,999
   shifts). It holds after removing 5 latent factors, at crash cutoffs of
   2.5% and 10%, at ES levels of 10% and 30%, and when any of the 10 largest
@@ -79,9 +82,10 @@ loss tail is worse after A's idiosyncratic crash than on other days.
 3. A **firm-scale power analysis**: edge-level discovery cannot support
    "contagion is rare", while grouped contrasts detect effects of a few
    hundredths of an SD (§6.1).
-4. **Evidence:** sparse, factor-driven, non-persistent industry tail
-   networks (§5), and small but robust upstream supply-chain tail
-   propagation among firms (§6.2).
+4. **Evidence:** sparse, non-persistent industry tail networks (§5), and a
+   confirmation, under stricter tests than the original studies used, of
+   the known upstream (customer → supplier) propagation of distress, here
+   in daily loss tails (§6.2–6.3).
 
 What is *not* new: the ΔES statistic, which is a conditional Expected
 Shortfall difference in the CoES family, and the exceedance statistic of
@@ -125,6 +129,14 @@ Outcomes come in two versions: **direct**, `ẽ_B,t+1` (idiosyncratic), and
 **total**, `z_B,t+1 / s_{t+1}` (which includes transmission through
 tomorrow's market move).
 
+Step 3 targets a well-documented feature of returns. Idiosyncratic
+volatilities share a strong common factor (Connor, Korajczyk & Linton,
+2006; Herskovic, Kelly, Lustig & Van Nieuwerburgh, 2016), and volatility
+changes alone create spurious evidence of contagion (Forbes & Rigobon,
+2002). What is new here is showing how much this matters for *directed
+tail networks*, and removing it with a cross-sectional rather than a
+model-based correction.
+
 ### 2.3 Inference
 
 **Circular-shift permutations.** The event panel is rolled by a random lag
@@ -147,7 +159,78 @@ where the BH threshold sits in the extreme tail: in the firm-scale
 simulation, in-sample standardisation let through about 7 false edges per
 null panel, and leave-one-out standardisation let through none (§6.1).
 
-### 2.4 Benchmarks
+### 2.4 Why the inference is valid
+
+**What the test assumes.** Fix an edge A → B and let `E_A` be A's event
+indicator series and `Y_B` B's filtered outcome series. Suppose the
+pair `(E_A, Y_B)` is jointly stationary and, under the null, the two series
+are *independent of each other*. Then rolling `E_A` by any lag gives a pair
+with exactly the same joint distribution as the original, apart from the
+single seam where the series wraps around. The observed statistic and its
+`P` shifted copies are therefore exchangeable, and the permutation p-value
+is valid at any sample size, up to that seam. This is the logic of
+permutation inference for time series under stationarity (Chernozhukov,
+Wüthrich & Zhu, 2021).
+
+**What the shift preserves and what it breaks.**
+- *Preserved:* the entire time-series structure of each side. That means
+  the clustering of A's crashes, the autocorrelation and volatility
+  dynamics of B's outcomes, and, because every source is shifted by the
+  same lag, the cross-sectional pattern of events across sources.
+- *Broken:* only the alignment between events and outcomes, at every lag
+  at once.
+
+So the null actually tested is stronger than "no lag-1 tail spillover".
+It is "the filtered events and outcomes are independent processes". Any
+remaining dependence between them breaks validity: a shared volatility
+regime, a same-day market move, or a common sector factor. That is exactly
+why filtering comes first. The market residual, the EWMA scale and the
+cross-sectional scale are there to make the independence null plausible
+for non-spillover pairs. The simulations (§4) test this directly by
+building such dependence in, and the factor-removal checks (§5.2, §6.3)
+test it on real data.
+
+**Stationarity and the minimum shift.**
+- *Stationarity.* Shift-invariance needs stationarity. Over 1927–2026 or
+  2015–2024 raw returns are not stationary, but the two-way-standardised
+  series are much closer to it, since level, market and volatility have
+  been removed.
+- *Minimum shift.* Shifts are at least 250 trading days, so a shifted
+  event series is never close enough to its original position for
+  residual short-run dependence to survive.
+- *The seam.* The wrap-around joins the end of the sample to its start,
+  which touches at most one window of length 1 in thousands of days.
+
+**When pooling standardised draws is justified.** Per-edge permutation
+p-values are valid but too coarse for BH, which is why the draws are
+pooled. Pooling replaces each edge's own null with the average null shape
+across edges, so it is justified when the standardised null distributions
+are approximately the same for all edges: a common shape after location
+and scale are removed. That is plausible here because every edge uses the
+same event rate, the same ES level and outcomes on the same standardised
+scale. Two refinements make it hold as well as possible:
+1. **Leave-one-out standardisation** (§2.3) makes each pooled draw
+   standardised exactly as the observed statistic is, so the two are
+   exchangeable within an edge.
+2. The pool is very large (`N(N−1) × P` draws), so the empirical null has
+   no resolution floor.
+
+Pooling would fail if some edges had much heavier-tailed null
+distributions than others, for example firms with far fewer events or
+extreme outcome tails. Those edges would be over-rejected and the rest
+under-rejected. The stale-price exclusion and the volatility floor (§3)
+remove the most extreme cases, and calibration is checked rather than
+assumed:
+- pure-null false-network rates of 0.02–0.06 at 12 industries (§4);
+- 0 false edges at 435 firms (§6.1);
+- uniform grouped-contrast p-values over 120 null panels (§6.3).
+
+**Multiplicity.** Edge p-values are dependent, since edges share sources
+and targets. Benjamini–Hochberg is guaranteed under positive regression
+dependence (Benjamini & Yekutieli, 2001), which we do not prove holds
+here. Its FDR control is again verified by simulation (FDR 1–3%, §4).
+
+### 2.5 Benchmarks
 
 | Method | Measures | Reference |
 |---|---|---|
@@ -374,17 +457,33 @@ contrasts on the fly and can afford 1,999 shifts. The 199-shift main run
 gave p ≤ 0.005 for upstream, which is the smallest value 199 shifts can
 produce, hence the rerun.
 
-* **Upstream tail propagation.** A customer's idiosyncratic crash worsens
-  its suppliers' next-day Expected Shortfall by about 3% of an SD. The
-  effect survives a Bonferroni correction across the three contrasts
-  (3 × 0.0045 = 0.014) and the removal of five latent factors (§6.3). It is economically
-  small, which is why no individual pair is significant (§6.1). Its
-  direction matches the mean-return evidence that customer news predicts
-  supplier returns (Cohen & Frazzini, 2008). It also runs opposite to the
-  real-side propagation of production disruptions, which travels
-  downstream from suppliers to customers (Barrot & Sauvagnat, 2016).
-  Markets appear to price a customer's distress into its suppliers'
-  tails.
+* **Upstream tail propagation: a confirmation, not a discovery.** That a
+  customer's distress hurts its suppliers is established.
+  - Suppliers' stock prices fall when a major customer files for
+    bankruptcy or enters distress (Hertzel, Li, Officer & Rodgers, 2008).
+  - Customer bankruptcies raise suppliers' and creditors' CDS spreads and
+    lower their stock prices (Jorion & Zhang, 2009).
+  - Suppliers react to customers' earnings news (Pandit, Wasley & Zach,
+    2011).
+  - Customer returns predict supplier returns (Cohen & Frazzini, 2008),
+    and the same holds across supply-chain-linked industries (Menzly &
+    Ozbas, 2010).
+
+  What this project adds is confirmation under *stricter* conditions than
+  those studies used. The events are ordinary daily idiosyncratic crashes
+  rather than bankruptcies or announcements, and the outcome is next-day
+  loss-tail depth rather than mean returns. Common volatility and the
+  market are filtered out, linked pairs are compared with
+  co-movement-matched unlinked pairs, up to five latent factors are
+  removed, and inference uses calibrated circular-shift permutations. The
+  effect is about 3% of an SD of ES. It survives a Bonferroni correction
+  across the three contrasts (3 × 0.0045 = 0.014) and every robustness
+  variant (§6.3), and it is small enough that no individual pair is
+  significant (§6.1). Its direction is opposite to the real-side
+  propagation of production disruptions, which runs downstream from
+  suppliers to customers (Barrot & Sauvagnat, 2016; Carvalho et al., 2021).
+  Financial markets, in contrast, appear to price a customer's distress
+  into its suppliers' tails.
 * **No downstream effect.** The 95% upper bound is 0.005 + 1.645 × 0.014
   = **0.027 SD**.
 * In the *total* network (including tomorrow's market move) the upstream
@@ -445,7 +544,9 @@ pattern is consistent:
 - What survives correct filtering and inference among industries looks
   like **shared sector factors**, and it does not persist.
 - Among firms, the one channel that survives is **upstream** (customer to
-  supplier). It is small, and only a pooled test can see it.
+  supplier), the channel earlier event studies of customer distress had
+  already found. Here it is confirmed in daily tails under much stricter
+  filtering and inference. It is small, and only a pooled test can see it.
 
 The methodological lesson is that for network-scale tail inference,
 filtering and calibration matter more than the choice of tail statistic.
@@ -487,17 +588,38 @@ Tail and distributional Granger causality have been studied through:
 - an entropic-optimal-transport distributional Granger test (Wang, 2026).
 
 Connectedness networks follow Billio et al. (2012) and Diebold & Yilmaz
-(2012, 2014). Heteroskedasticity-induced spurious contagion is Forbes &
-Rigobon (2002). Economic-link return predictability is Cohen & Frazzini
-(2008); production-network propagation is Barrot & Sauvagnat (2016).
-Pooled permutation and empirical nulls are Tusher, Tibshirani & Chu
-(2001) and Efron (2004).
+(2012, 2014).
 
-The contributions here are the cross-sectional volatility standardisation
-for tail-network inference, the leave-one-out pooled circular-shift null
-and its validation at firm scale, the power analysis, and the upstream
-firm-level tail result. The literature search behind this claim was
-targeted, not exhaustive.
+**Common volatility.** Heteroskedasticity-induced spurious contagion is
+Forbes & Rigobon (2002). The common factor in idiosyncratic volatility is
+documented by Connor, Korajczyk & Linton (2006) and Herskovic, Kelly,
+Lustig & Van Nieuwerburgh (2016).
+
+**Supply chains.**
+- Distress propagation from customers to suppliers: Hertzel et al.
+  (2008); Jorion & Zhang (2009).
+- Information transfer along supply chains: Pandit, Wasley & Zach (2011).
+- Return predictability along economic links: Cohen & Frazzini (2008);
+  Menzly & Ozbas (2010).
+- Real-side propagation through production networks: Barrot & Sauvagnat
+  (2016); Carvalho, Nirei, Saito & Tahbaz-Salehi (2021).
+
+**Inference.** Permutation inference for time series under stationarity
+is Chernozhukov, Wüthrich & Zhu (2021). Pooled permutation and empirical
+nulls are Tusher, Tibshirani & Chu (2001) and Efron (2004). BH under
+dependence is Benjamini & Yekutieli (2001).
+
+The contributions here are:
+1. the cross-sectional volatility standardisation for tail-network
+   inference;
+2. the leave-one-out pooled circular-shift null, with its validity
+   conditions (§2.4) and its validation at firm scale;
+3. the power analysis showing why edge-level discovery cannot settle the
+   firm-level question;
+4. a stricter-test confirmation of upstream supply-chain propagation in
+   daily loss tails.
+
+The literature search behind these claims was targeted, not exhaustive.
 
 ## Figures
 
@@ -525,9 +647,13 @@ uv run python scripts/make_figures.py
 - Adrian, T., & Brunnermeier, M. K. (2016). CoVaR. *American Economic Review*, 106(7), 1705–1741.
 - Barrot, J.-N., & Sauvagnat, J. (2016). Input specificity and the propagation of idiosyncratic shocks in production networks. *Quarterly Journal of Economics*, 131(3), 1543–1592.
 - Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *JRSS-B*, 57(1), 289–300.
+- Benjamini, Y., & Yekutieli, D. (2001). The control of the false discovery rate in multiple testing under dependency. *Annals of Statistics*, 29(4), 1165–1188.
 - Billio, M., Getmansky, M., Lo, A. W., & Pelizzon, L. (2012). Econometric measures of connectedness and systemic risk in the finance and insurance sectors. *Journal of Financial Economics*, 104(3), 535–559.
 - Candelon, B., & Tokpavi, S. (2016). A nonparametric test for Granger causality in distribution with application to financial contagion. *Journal of Business & Economic Statistics*, 34(2), 240–253.
+- Carvalho, V. M., Nirei, M., Saito, Y. U., & Tahbaz-Salehi, A. (2021). Supply chain disruptions: Evidence from the Great East Japan Earthquake. *Quarterly Journal of Economics*, 136(2), 1255–1321.
+- Chernozhukov, V., Wüthrich, K., & Zhu, Y. (2021). An exact and robust conformal inference method for counterfactual and synthetic controls. *JASA*, 116(536), 1849–1864.
 - Cohen, L., & Frazzini, A. (2008). Economic links and predictable returns. *Journal of Finance*, 63(4), 1977–2011.
+- Connor, G., Korajczyk, R. A., & Linton, O. (2006). The common and specific components of dynamic volatility. *Journal of Econometrics*, 132(1), 231–255.
 - Diebold, F. X., & Mariano, R. S. (1995). Comparing predictive accuracy. *Journal of Business & Economic Statistics*, 13(3), 253–263.
 - Diebold, F. X., & Yilmaz, K. (2012). Better to give than to receive: Predictive directional measurement of volatility spillovers. *International Journal of Forecasting*, 28(1), 57–66.
 - Diebold, F. X., & Yilmaz, K. (2014). On the network topology of variance decompositions: Measuring the connectedness of financial firms. *Journal of Econometrics*, 182(1), 119–134.
@@ -536,11 +662,16 @@ uv run python scripts/make_figures.py
 - French, K. R. Data Library. https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
 - Granger, C. W. J. (1969). Investigating causal relations by econometric models and cross-spectral methods. *Econometrica*, 37(3), 424–438.
 - Härdle, W. K., Wang, W., & Yu, L. (2016). TENET: Tail-Event driven NETwork risk. *Journal of Econometrics*, 192(2), 499–513.
+- Herskovic, B., Kelly, B., Lustig, H., & Van Nieuwerburgh, S. (2016). The common factor in idiosyncratic volatility: Quantitative asset pricing implications. *Journal of Financial Economics*, 119(2), 249–283.
+- Hertzel, M. G., Li, Z., Officer, M. S., & Rodgers, K. J. (2008). Inter-firm linkages and the wealth effects of financial distress along the supply chain. *Journal of Financial Economics*, 87(2), 374–387.
 - Hong, Y., Liu, Y., & Wang, S. (2009). Granger causality in risk and detection of extreme risk spillover between financial markets. *Journal of Econometrics*, 150(2), 271–287.
 - J.P. Morgan/Reuters (1996). *RiskMetrics — Technical Document*, 4th ed.
+- Jorion, P., & Zhang, G. (2009). Credit contagion from counterparty risk. *Journal of Finance*, 64(5), 2053–2087.
 - Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. *Journal of Derivatives*, 3(2), 73–84.
 - Lo, A. W., & MacKinlay, A. C. (1990). An econometric analysis of nonsynchronous trading. *Journal of Econometrics*, 45(1–2), 181–211.
 - Mazzarisi, P., Zaoli, S., Campajola, C., & Lillo, F. (2020). Tail Granger causalities and where to find them: Extreme risk spillovers vs. spurious linkages. arXiv:2005.01160.
+- Menzly, L., & Ozbas, O. (2010). Market segmentation and cross-predictability of returns. *Journal of Finance*, 65(4), 1555–1580.
+- Pandit, S., Wasley, C. E., & Zach, T. (2011). Information externalities along the supply chain: The economic determinants of suppliers' stock price reaction to their major customers' earnings announcements. *Contemporary Accounting Research*, 28(4), 1304–1343.
 - Pesaran, H. H., & Shin, Y. (1998). Generalized impulse response analysis in linear multivariate models. *Economics Letters*, 58(1), 17–29.
 - Tusher, V. G., Tibshirani, R., & Chu, G. (2001). Significance analysis of microarrays applied to the ionizing radiation response. *PNAS*, 98(9), 5116–5121.
 - Wang, T. (2026). Testing distributional Granger causality with entropic optimal transport. *Journal of Time Series Analysis*. doi:10.1111/jtsa.70057.
