@@ -1,0 +1,2 @@
+grouped-contrast false-positive rate at 5%: 0.067 (se 0.023) over 120 null panels; KS p-value of p-values vs uniform: 0.515
+done in 945s

@@ -349,9 +349,10 @@ There are 6 replications per cell.
   show that contagion is rare.
 * **Grouped contrasts are powerful.** They detect effects in every
   replication down to ΔES = 0.17, and also when only 10% of linked pairs
-  transmit (κ = 2.5, π = 0.1). Their null rejection rate (1 of 6, and 1 of
-  9 in a separate null run) is consistent with 5% at these replication
-  counts.
+  transmit (κ = 2.5, π = 0.1). Their false-positive rate, from 120
+  separate null panels at the real size (435 firms, 814 pairs), is 6.7%
+  (SE 2.3%), consistent with the nominal 5%, and the null p-values are
+  uniform (Kolmogorov–Smirnov p = 0.52).
 * Under the null, the leave-one-out pooled null finds **0** false edges;
   in-sample standardisation found 6.8 per panel.
 
@@ -430,9 +431,10 @@ Costco 15, McKesson 14, Alphabet 13, Lowe's 13, Cencora 13).
 * **Common ownership is not robust.** It is significant only at the 2.5%
   cutoff (p = 0.025) and reverses sign after factor removal.
 
-**Size of the grouped test.** 120 pure-null panels at the real panel size
-give the false-positive rate reported in §6.1
-(`results/simulation/firm_power_null_contrast.csv`).
+**Size of the grouped test.** In 120 pure-null panels at the real panel
+size, the test rejects at 5% in 6.7% of panels (SE 2.3%), and its p-values
+are uniform (KS p = 0.52; `results/simulation/firm_power_null_contrast.csv`).
+The upstream z of 2.5 is therefore not explained by an over-sized test.
 
 ## 7. Discussion
 
