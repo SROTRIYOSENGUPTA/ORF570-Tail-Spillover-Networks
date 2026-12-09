@@ -49,11 +49,11 @@ Hong, Liu & Wang's (2009) Granger causality in risk performs the same.
   earlier studies**: a customer's idiosyncratic crash worsens its suppliers'
   next-day ES by 0.033 SD (p = 0.0045 with 1,999 shifts). The closest prior
   work, Berger & Gençay (2020), reports that suppliers' extreme-loss
-  probability roughly doubles the day after a customer's extreme loss. We
-  reproduce that doubling in raw returns, but it appears equally for
-  supply-chain-linked and unlinked pairs. The link-specific excess appears
-  only after filtering, and it is smaller against co-movement-matched
-  controls (§6.4). It holds after removing 5 latent factors, at crash cutoffs of
+  probability roughly doubles the day after a customer's extreme loss. Their
+  measure, computed on raw returns, shows a comparable doubling, but it
+  appears equally for supply-chain-linked and unlinked pairs. A
+  link-specific excess appears only after filtering, and it is smaller
+  against co-movement-matched controls (§6.4). It holds after removing 5 latent factors, at crash cutoffs of
   2.5% and 10%, at ES levels of 10% and 30%, and when any of the 10 largest
   customers is dropped (all p ≤ 0.046). There is no downstream effect (95%
   upper bound 0.027 SD).
@@ -235,33 +235,42 @@ assumed:
 - 0 false edges at 435 firms (§6.1);
 - uniform grouped-contrast p-values over 120 null panels (§6.3).
 
-**Two propositions, stated with their conditions.** The proofs are
-sketches, which is why the claims are "approximate".
+**Two propositions.** These are stated with their conditions. Proposition 1
+is exact under process independence; everything beyond that is labelled as
+approximate.
 
-*Proposition 1 (approximate validity of the circular-shift test).* Let
-`(E_t, Y_t)` be jointly strictly stationary and β-mixing with rate `β(k)`.
-Under the null that `E_t` and `Y_{t+1}` are independent at every lag, the
-statistic `S(s)` computed on the shift-by-`s` series, for a shift `s`
-drawn uniformly from `[m, T−m]`, has a law that differs from the law of
-`S(0)` by an amount of order `m⁻¹ + β(m)` (in total variation), plus a seam
-term of order `1/T`. Hence `P(p̂ ≤ α) = α + O(1/P) + O(m⁻¹ + β(m) + T⁻¹)`. (These are orders of
-magnitude from the sketch, not sharp constants.)
+*Proposition 1 (circular-shift test: exact under independence, up to the seam).*
+Let the event process `{E_t}` and the outcome process `{Y_t}` be independent
+and stationary. For a shift `s`, let `S(s)` be the edge statistic computed on
+the pair `(E_{t+s mod T}, Y_t)`. Conditional on the outcome path, `S(s)` has
+the same distribution as `S(0)` for every `s`, except for the pairs whose
+shifted lag crosses the sample seam. So if the shift is drawn uniformly over
+all `T` positions, the circular-shift p-value is exactly valid up to the
+seam: `P(p̂ ≤ α) = α + O(1/T)`.
 
-*Sketch.* Under independence the joint law of `(E_t, Y_{t+1})` is the
-product of marginals, which a rolled pair preserves. Dependence can only
-survive where both sides are dependent at lag at least `m`, which mixing
-bounds by `β(m)`. The seam joins sample end to sample start, touching one
-pair in `T`. The first term is the chance that a uniform shift falls in a
-region where the marginals are not yet independent.
+*Two departures from that ideal, both stated honestly.* (a) Our shifts are
+drawn from `[250, T−250]`, not from all `T` positions, to keep shifted
+pairs away from short-run dependence. That restriction removes the exact
+invariance of the shift group, so the result is approximate, not exact.
+(b) Under dependence between `E` and `Y`, the shifted statistics no longer
+have the null distribution, and the test is valid only to the extent that
+the shift destroys the dependence. We have no closed-form bound for this;
+it is a heuristic, checked by the simulations (§4) and the null panels
+(§6.3).
 
-*Proposition 2 (approximate validity of the pooled null).* Suppose the
-standardised null of each edge `e` is `G_e(x) = G(x) + δ_e(x)`, where `G`
-is common and `sup_x |δ_e(x)| ≤ η` for all edges. Let `μ̂_e, σ̂_e` be the
-leave-one-out moments of `e`'s draws, with error `O_p(P^{−1/2})`. Then the
-pooled p-value `p̃_e` satisfies `|P(p̃_e ≤ α) − α| ≤ 2η + O(P^{−1/2})`, and
-BH applied to `p̃` controls the FDR up to the same error, provided the
-edges are positively dependent in the sense of Benjamini & Yekutieli
-(2001), which we do not prove.
+*Proposition 2 (pooled null: approximate, with a sketch).* Suppose the
+standardised null of each edge `e` is `G_e = G + δ_e` with `sup_x |δ_e(x)| ≤ η`
+for a common `G`, and let the leave-one-out moments have error `O_p(P^{−1/2})`.
+Then, under the independence conditions of Proposition 1, each pooled
+p-value satisfies `|P(p̃_e ≤ α) − α| ≤ 2η + O(P^{−1/2})`. This is a sketch
+for a single edge.
+
+*What we do not claim.* We prove no FDR statement for Benjamini–Hochberg
+applied to pooled p-values. Errors across the `N(N−1)` edges are dependent,
+and their effect on the BH threshold is not controlled by the single-edge
+bound. FDR control is therefore approximate, and we verify it empirically:
+FDR of 1–3% in the 12-industry simulation (§4), and zero false edges in the
+435-firm null panels (§6.1).
 
 *What the propositions say in practice.* The 2η term is the case for
 caution: pooling fails if edges have very different null shapes, for
@@ -590,51 +599,64 @@ The upstream z of 2.5 is therefore not explained by an over-sized test.
 
 Berger & Gençay (2020) report that when a customer suffers an extreme
 daily loss, the probability that a supplier suffers an extreme loss the
-next day roughly doubles. We reproduce the measure they use: the change
-in the probability of a supplier's extreme loss (the 5% tail) on the day
-after a customer's extreme loss, the *exceedance* statistic of Hong, Liu
-& Wang (2009). The hit rate is compared with a 5% base, so a ratio of 2
-means the doubling. The table below crosses the filter with the control group
-(`results/firm_level/berger_gencay_comparison.csv`, 999 shifts each).
+next day roughly doubles. Their measure conditions on a VaR built from
+conditional volatility, so it already contains a volatility filter. We
+compute a *raw-return analogue* of their measure (the exceedance statistic
+of Hong, Liu & Wang, 2009, on raw returns) and then add filters one at a
+time. The hit rate is compared with a 5% base, so a ratio of 2 means the
+doubling (`results/firm_level/berger_gencay_comparison.csv`, 999 shifts each).
 
 | specification | supplier hit rate after customer extreme loss: linked | controls | linked excess (z, one-sided p) |
 |---|---|---|---|
-| raw returns, linked vs unlinked (no matching) | 9.8% (×1.97) | 10.1% (×2.02) | −0.0025 (z = −1.66, p = 0.96) |
-| raw returns, linked vs co-movement-matched unlinked | 9.8% (×1.97) | 10.5% (×2.10) | −0.0067 (z = −4.10, p = 1.00) |
-| filtered, linked vs unlinked (no matching) | 5.49% (×1.10) | 5.12% (×1.02) | +0.0037 (z = 4.02, p = 0.001) |
-| **filtered, linked vs co-movement-matched unlinked** | **5.49% (×1.10)** | **5.24% (×1.05)** | **+0.0025 (z = 2.61, p = 0.005)** |
+| raw returns (analogue), matched controls | 9.8% (×1.97) | 10.5% (×2.10) | −0.0067 (z = −4.10, p > 0.99) |
+| raw returns (analogue), unmatched controls | 9.8% (×1.97) | 10.1% (×2.02) | −0.0025 (z = −1.66, p = 0.955) |
+| EWMA volatility filter only, matched controls | 6.4% (×1.27) | 6.1% (×1.22) | +0.0025 (z = 2.38, p = 0.011) |
+| EWMA volatility filter only, unmatched controls | 6.4% (×1.27) | 6.0% (×1.20) | +0.0036 (z = 3.50, p = 0.001) |
+| **EWMA + cross-sectional scale (ours), matched controls** | **5.5% (×1.10)** | **5.2% (×1.05)** | **+0.0025 (z = 2.61, p = 0.005)** |
+| EWMA + cross-sectional scale, unmatched controls | 5.5% (×1.10) | 5.1% (×1.02) | +0.0037 (z = 4.02, p = 0.001) |
 
-Reading the table:
-1. **The doubling replicates, and it is generic.** In raw returns the
-   supplier hit rate after a customer's extreme loss is about 10% for
-   linked pairs and about 10% for unlinked pairs (10.1–10.5%). Whatever doubles the
-   probability is common to all pairs. It is most plausibly volatility
-   clustering and market-wide stress, not transmission along the supply
-   chain.
-2. **Raw comparisons show no link-specific effect.** In both raw rows the
-   linked excess is zero or negative. The raw dES contrast, in the same
-   file (`berger_gencay_comparison.csv`), is also strongly negative
-   (z ≈ −5.7): linked suppliers' tails deteriorate less than those of
-   unlinked pairs.
-3. **Filtering reveals a small link-specific excess.** After the
-   volatility and market filter, supplier extreme-loss probability is
-   0.25–0.37 percentage points higher than for unlinked pairs. The excess
-   is significant against both controls, and it is largest against the
-   unmatched pool (z = 4.0).
-4. **Matching shrinks the excess, and we keep the stricter number.** When
-   controls are matched on co-movement, the excess falls from z = 4.0 to
-   z = 2.6. Part of the unmatched excess is therefore common co-movement,
-   which is what the matching is designed to remove. The matched
-   z = 2.6 (p = 0.005) is the number we report.
-5. **The HLW exceedance statistic confirms the dES result.** The filtered
-   exceedance contrast is significant, as the dES contrast is (§6.2–6.3),
-   so the upstream conclusion does not depend on the choice of statistic.
+Figure 8 plots the same comparison. Reading the table:
+
+1. **The doubling is generic.** In the raw-return analogue, the supplier
+   hit rate after a customer's extreme loss is about 10% for linked pairs
+   and 10–10.5% for unlinked pairs. Whatever doubles the probability is
+   common to all pairs, and the most plausible source is market-wide stress
+   and volatility clustering, not supply-chain transmission.
+2. **Volatility filtering removes most of the doubling for every pair.**
+   With the EWMA filter alone, the hit rate for linked pairs falls from about
+   10% to 6.4% (×1.27), and for controls from about 10% to 6.1% (×1.22). A
+   link-specific excess of about 0.25 percentage points survives the EWMA
+   filter alone (z = 2.4 matched).
+3. **The cross-sectional scale changes the answer only a little.** Adding
+   it moves the matched z from 2.38 to 2.61. Its role is network-level
+   false-edge control (§4), not this result. We report the two-way number
+   because it is the one used everywhere else in the paper.
+4. **Matching shrinks the excess, and we keep the stricter number.** Matching
+   controls on co-movement reduces the unmatched excess (z = 4.0 with the
+   two-way filter; z = 3.5 with EWMA only) to the matched values (z = 2.6 and
+   2.4). Part of the unmatched excess is therefore common co-movement, which
+   the matching removes.
+5. **The HLW exceedance statistic and the dES statistic agree.** The filtered
+   dES contrast is significant (§6.2–6.3), so the upstream conclusion does not
+   depend on which statistic is used.
+
+**The significantly negative raw contrasts (z = −4.1 and −5.7).** These are
+significant, and we have not identified their cause. We checked the two
+obvious candidates. Linked firms are only slightly more volatile than the
+rest (median daily SD 1.86% against 1.79%), and their market betas are only
+slightly higher (median 0.97 against 0.94). Neither difference is large
+enough to produce z = −4, so volatility and beta alone do not explain the
+sign. Raw tail measures are dominated by market-wide days, and the matched
+controls were chosen on filtered co-movement, not on raw exposure, so the
+raw contrasts compare pairs that differ in ways we have not isolated. We
+therefore rely on the filtered results for inference, and report the raw
+negative contrasts as a significant finding with an open mechanism.
 
 *Caveat on comparability.* Berger & Gençay condition on customers' losses
-beyond their own VaR. Our raw events are customers' 5% tail days, and our
-filtered events are idiosyncratic 5% tail days. The two are close but not
-identical, so the table compares the same measure under different filters,
-not the same data as their paper.
+beyond their own VaR, which is a conditional-volatility measure. Our raw
+analogue conditions on customers' 5% tail days, and our filtered events are
+idiosyncratic 5% tail days. The table compares the same measure under
+different filters, not the same data as their paper.
 
 ## 7. Discussion
 
@@ -646,8 +668,8 @@ pattern is consistent:
   like **shared sector factors**, and it does not persist.
 - Among firms, the one channel that survives is **upstream** (customer to
   supplier), the channel earlier event studies of customer distress had
-  already found. Its daily-tail size depends on the filter: the raw
-  supplier-doubling that Berger & Gençay report is generic, and the
+  already found. Its daily-tail size depends on the filter: the raw-return
+  analogue of the Berger & Gençay supplier doubling is generic, and the
   link-specific part is about 0.25 percentage points after filtering and
   matching (§6.4). It is small, and only a pooled test can see it.
 

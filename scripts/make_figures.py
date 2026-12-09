@@ -309,13 +309,15 @@ def berger_gencay_figure(path="results/firm_level/berger_gencay_comparison.csv")
     d = pd.read_csv(f)
     up = d[d.contrast.str.startswith("upstream") & ~d.contrast.str.contains("without")]
     order = [
-        ("raw returns, exceedance (Berger-Gencay style)", "raw, matched controls"),
-        ("raw returns, exceedance, unmatched controls", "raw, unmatched controls"),
-        ("two-way filtered, exceedance", "filtered, matched controls"),
-        ("two-way filtered, exceedance, unmatched controls", "filtered, unmatched controls"),
+        ("raw returns, exceedance (Berger-Gencay style)", "raw analogue,\nmatched"),
+        ("raw returns, exceedance, unmatched controls", "raw analogue,\nunmatched"),
+        ("EWMA-only, exceedance (no cross-sectional scale)", "EWMA only,\nmatched"),
+        ("EWMA-only, exceedance, unmatched controls", "EWMA only,\nunmatched"),
+        ("two-way filtered, exceedance", "EWMA + cross-sect.,\nmatched (ours)"),
+        ("two-way filtered, exceedance, unmatched controls", "EWMA + cross-sect.,\nunmatched"),
     ]
     rows = [(lab, up[up.variant == v].iloc[0]) for v, lab in order if (up.variant == v).any()]
-    fig, ax = plt.subplots(figsize=(9, 4.2))
+    fig, ax = plt.subplots(figsize=(11.5, 4.6))
     x = np.arange(len(rows))
     w = 0.36
     link = [100 * (0.05 + r.linked_mean) for _, r in rows]
@@ -326,15 +328,17 @@ def berger_gencay_figure(path="results/firm_level/berger_gencay_comparison.csv")
     for xi, (lab, r), lv, cv in zip(x, rows, link, ctrl):
         ax.text(xi - w / 2, lv + 0.15, f"{lv:.1f}%", ha="center", fontsize=8, color=INK)
         ax.text(xi + w / 2, cv + 0.15, f"{cv:.1f}%", ha="center", fontsize=8, color=INK2)
-        pv = "p > 0.99" if r.p_one_sided > 0.99 else f"p = {r.p_one_sided:.3f}"
-        ax.text(xi, max(lv, cv) + 1.1, f"linked excess z = {r.z:.2f}, {pv}", ha="center", fontsize=8, color=INK)
+        pv = "p > 0.99" if r.p_one_sided > 0.99 else f"p = {r.p_one_sided:.3f}".replace("0.", ".", 1)
+        ax.text(xi, max(lv, cv) + 0.9, f"z = {r.z:.2f}\n{pv}", ha="center", va="bottom", fontsize=7.5, color=INK)
     ax.set_xticks(x)
     ax.set_xticklabels([lab for lab, _ in rows], fontsize=8.5)
     ax.set_ylabel("probability of a supplier's extreme loss next day (%)")
+    ax.text(0.0, -0.22, "z and one-sided p are for the linked-minus-control contrast.", transform=ax.transAxes,
+            fontsize=7.5, color=INK2)
     ax.set_ylim(0, max(max(link), max(ctrl)) + 3)
     ax.grid(axis="x", visible=False)
     ax.legend(fontsize=8, loc="upper right", ncol=1)
-    ax.set_title("The doubling is generic in raw returns; the link-specific excess appears only after filtering and matching",
+    ax.set_title("A raw-return analogue doubles for every pair; a link-specific excess appears only after filtering",
                  fontsize=9.5, loc="left")
     fig.tight_layout()
     save(fig, "fig8_berger_gencay.png")

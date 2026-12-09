@@ -58,6 +58,10 @@ BG_VARIANTS = [
          filter="two_way", perms=999, match=False),
     dict(variant="two-way filtered, dES, unmatched controls", pca=0, q=0.05, u0=0.2, kind="delta_es",
          filter="two_way", perms=999, match=False),
+    dict(variant="EWMA-only, exceedance (no cross-sectional scale)", pca=0, q=0.05, u0=0.2, kind="exceed",
+         filter="ewma", perms=999),
+    dict(variant="EWMA-only, exceedance, unmatched controls", pca=0, q=0.05, u0=0.2, kind="exceed",
+         filter="ewma", perms=999, match=False),
 ]
 VARIANT_SETS = {"main": VARIANTS, "bg": BG_VARIANTS}
 N_DROP = 10
@@ -74,6 +78,13 @@ def prepare(pca_k: int, q: float, filt: str = "two_way"):
     zm, _ = ewma_standardise(m.to_numpy())
     ok = np.isfinite(zm) & np.isfinite(Z).all(1)
     Z, zm = Z[ok], zm[ok]
+    if filt == "ewma":
+        # volatility-scaled, market-residualised, but NO cross-sectional scale:
+        # the closest analogue of Berger & Gencay's conditional-volatility VaR
+        X = np.column_stack([np.ones_like(zm), zm])
+        E1 = Z - X @ np.linalg.lstsq(X, Z, rcond=None)[0]
+        events, _ = tail_events(E1, q)
+        return list(R.columns), E1, events
     if filt == "raw":
         # no volatility, market or cross-sectional filtering: daily percent returns
         Rr = R.to_numpy()[ok]

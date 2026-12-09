@@ -1,9 +1,11 @@
 [10s] raw returns, exceedance (Berger-Gencay style) done
-[65s] raw returns, dES done
-[75s] two-way filtered, exceedance done
-[85s] raw returns, exceedance, unmatched controls done
-[97s] two-way filtered, exceedance, unmatched controls done
-[158s] two-way filtered, dES, unmatched controls done
+[67s] raw returns, dES done
+[77s] two-way filtered, exceedance done
+[88s] raw returns, exceedance, unmatched controls done
+[98s] two-way filtered, exceedance, unmatched controls done
+[153s] two-way filtered, dES, unmatched controls done
+[163s] EWMA-only, exceedance (no cross-sectional scale) done
+[173s] EWMA-only, exceedance, unmatched controls done
                                          variant                                  contrast  pairs  estimate  null_sd       z  p_one_sided
    raw returns, exceedance (Berger-Gencay style)             upstream (customer->supplier)    814   -0.0067   0.0017 -4.1019        1.000
    raw returns, exceedance (Berger-Gencay style)           downstream (supplier->customer)    814   -0.0055   0.0017 -3.5205        1.000
@@ -83,3 +85,29 @@ two-way filtered, exceedance, unmatched controls           upstream without COR 
        two-way filtered, dES, unmatched controls         upstream without GOOGL (13 pairs)    801    0.0497   0.0129  3.8075        0.001
        two-way filtered, dES, unmatched controls           upstream without LOW (13 pairs)    801    0.0457   0.0128  3.5144        0.001
        two-way filtered, dES, unmatched controls           upstream without COR (13 pairs)    801    0.0451   0.0127  3.5024        0.001
+EWMA-only, exceedance (no cross-sectional scale)             upstream (customer->supplier)    814    0.0025   0.0011  2.3776        0.011
+EWMA-only, exceedance (no cross-sectional scale)           downstream (supplier->customer)    814    0.0018   0.0011  1.6650        0.050
+EWMA-only, exceedance (no cross-sectional scale) common ownership (top vs bottom quintile)  57274    0.0001   0.0005  0.2857        0.397
+EWMA-only, exceedance (no cross-sectional scale)          upstream without AMZN (34 pairs)    780    0.0025   0.0011  2.3181        0.010
+EWMA-only, exceedance (no cross-sectional scale)           upstream without WMT (26 pairs)    788    0.0025   0.0011  2.3300        0.010
+EWMA-only, exceedance (no cross-sectional scale)           upstream without CDW (23 pairs)    791    0.0024   0.0011  2.2624        0.016
+EWMA-only, exceedance (no cross-sectional scale)          upstream without AAPL (16 pairs)    798    0.0024   0.0011  2.2505        0.016
+EWMA-only, exceedance (no cross-sectional scale)          upstream without MSFT (15 pairs)    799    0.0026   0.0011  2.4930        0.009
+EWMA-only, exceedance (no cross-sectional scale)          upstream without COST (15 pairs)    799    0.0027   0.0011  2.5541        0.005
+EWMA-only, exceedance (no cross-sectional scale)           upstream without MCK (14 pairs)    800    0.0025   0.0011  2.3934        0.011
+EWMA-only, exceedance (no cross-sectional scale)         upstream without GOOGL (13 pairs)    801    0.0026   0.0011  2.3993        0.012
+EWMA-only, exceedance (no cross-sectional scale)           upstream without LOW (13 pairs)    801    0.0027   0.0011  2.5341        0.009
+EWMA-only, exceedance (no cross-sectional scale)           upstream without COR (13 pairs)    801    0.0025   0.0011  2.3259        0.013
+       EWMA-only, exceedance, unmatched controls             upstream (customer->supplier)    814    0.0037   0.0011  3.5032        0.001
+       EWMA-only, exceedance, unmatched controls           downstream (supplier->customer)    814    0.0030   0.0011  2.8319        0.002
+       EWMA-only, exceedance, unmatched controls common ownership (top vs bottom quintile)  57274    0.0004   0.0005  0.7820        0.231
+       EWMA-only, exceedance, unmatched controls          upstream without AMZN (34 pairs)    780    0.0038   0.0011  3.5742        0.001
+       EWMA-only, exceedance, unmatched controls           upstream without WMT (26 pairs)    788    0.0036   0.0010  3.4809        0.001
+       EWMA-only, exceedance, unmatched controls           upstream without CDW (23 pairs)    791    0.0036   0.0011  3.4220        0.001
+       EWMA-only, exceedance, unmatched controls          upstream without AAPL (16 pairs)    798    0.0036   0.0011  3.3656        0.001
+       EWMA-only, exceedance, unmatched controls          upstream without MSFT (15 pairs)    799    0.0038   0.0011  3.6332        0.001
+       EWMA-only, exceedance, unmatched controls          upstream without COST (15 pairs)    799    0.0038   0.0011  3.6738        0.001
+       EWMA-only, exceedance, unmatched controls           upstream without MCK (14 pairs)    800    0.0036   0.0010  3.5089        0.001
+       EWMA-only, exceedance, unmatched controls         upstream without GOOGL (13 pairs)    801    0.0037   0.0011  3.5434        0.001
+       EWMA-only, exceedance, unmatched controls           upstream without LOW (13 pairs)    801    0.0038   0.0011  3.5864        0.001
+       EWMA-only, exceedance, unmatched controls           upstream without COR (13 pairs)    801    0.0036   0.0010  3.4584        0.001
